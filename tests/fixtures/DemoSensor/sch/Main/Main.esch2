@@ -1,0 +1,9 @@
+{"type": "DOCHEAD", "doc": "Main"}
+{"type": "META", "title": "Main"}
+{"type": "COMPONENT", "id": "c1", "ref": "U1", "part": "STM32F103C8T6", "role": "mcu", "package": "LQFP-48"}
+{"type": "COMPONENT", "id": "c2", "ref": "U2", "part": "AP3216C"}
+{"type": "COMPONENT", "id": "c3", "ref": "R1", "part": "Resistor", "value": "4.7k"}
+{"type": "NET", "name": "I2C1_SCL", "pins": [{"ref": "U1", "pin": "PB6"}, {"ref": "U2", "pin": "SCL"}, {"ref": "R1", "pin": "1"}]}
+{"type": "NET", "name": "I2C1_SDA", "pins": [{"ref": "U1", "pin": "PB7"}, {"ref": "U2", "pin": "SDA"}, {"ref": "R1", "pin": "2"}]}
+{"type": "WIRE", "points": [[0, 0], [10, 0]]}
+{"type": "SOMETHING_NEW", "note": "未知记录，解析器应跳过并计数"}
