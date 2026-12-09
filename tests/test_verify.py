@@ -36,9 +36,11 @@ def main() -> int:
         assert result["overall"] == "pass", result
         assert result["mode"] == "host-syntax-only", result
         assert result["warnings_total"] == 0, result
+        assert result["analyzer_findings_total"] == 0, result
         names = {f["file"] for f in result["files"]}
         assert names == {"bsp.c", "bme280.c", "main.c"}, names
         assert all(f["status"] == "pass" for f in result["files"]), result
+        assert all(not f["analyzer_findings"] for f in result["files"]), result
         assert (out / REPORT_JSON).is_file(), "缺 verification_report.json"
         assert (out / REPORT_MD).is_file(), "缺 verification_report.md"
         saved = json.loads((out / REPORT_JSON).read_text(encoding="utf-8"))
@@ -65,6 +67,30 @@ def main() -> int:
         assert result3["overall"] == "fail", result3
         assert "未发现可验证的 .c 文件" in result3["reason"], result3
         assert (empty / REPORT_JSON).is_file(), "空目录也须留痕"
+
+        # 4. 注入空指针解引用（语法合法）：分析器须检出发现，但总体结论
+        #    仍由语法检查决定（pass），发现只记录在报告里
+        probe_dir = Path(tmp) / "probe"
+        _generate(probe_dir)
+        (probe_dir / "probe_null.c").write_text(
+            "int probe_null(int x) {\n"
+            "    int *p = 0;\n"
+            "    if (x) { return *p; }\n"
+            "    return 0;\n"
+            "}\n", encoding="utf-8")
+        result4 = verify_generated(probe_dir)
+        assert result4["overall"] == "pass", result4
+        assert result4["analyzer_findings_total"] > 0, result4
+        probe = [f for f in result4["files"]
+                 if f["file"] == "probe_null.c"][0]
+        assert probe["status"] == "pass", probe
+        assert any("null-dereference" in fd
+                   for fd in probe["analyzer_findings"]), probe
+        md4 = (probe_dir / REPORT_MD).read_text(encoding="utf-8")
+        assert "静态分析发现" in md4 and "null-dereference" in md4, md4
+        saved4 = json.loads((probe_dir / REPORT_JSON).read_text(
+            encoding="utf-8"))
+        assert saved4["analyzer_findings_total"] > 0, saved4
 
     print("test_verify: all assertions passed")
     return 0
