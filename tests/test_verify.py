@@ -37,6 +37,8 @@ def main() -> int:
         assert result["mode"] == "host-syntax-only", result
         assert result["warnings_total"] == 0, result
         assert result["analyzer_findings_total"] == 0, result
+        assert result["fix_list"] == [] and result["fix_list_total"] == 0, \
+            result
         names = {f["file"] for f in result["files"]}
         assert names == {"bsp.c", "bme280.c", "main.c"}, names
         assert all(f["status"] == "pass" for f in result["files"]), result
@@ -48,8 +50,10 @@ def main() -> int:
         md = (out / REPORT_MD).read_text(encoding="utf-8")
         assert "总体结论：**pass**" in md and "宿主 gcc 语法检查" in md
         assert "不代表交叉编译通过" in md, "报告须如实说明不是交叉编译"
+        assert "待修复清单：0 条" in md and "无待修复项。" in md, md
 
-        # 2. 注入语法错误：应检出 fail，且报告与返回值一致
+        # 2. 注入语法错误：应检出 fail，且报告与返回值一致；修复清单
+        #    须含该文件的 syntax 条目，总体结论仍由语法检查决定
         broken = out / "bme280.c"
         broken.write_text(broken.read_text(encoding="utf-8") + "\nint broken(\n",
                           encoding="utf-8")
@@ -57,8 +61,14 @@ def main() -> int:
         assert result2["overall"] == "fail", result2
         bad = [f for f in result2["files"] if f["file"] == "bme280.c"][0]
         assert bad["status"] == "fail" and bad["warnings"], bad
+        assert result2["fix_list_total"] > 0, result2
+        assert any(item["file"] == "bme280.c" and item["kind"] == "syntax"
+                   for item in result2["fix_list"]), result2
         saved2 = json.loads((out / REPORT_JSON).read_text(encoding="utf-8"))
         assert saved2["overall"] == "fail"
+        assert saved2["fix_list"] == result2["fix_list"], saved2
+        md2 = (out / REPORT_MD).read_text(encoding="utf-8")
+        assert "待修复清单" in md2 and "[syntax]" in md2, md2
 
         # 3. 空目录：不静默通过，判 fail 且写报告
         empty = Path(tmp) / "empty"
@@ -86,6 +96,11 @@ def main() -> int:
         assert probe["status"] == "pass", probe
         assert any("null-dereference" in fd
                    for fd in probe["analyzer_findings"]), probe
+        assert any(item["file"] == "probe_null.c"
+                   and item["kind"] == "analyzer"
+                   and "null-dereference" in item["detail"]
+                   for item in result4["fix_list"]), result4
+        assert result4["fix_list_total"] == len(result4["fix_list"]), result4
         md4 = (probe_dir / REPORT_MD).read_text(encoding="utf-8")
         assert "静态分析发现" in md4 and "null-dereference" in md4, md4
         saved4 = json.loads((probe_dir / REPORT_JSON).read_text(

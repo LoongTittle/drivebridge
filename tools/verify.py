@@ -21,4 +21,5 @@ if __name__ == "__main__":
     for f in result["files"]:
         print(f"{f['status']}: {f['file']}（警告 {len(f['warnings'])} 条，"
               f"静态分析发现 {len(f['analyzer_findings'])} 条）")
+    print(f"待修复清单 {result['fix_list_total']} 条")
     raise SystemExit(0 if result["overall"] == "pass" else 1)
