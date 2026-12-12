@@ -1,10 +1,12 @@
-"""M5 回 M4 自动修正循环 · 第一轮：语法类错误回填生成器。
+"""M5 回 M4 自动修正循环 · 语法类 + analyzer 类错误回填生成器。
 
-接 2026-12-10 遗留：把 verify.py 产出的机器可读 fix_list 接成修正循环，
-先做一轮——只处理 kind == "syntax" 的修复项：
+接 2026-12-10/11 遗留：把 verify.py 产出的机器可读 fix_list 接成修正循环，
+处理 kind == "syntax" 与 kind == "analyzer" 两类修复项：
 
-1. verify 生成目录；总体通过则无需修复，直接返回；
-2. 总体失败且 fix_list 含 syntax 项时，从 board.json 重新生成全部
+1. verify 生成目录；总体通过且 fix_list 为空则无需修复，直接返回
+   （analyzer 发现不参与 verify 总体结论，语法通过但有 analyzer 项时
+   仍要修，否则空指针解引用这类问题会被 pass 掩盖）；
+2. fix_list 含 syntax 或 analyzer 项时，从 board.json 重新生成全部
    M4 输出（pinmux / BSP / 驱动 / 业务固件），覆盖失败文件，再 verify；
 3. 最多 max_rounds（默认 2）轮；轮数用完仍失败就如实停下，不伪造通过。
 
@@ -12,8 +14,9 @@
 - 重生成是确定性模板输出：同一 board.json 重新生成的结果与上次相同。
   所以本轮能修好的只是「生成物被外部改坏/写坏」这类情形；模板本身
   的 bug 导致语法错误时，重生成会原样复现错误，循环会如实报告修不好
-  （靠 rounds 里的 syntax_items_before 不变看出来），那时要修模板，
-  不是多跑几轮。analyzer 类修复项本轮只记录、不触发重生成，后续小步再接。
+  （靠 rounds 里的 syntax/analyzer_items_before 不变看出来），那时要修
+  模板，不是多跑几轮。生成器产不出的 stray 文件同理：轮数用完如实
+  报告未修复，哪怕 verify 总体是 pass（analyzer 项还在）。
 - 仍只是宿主 gcc 语法检查层面的循环，不代表交叉编译通过、更不代表
   固件可上板，不写成已验证。
 - 修复过程留痕：每轮的动作、修复前 syntax 条数、修复后总体结论写进
@@ -49,9 +52,9 @@ def _regenerate(board: dict, out_dir: str | Path) -> list[str]:
     return sorted(set(written))
 
 
-def _syntax_count(result: dict) -> int:
+def _kind_count(result: dict, kind: str) -> int:
     return sum(1 for item in result.get("fix_list", [])
-               if item.get("kind") == "syntax")
+               if item.get("kind") == kind)
 
 
 def repair_loop(board: dict, out_dir: str | Path,
@@ -59,6 +62,7 @@ def repair_loop(board: dict, out_dir: str | Path,
     """跑 M5 回 M4 修正循环。返回 {"repaired", "rounds", "final", "note"}。
 
     rounds 每轮：{"round", "action", "syntax_items_before",
+    "analyzer_items_before",
     "overall_before", "overall_after", "fix_list_total_after"}；
     重生成抛错时该轮记 "error" 并停止，不伪造通过。
     修复结果追加进验证报告（JSON 的 "repair" 字段与 MD 的修复循环小节）。
@@ -67,11 +71,12 @@ def repair_loop(board: dict, out_dir: str | Path,
     result = verify_generated(out_dir)
     rounds: list[dict] = []
 
-    while (result["overall"] == "fail"
-           and len(rounds) < max_rounds
-           and _syntax_count(result) > 0):
+    while (len(rounds) < max_rounds
+           and _kind_count(result, "syntax")
+           + _kind_count(result, "analyzer") > 0):
         round_no = len(rounds) + 1
-        syntax_before = _syntax_count(result)
+        syntax_before = _kind_count(result, "syntax")
+        analyzer_before = _kind_count(result, "analyzer")
         overall_before = result["overall"]
         try:
             _regenerate(board, out_dir)
@@ -85,6 +90,7 @@ def repair_loop(board: dict, out_dir: str | Path,
             "round": round_no,
             "action": action,
             "syntax_items_before": syntax_before,
+            "analyzer_items_before": analyzer_before,
             "overall_before": overall_before,
             "overall_after": result["overall"],
             "fix_list_total_after": result["fix_list_total"],
@@ -95,19 +101,22 @@ def repair_loop(board: dict, out_dir: str | Path,
         if error is not None:
             break
 
-    repaired = result["overall"] == "pass"
+    repaired = (result["overall"] == "pass"
+                and result["fix_list_total"] == 0)
     if not rounds:
         if repaired:
-            note = "初始验证已通过，无需修复"
-        elif _syntax_count(result) == 0:
-            note = "验证未通过但无语法类修复项，未尝试重生成"
+            note = "初始验证已通过且无待修复项，无需修复"
+        elif result["fix_list_total"] == 0:
+            note = "验证未通过但无语法/analyzer 类修复项，未尝试重生成"
         else:
             note = "验证未通过，未执行修复轮次"
     elif repaired:
-        note = f"{len(rounds)} 轮重生成后验证通过"
+        note = f"{len(rounds)} 轮重生成后验证通过且待修复清单清零"
     else:
-        note = (f"{len(rounds)} 轮重生成后仍未通过（可能为模板本身的 bug，"
-                "需修模板而非多跑轮次）")
+        note = (f"{len(rounds)} 轮重生成后仍未修复（总体 "
+                f"{result['overall']}，待修复清单 "
+                f"{result['fix_list_total']} 条；可能为模板本身的 bug "
+                "或生成器产不出的 stray 文件，需修模板/清文件而非多跑轮次）")
 
     record = {
         "repaired": repaired,
@@ -136,7 +145,7 @@ def _write_repair_report(out_dir: Path, record: dict) -> None:
 
     md_path = out_dir / REPORT_MD
     if md_path.is_file():
-        lines = ["", "## 修复循环（M5 回 M4，第一轮：语法类）", ""]
+        lines = ["", "## 修复循环（M5 回 M4：语法 + analyzer 类）", ""]
         lines.append(f"- 修复结果：**{'已修复' if record['repaired'] else '未修复'}**"
                      f"——{record['note']}")
         lines.append(f"- 轮次上限：{record['max_rounds']} 轮，实际执行："
@@ -146,12 +155,14 @@ def _write_repair_report(out_dir: Path, record: dict) -> None:
         for r in record["rounds"]:
             lines.append(
                 f"- 第 {r['round']} 轮：{r['action']}，修复前 syntax "
-                f"{r['syntax_items_before']} 条，总体 "
+                f"{r['syntax_items_before']} 条 / analyzer "
+                f"{r.get('analyzer_items_before', 0)} 条，总体 "
                 f"{r['overall_before']} → {r['overall_after']}，"
                 f"修复后待修复清单 {r['fix_list_total_after']} 条"
                 + (f"，错误：{r['error']}" if r.get("error") else ""))
         lines.append("")
-        lines.append("说明：本轮只处理语法类修复项；analyzer 类只记录、不触发"
-                     "重生成。重生成是确定性模板输出，模板本身的 bug 需修模板。")
+        lines.append("说明：语法与 analyzer 两类修复项都触发重生成；修复判定为"
+                     "总体 pass 且待修复清单清零。重生成是确定性模板输出，"
+                     "模板本身的 bug 需修模板。")
         with md_path.open("a", encoding="utf-8") as f:
             f.write("\n".join(lines) + "\n")

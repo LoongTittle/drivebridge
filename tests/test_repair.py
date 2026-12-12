@@ -1,7 +1,7 @@
-"""M5 回 M4 修正循环测试：以 RealDemo 生成物为输入，断言第一轮
-（语法类错误重生成回填）三条行为：干净生成物无需修复；注入到
-已生成文件的语法错误一轮重生成后修好；生成器产不出的 stray 文件
-修不好时轮数用完如实停下、不伪造通过；修复结果写进验证报告。
+"""M5 回 M4 修正循环测试：以 RealDemo 生成物为输入，断言语法类与
+analyzer 类两类行为：干净生成物无需修复；注入的语法错误 / analyzer
+发现（语法通过但空指针解引用）一轮重生成后修好；生成器产不出的
+stray 文件修不好时轮数用完如实停下、不伪造通过；修复结果写进报告。
 运行：python3 tests/test_repair.py"""
 import json
 import sys
@@ -83,7 +83,7 @@ def main() -> int:
         assert all(rr["syntax_items_before"] > 0 for rr in record3["rounds"]), \
             record3
         assert record3["final"]["overall"] == "fail", record3
-        assert "仍未通过" in record3["note"], record3
+        assert "仍未修复" in record3["note"], record3
         saved3 = json.loads((stray_dir / REPORT_JSON).read_text(
             encoding="utf-8"))
         assert saved3["repair"]["repaired"] is False, saved3
@@ -97,7 +97,41 @@ def main() -> int:
         record4 = repair_loop(board, empty)
         assert record4["repaired"] is False, record4
         assert record4["rounds"] == [], record4
-        assert "无语法类修复项" in record4["note"], record4
+        assert "无语法/analyzer 类修复项" in record4["note"], record4
+
+        # 5. 注入 analyzer 发现（语法通过、空指针解引用）：总体 pass 也要修，
+        #    1 轮重生成后 analyzer 项清零
+        an_dir = Path(tmp) / "analyzer"
+        _generate(an_dir)
+        target5 = an_dir / "bme280.c"
+        target5.write_text(
+            target5.read_text(encoding="utf-8")
+            + "\nint drivebridge_injected(void) { int *p = 0; return *p; }\n",
+            encoding="utf-8")
+        record5 = repair_loop(board, an_dir)
+        assert record5["repaired"] is True, record5
+        assert len(record5["rounds"]) == 1, record5
+        r5 = record5["rounds"][0]
+        assert r5["syntax_items_before"] == 0, r5
+        assert r5["analyzer_items_before"] > 0, r5
+        assert r5["overall_before"] == "pass", r5
+        assert record5["final"]["fix_list_total"] == 0, record5
+        assert "drivebridge_injected" not in target5.read_text(
+            encoding="utf-8"), target5
+
+        # 6. stray 文件只有 analyzer 发现：总体 pass 但修不掉，
+        #    2 轮用完如实报未修复，不被 pass 掩盖
+        stray_an = Path(tmp) / "stray_analyzer"
+        _generate(stray_an)
+        (stray_an / "stray_an.c").write_text(
+            "int stray_an(void) { int *p = 0; return *p; }\n",
+            encoding="utf-8")
+        record6 = repair_loop(board, stray_an)
+        assert record6["repaired"] is False, record6
+        assert len(record6["rounds"]) == 2, record6
+        assert record6["final"]["overall"] == "pass", record6
+        assert record6["final"]["fix_list_total"] > 0, record6
+        assert "仍未修复" in record6["note"], record6
 
     print("test_repair: all assertions passed")
     return 0

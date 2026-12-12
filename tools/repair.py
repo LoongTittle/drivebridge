@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """命令行入口：python3 tools/repair.py <工程目录> [输出目录]，
-解析 .eprj3、生成 M4 四类输出并跑 M5 回 M4 修正循环（第一轮：语法类）。
+解析 .eprj3、生成 M4 四类输出并跑 M5 回 M4 修正循环（语法 + analyzer 类）。
 退出码 0 = 最终验证通过，1 = 修复后仍未通过。"""
 import json
 import sys
