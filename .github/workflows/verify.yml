@@ -1,0 +1,38 @@
+name: DriveBridge verification
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-14 gcc-arm-none-eabi libnewlib-dev
+          mkdir -p "$RUNNER_TEMP/host"
+          ln -s /usr/bin/gcc-14 "$RUNNER_TEMP/host/gcc"
+          echo "$RUNNER_TEMP/host" >> "$GITHUB_PATH"
+      - name: Run regression suites
+        run: |
+          gcc --version
+          arm-none-eabi-gcc --version
+          python3 tools/test.py
+      - name: Host link and Cortex-M3 object compilation
+        run: python3 tools/demo.py -o build/demo --arm
+      - name: Preserve build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RealDemo
+          path: build/demo/
+          if-no-files-found: warn

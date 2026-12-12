@@ -21,8 +21,12 @@ def main() -> int:
 
     nets = {n["name"]: n for n in board["nets"]}
     assert "3V3" in nets and "GND" in nets and "+5V" in nets, "电源网络缺失"
-    assert len(nets["3V3"]["pins"]) >= 30, \
-        f"3V3 同名合并后引脚数异常: {len(nets['3V3']['pins'])}"
+    # 该页四种电源符号重复使用同一 partId。七个 3V3 标识各只能贡献一个端点。
+    power = nets["3V3"]["pins"]
+    assert sum(not pin["ref"] for pin in power) == 7, power
+    physical = [(p["ref"], p["pin"]) for p in power if p["ref"]]
+    assert len(physical) == len(set(physical)) == 15, physical
+    assert {("LDO1", "VOUT"), ("H2", "3"), ("H2", "20"), ("C14", "1")} <= set(physical)
     named = [n for n in nets if not n.startswith("NET-")]
     assert len(named) >= 35, f"命名网络数异常: {len(named)}"
     assert board["stats"]["unnamed_nets"] <= 10, "未命名网络过多"

@@ -28,7 +28,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from drivebridge.gen_app import write_app
+from drivebridge.gen_app import generate_app, write_app
 from drivebridge.gen_bsp import write_bsp
 from drivebridge.gen_driver import write_drivers
 from drivebridge.gen_pinmux import write_pinmux
@@ -37,9 +37,10 @@ from drivebridge.verify import REPORT_JSON, REPORT_MD, verify_generated
 DEFAULT_MAX_ROUNDS = 2
 
 
-def _regenerate(board: dict, out_dir: str | Path) -> list[str]:
-    """从 board.json 重新生成全部四类 M4 输出，返回写出的文件名。"""
+def generate_all(board: dict, out_dir: str | Path) -> dict:
+    """从 board.json 重新生成全部四类 M4 输出，汇总应用引用和生成告警。"""
     out_dir = Path(out_dir)
+    app = generate_app(board)
     written: list[str] = []
     write_pinmux(board, out_dir)
     written.append("pinmux.h")
@@ -47,9 +48,10 @@ def _regenerate(board: dict, out_dir: str | Path) -> list[str]:
     written += [p.name for p in paths.values()]
     paths = write_drivers(board, out_dir)
     written += [p.name for p in paths.values()]
-    paths = write_app(board, out_dir)
+    paths = write_app(board, out_dir, result=app)
     written += [p.name for p in paths.values()]
-    return sorted(set(written))
+    return {"files": sorted(set(written)), "devices": app["devices"],
+            "buses": app["buses"], "warnings": app["warnings"]}
 
 
 def _kind_count(result: dict, kind: str) -> int:
@@ -79,7 +81,7 @@ def repair_loop(board: dict, out_dir: str | Path,
         analyzer_before = _kind_count(result, "analyzer")
         overall_before = result["overall"]
         try:
-            _regenerate(board, out_dir)
+            generate_all(board, out_dir)
             action = "regenerate"
             error = None
         except Exception as exc:  # 生成器拒绝瞎猜时会抛错，如实记录并停下

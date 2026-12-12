@@ -72,7 +72,15 @@ def generate_app(board: dict, devices: dict | None = None) -> dict:
         ]
     lines += [
         "",
+        "    /* 常驻主循环是固件入口的预期行为，仅豁免此循环头。 */",
+        "#if defined(__GNUC__) && __GNUC__ >= 14 && !defined(__clang__)",
+        '#pragma GCC diagnostic push',
+        '#pragma GCC diagnostic ignored "-Wanalyzer-infinite-loop"',
+        "#endif",
         "    while (1) {",
+        "#if defined(__GNUC__) && __GNUC__ >= 14 && !defined(__clang__)",
+        "#pragma GCC diagnostic pop",
+        "#endif",
     ]
     if names:
         lines.append(
