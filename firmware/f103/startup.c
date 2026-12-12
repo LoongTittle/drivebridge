@@ -20,3 +20,13 @@ const uintptr_t vectors[16 + 43] = {
     [1] = (uintptr_t)reset_handler,
     [2 ... 58] = (uintptr_t)halt
 };
+
+/* GCC can lower aggregate zero-initialization to memset even with
+ * -ffreestanding. The target does not link the hosted C library. */
+#include <stddef.h>
+void *memset(void *dest, int value, size_t count)
+{
+    volatile unsigned char *out = dest;
+    while (count--) *out++ = (unsigned char)value;
+    return dest;
+}
