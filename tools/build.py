@@ -1,0 +1,28 @@
+"""一条命令完成原理图预检、代码生成与验证。"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from drivebridge.pipeline import build
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path, help="含 .eprj3 的工程目录")
+    parser.add_argument("-o", "--output", type=Path, required=True, help="新的输出目录")
+    parser.add_argument("--arm", action="store_true", help="要求 ARM 裸机目标文件编译通过")
+    args = parser.parse_args()
+    try:
+        result = build(args.project, args.output, arm=args.arm)
+    except OSError as exc:
+        result = {"status": "error", "stage": "output", "reason": str(exc)}
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return {"pass": 0, "pass_with_warnings": 0, "blocked": 1, "fail": 1,
+            "error": 2}[result["status"]]
+
+
+if __name__ == "__main__":
+    sys.exit(main())
