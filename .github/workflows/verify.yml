@@ -28,7 +28,7 @@ jobs:
           arm-none-eabi-gcc --version
           python3 tools/test.py
       - name: Host link and Cortex-M3 object compilation
-        run: python3 tools/build.py tests/fixtures/RealDemo -o build/demo --arm
+        run: python3 tools/demo.py -o build/demo --arm
       - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
