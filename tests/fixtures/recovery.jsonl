@@ -1,0 +1,5 @@
+{"seq":0,"status":0,"attempts":1,"address":118,"temperature_centi_c":2508,"humidity_centi_pct":5073}
+{"seq":1,"status":1,"attempts":3}
+{"seq":2,"status":0,"attempts":2,"address":118,"temperature_centi_c":2508,"humidity_centi_pct":5073}
+{"seq":3,"status":0,"attempts":1,"address":118,"temperature_centi_c":2509,"humidity_centi_pct":5072}
+{"seq":4,"status":0,"attempts":1,"address":118,"temperature_centi_c":2510,"humidity_centi_pct":5071}
