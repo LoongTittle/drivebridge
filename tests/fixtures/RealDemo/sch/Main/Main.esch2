@@ -2,18 +2,18 @@
 {"type":"PART","ticket":2,"id":"STM32F103C8T6.1"}||{"name":"STM32F103C8T6"}|
 {"type":"PIN","ticket":3,"id":"e5"}||{"partId":"STM32F103C8T6.1","x":-20,"y":10,"length":10,"rotation":180}|
 {"type":"ATTR","ticket":4,"id":"a1"}||{"parentId":"e5","key":"Pin Name","value":"PB6"}|
-{"type":"ATTR","ticket":5,"id":"a2"}||{"parentId":"e5","key":"Pin Number","value":"25"}|
+{"type":"ATTR","ticket":5,"id":"a2"}||{"parentId":"e5","key":"Pin Number","value":"42"}|
 {"type":"PIN","ticket":6,"id":"e6"}||{"partId":"STM32F103C8T6.1","x":-20,"y":0,"length":10,"rotation":180}|
 {"type":"ATTR","ticket":7,"id":"a3"}||{"parentId":"e6","key":"Pin Name","value":"PB7"}|
-{"type":"ATTR","ticket":8,"id":"a4"}||{"parentId":"e6","key":"Pin Number","value":"26"}|
+{"type":"ATTR","ticket":8,"id":"a4"}||{"parentId":"e6","key":"Pin Number","value":"43"}|
 {"type":"DOCHEAD","ticket":9,"id":"dh2"}||{"docType":"SYMBOL","uuid":"sym-sensor-0001"}|
 {"type":"PART","ticket":10,"id":"BME280.1"}||{"name":"BME280"}|
 {"type":"PIN","ticket":11,"id":"e5"}||{"partId":"BME280.1","x":20,"y":10,"length":10,"rotation":0}|
 {"type":"ATTR","ticket":12,"id":"a1"}||{"parentId":"e5","key":"Pin Name","value":"SCL"}|
-{"type":"ATTR","ticket":13,"id":"a2"}||{"parentId":"e5","key":"Pin Number","value":"5"}|
+{"type":"ATTR","ticket":13,"id":"a2"}||{"parentId":"e5","key":"Pin Number","value":"4"}|
 {"type":"PIN","ticket":14,"id":"e6"}||{"partId":"BME280.1","x":20,"y":0,"length":10,"rotation":0}|
 {"type":"ATTR","ticket":15,"id":"a3"}||{"parentId":"e6","key":"Pin Name","value":"SDA"}|
-{"type":"ATTR","ticket":16,"id":"a4"}||{"parentId":"e6","key":"Pin Number","value":"6"}|
+{"type":"ATTR","ticket":16,"id":"a4"}||{"parentId":"e6","key":"Pin Number","value":"3"}|
 {"type":"DOCHEAD","ticket":17,"id":"dh3"}||{"docType":"DEVICE","uuid":"dev-mcu-0001"}|
 {"type":"META","ticket":18,"id":"META"}||{"title":"STM32F103C8T6"}|
 {"type":"DOCHEAD","ticket":19,"id":"dh4"}||{"docType":"SCH_PAGE","uuid":"page-0001"}|

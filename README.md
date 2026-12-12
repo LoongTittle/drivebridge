@@ -15,7 +15,7 @@ python3 tools/demo.py -o build/review
 | 验收目标 | 命令 | 预期结果 |
 | --- | --- | --- |
 | 核对物理脚号并生成 | `python3 tools/build.py tests/fixtures/RealDemo --netlist tests/fixtures/netlists/expected.net -o build/a` | 4/4 端点一致，BME280 宿主链接成功，退出 0 |
-| 拦截信号交换 | `python3 tools/build.py tests/fixtures/RealDemo --netlist tests/fixtures/netlists/swapped.net -o build/b` | U2-5、U2-6 不符，保留差异，不生成代码，退出 1 |
+| 拦截信号交换 | `python3 tools/build.py tests/fixtures/RealDemo --netlist tests/fixtures/netlists/swapped.net -o build/b` | U2-4、U2-3 不符，保留差异，不生成代码，退出 1 |
 | 未支持的器件 | `python3 tools/build.py tests/fixtures/DemoSensor -o build/c` | AP3216C 跳过，空应用告警，退出 0 |
 | 真实工程解析 | `python3 tools/build.py tests/fixtures/RA6E2 -o build/d` | 35 个器件、46 个网络，预检阻断，退出 1 |
 

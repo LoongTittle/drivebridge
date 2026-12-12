@@ -13,7 +13,7 @@ from drivebridge.pipeline import build
 FIXTURES = ROOT / "tests/fixtures"
 CASES = [
     ("match", "正常接线", "RealDemo", "expected.net", "4 个端点一致，BME280 宿主链接通过"),
-    ("swap", "交换两条信号", "RealDemo", "swapped.net", "定位 U2-5、U2-6，阻止生成"),
+    ("swap", "交换两条信号", "RealDemo", "swapped.net", "定位 U2-4、U2-3，阻止生成"),
     ("unknown", "未知外设", "DemoSensor", None, "跳过 AP3216C，明确提示空应用骨架"),
     ("real", "真实工程", "RA6E2", None, "35 个器件、46 个网络，预检阻止生成"),
 ]
@@ -33,7 +33,7 @@ def evaluate(case, result, out):
         diff = json.loads((out / "netlist_diff.json").read_text(encoding="utf-8"))
         rows = diff["differences"]
         return (status == "blocked" and not (out / "generated").exists()
-                and {r["endpoint"] for r in rows} == {"U2-5", "U2-6"},
+                and {r["endpoint"] for r in rows} == {"U2-4", "U2-3"},
                 "；".join(f'{r["endpoint"]} 参考 {r["reference"]}，解析 {r["parsed"]}' for r in rows))
     if case == "unknown":
         gen = result.get("generation", {})
