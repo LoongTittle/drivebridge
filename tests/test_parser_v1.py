@@ -25,7 +25,7 @@ def main() -> int:
     assert sda_pins == {("U1", "PB7"), ("U2", "SDA")}, f"SDA 连接不符: {sda_pins}"
 
     u1_pins = {p["name"]: p for p in comps["U1"]["pins"]}
-    assert u1_pins["PB6"]["net"] == "I2C1_SCL" and u1_pins["PB6"]["number"] == "25"
+    assert u1_pins["PB6"]["net"] == "I2C1_SCL" and u1_pins["PB6"]["number"] == "42"
     assert board["stats"]["documents"] == 4, f"文档分段不符: {board['stats']['documents']}"
     assert board["stats"]["unconnected_pins"] == 0, "不应有未连接引脚"
     print("test_parser_v1: ALL PASS")

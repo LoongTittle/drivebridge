@@ -20,18 +20,18 @@ NETS = FIXTURES / "netlists"
 def main():
     text = (NETS / "expected.net").read_text(encoding="utf-8")
     board = parse_project(DEMO)
-    decorated = "\ufeff[\nU1\nLQFP48\n]\n" + text.replace("U1-25", "U1-25 Part-25 Input")
+    decorated = "\ufeff[\nU1\nLQFP48\n]\n" + text.replace("U1-42", "U1-42 Part-42 Input")
     result = compare_netlist(board, decorated.replace("\n", "\r\n"))
     assert result["matched"] == 4 and result["status"] == "match"
     for malformed in ("", "()", "(\nN\nU1-1", "(\nN\n)\n", text + text,
-                      text.replace("U1-25", "U2-5"), text.replace("U1-25", "?")):
+                      text.replace("U1-42", "U2-4"), text.replace("U1-42", "?")):
         try:
             read_protel(malformed)
         except ValueError:
             continue
         raise AssertionError(malformed)
-    missing = compare_netlist(board, text.replace("U1-25", "U3-4"))
-    assert {row["endpoint"] for row in missing["differences"]} == {"U3-4", "U1-25"}
+    missing = compare_netlist(board, text.replace("U1-42", "U3-4"))
+    assert {row["endpoint"] for row in missing["differences"]} == {"U3-4", "U1-42"}
     board["components"][0]["pins"][0]["number"] = ""
     assert compare_netlist(board, text)["unresolved"][0]["pin"] == "PB6"
 
@@ -41,7 +41,7 @@ def main():
         assert build(DEMO, bad, netlist=NETS / "swapped.net")["status"] == "blocked"
         assert not (bad / "generated").exists()
         diff = json.loads((bad / "netlist_diff.json").read_text(encoding="utf-8"))
-        assert [d["endpoint"] for d in diff["differences"]] == ["U2-5", "U2-6"]
+        assert [d["endpoint"] for d in diff["differences"]] == ["U2-3", "U2-4"]
         assert diff["matched"] == 2
         real_run = subprocess.run
 

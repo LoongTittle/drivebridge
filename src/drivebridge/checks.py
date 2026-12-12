@@ -10,6 +10,7 @@
 - C7 interface_pin_mismatch：网络名指明的总线引脚与知识库固定复用不符
   （C7 仅对 confidence=verified 的固定复用做硬检查；flexible 器件跳过）
 - C8 已知外设接口不完整或接反
+- C9 已知封装的信号名与物理脚号不符
 """
 from __future__ import annotations
 
@@ -18,6 +19,12 @@ import re
 from pathlib import Path
 
 DEVICES_PATH = Path(__file__).resolve().parents[2] / "data" / "devices.json"
+
+# STM32F103x8 LQFP48 引脚图与 Bosch BST-BME280-DS002 封装图。
+PACKAGE_PINS = {
+    "STM32F103C8T6": {"PB6": "42", "PB7": "43", "PA9": "30"},
+    "BME280": {"SCL": "4", "SCK": "4", "SDA": "3", "SDI": "3"},
+}
 
 POWER_NAMES = {"VCC", "3V3", "3.3V", "5V", "GND", "VDD", "VSS"}
 I2C_RE = re.compile(r"I2C\d*[_-]?(SCL|SDA)", re.IGNORECASE)
@@ -158,6 +165,14 @@ def check_board(board: dict, devices: dict | None = None) -> dict:
         if connections and len(matching_interfaces(kb, connections)) != 1:
             add("C8", "fail", f"{comp['ref']}（{comp['part']}）总线接线不完整或信号不符",
                 "；".join(f"{name} → {pin}" for name, pin in sorted(connections)))
+
+    for comp in comps:
+        pinout = PACKAGE_PINS.get(comp.get("part"), {})
+        for pin in comp.get("pins", []):
+            expected = pinout.get(pin.get("name"))
+            if expected and pin.get("number") and str(pin["number"]) != expected:
+                add("C9", "fail", f"{comp['ref']}.{pin['name']} 脚号不符",
+                    f"{comp['part']} 预期 {expected}，原理图为 {pin['number']}")
 
     fails = sum(1 for f in findings if f["severity"] == "fail")
     warns = sum(1 for f in findings if f["severity"] == "warn")

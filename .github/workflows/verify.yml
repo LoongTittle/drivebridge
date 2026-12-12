@@ -29,6 +29,21 @@ jobs:
           python3 tools/test.py
       - name: Host link and Cortex-M3 object compilation
         run: python3 tools/demo.py -o build/demo --arm
+      - name: Link and inspect STM32F103 reference image
+        run: |
+          python3 tools/build.py tests/fixtures/RealDemo --firmware --netlist tests/fixtures/netlists/expected.net -o build/demo/target
+          arm-none-eabi-size build/demo/target/firmware/sensor.elf
+      - name: Replay sensor outage on the linked ARM binary
+        run: |
+          python3 -m venv build/venv
+          build/venv/bin/pip install unicorn==2.1.4
+          build/venv/bin/python tests/arm_replay.py build/demo/target/firmware/sensor.bin
+          python3 tools/telemetry.py --recovery --replay build/demo/target/firmware/emulated.jsonl -o build/demo/recovery
+          python3 tools/evidence.py build/demo
+      - name: MCP client and server integration
+        run: |
+          build/venv/bin/pip install -r requirements-agent.txt
+          build/venv/bin/python tests/agent_stdio.py
       - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
