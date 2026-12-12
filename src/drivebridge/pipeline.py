@@ -8,6 +8,7 @@ from tempfile import TemporaryDirectory
 
 from drivebridge.checks import check_board, load_devices
 from drivebridge.gen_pinmux import find_mcu
+from drivebridge.netlist import compare_netlist, export_netlist
 from drivebridge.parser import parse_project
 from drivebridge.repair import generate_all, repair_loop
 from drivebridge.verify import run_compiler
@@ -42,7 +43,9 @@ def compile_sources(directory: Path, cpu: str | None = None) -> dict:
             "sources": len(sources)}
 
 
-def build(project: Path, output: Path, *, arm: bool = False) -> dict:
+def build(project: Path, output: Path, *, arm: bool = False,
+          netlist: Path | None = None, session: str | None = None,
+          cli: str = "lceda-pro") -> dict:
     """输出目录必须不存在。拒绝混入旧源文件或覆盖手写代码。"""
     output.mkdir(parents=True, exist_ok=False)
     generated = output / "generated"
@@ -58,6 +61,24 @@ def build(project: Path, output: Path, *, arm: bool = False) -> dict:
         checks = check_board(board)
         _save(output / "checks.json", checks)
         report["checks"] = checks["summary"]
+        if netlist is not None or session is not None:
+            report["stage"] = "netlist"
+            if netlist is not None and session is not None:
+                raise ValueError("会话与离线网表只能选择一种")
+            if netlist is not None:
+                text = netlist.read_bytes().decode("utf-8")
+            else:
+                text = export_netlist(session, cli)
+            audit = compare_netlist(board, text)
+            audit["source"] = "file" if netlist is not None else "cli"
+            _save(output / "netlist_diff.json", audit)
+            report["netlist"] = {k: audit[k] for k in
+                                 ("source", "status", "matched", "reference_endpoints")}
+            if audit["status"] != "match":
+                report.update(status="blocked", reason="网表核对未通过，详见 netlist_diff.json")
+                return report
+
+        report["stage"] = "check"
         if checks["verdict"] == "BLOCKED":
             report.update(status="blocked", reason="原理图检查未通过，详见 checks.json")
             return report
