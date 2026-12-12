@@ -2,6 +2,19 @@
 
 从嘉立创 EDA 专业版工程提取引脚和网络，检查接线，生成 C 固件骨架，并记录每一步的验证结果。面向嘉立创 EDA AI 驱动硬件开发工具生态热身赛 · AI Agent 赛道。
 
+## 从原理图到运行证据
+
+[参考固件与板级复核](docs/firmware.md) · [Agent 接入与复现提示词](docs/agent.md)
+
+| 要验证的问题 | 实现与证据 |
+| --- | --- |
+| 原理图和参考网表都写错了脚号怎么办？ | C9 按 F103 与 BME280 的已知封装映射独立校验指定信号 |
+| 主控能否加载程序？ | `--firmware` 为指定接线链接 ELF 和 BIN，检查栈顶、Thumb 入口、Flash 容量 |
+| 外设掉线后软件会怎样？ | CI 从 BIN 复位向量执行，模拟 GPIO 总线中断应答，检查串口状态序列及温湿度 |
+| Agent 如何复现？ | MCP stdio 提供工程预检、网表核对、构建、遥测回放四个工具 |
+
+在 GitHub Actions 对应运行下载 RealDemo 制品并解压。打开 index.html 查看四组原理图验收，进入 target/firmware 查看 sensor.bin、sensor.elf 和 emulated.jsonl，recovery/result.json 给出恢复判定。仿真未覆盖板级时序、真实温湿度精度和电气噪声。
+
 ## 评委复现与目标验收表
 
 在 Ubuntu 24.04 使用 `sudo apt-get install python3 gcc` 安装基础工具。ARM 检查另需 `gcc-arm-none-eabi` 和 `libnewlib-dev`。克隆仓库并进入根目录，运行：
@@ -70,13 +83,13 @@ Agent 调用时直接读取标准输出的 JSON。遇到 `blocked` 提供检查�
 python3 tools/build.py tests/fixtures/RealDemo -o build/arm-demo --arm
 ```
 
-当前映射覆盖知识库的 STM32F103C8T6 和 STM32F407ZGT6。该选项逐文件编译 ARM 目标文件，缺少工具链或不支持的主控会返回错误。宿主链接和 ARM 编译使用临时目录，不执行生成程序。尚未接入启动文件、目标链接脚本或板级测试。
+当前映射覆盖知识库的 STM32F103C8T6 和 STM32F407ZGT6。该选项逐文件编译 ARM 目标文件，缺少工具链或不支持的主控会返回错误。宿主链接和 ARM 编译使用临时目录，不执行生成程序。完整链接请单独启用 `--firmware`，目前仅支持上述 F103 参考接线。
 
 ## 能力边界
 
 - 真实 RA6E2 样例解析出 35 个器件、46 个网络。当前预检报告 29 条单引脚网络，需结合原图复核。知识库尚未支持该主控。
 - 总线识别依赖规范网名，如 `I2C1_SCL`、`I2C1_SDA`。上拉检查只追踪直连正电源的两端电阻，不判断阻值、模块内部上拉或实际电平。
-- 已有 BME280 和 SSD1306 的 I²C 驱动骨架。寄存器读写、业务逻辑和板级初始化需要补全。同型号多实例会拒绝覆盖同名文件。
+- 通用模板提供 BME280 和 SSD1306 的 I²C 驱动骨架。寄存器读写、业务逻辑和板级初始化需要补全。同型号多实例会拒绝覆盖同名文件。
 - 旧的 `tools/gen_*.py` 可独立调试模板，会跳过统一预检。单独调用 `tools/repair.py` 可能覆盖生成目录里的人工修改。
 
 [开发指导](docs/开发指导.md) · [开发日志](docs/devlog) · [器件知识库](data/devices.json)
