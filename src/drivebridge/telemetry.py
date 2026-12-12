@@ -51,7 +51,7 @@ def assess(lines: list[str], recovery: bool = False, minimum: int = 3) -> dict:
     prev = None
     address = None
     good = consecutive = bad = 0
-    observed_loss = False
+    first_loss = None
     for i, line in enumerate(lines, 1):
         try:
             row = json.loads(line)
@@ -69,7 +69,8 @@ def assess(lines: list[str], recovery: bool = False, minimum: int = 3) -> dict:
                 bad += 1
                 consecutive = 0
                 if recovery and status == 1 and attempts == 3 and good:
-                    observed_loss = True
+                    if first_loss is None:
+                        first_loss = good
                 else:
                     errors.append(f"第 {i} 帧异常状态 {status}")
                 continue
@@ -85,10 +86,11 @@ def assess(lines: list[str], recovery: bool = False, minimum: int = 3) -> dict:
             errors.append(f"第 {i} 帧无效：{exc}")
     if len(lines) < minimum:
         errors.append(f"仅收到 {len(lines)}/{minimum} 帧")
-    if recovery and not observed_loss:
+    if recovery and first_loss is None:
         errors.append("缺少正常采样后的总线失联证据")
     if consecutive < 3:
         errors.append("结尾缺少连续三帧正常采样")
     return {"status": "fail" if errors else "pass", "frames": len(lines),
+            "valid_before_first_loss": first_loss, "consecutive_final": consecutive,
             "valid_samples": good, "fault_frames": bad, "address": address,
             "mode": "recovery" if recovery else "steady", "errors": errors}

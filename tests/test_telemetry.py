@@ -10,7 +10,9 @@ from drivebridge.telemetry import assess, capture
 
 def main():
     rows = (Path(__file__).parent / "fixtures/recovery.jsonl").read_text().splitlines()
-    assert assess(rows, True)["status"] == "pass"
+    report = assess(rows, True)
+    assert report["status"] == "pass"
+    assert report["valid_before_first_loss"] == 1 and report["consecutive_final"] == 3
     assert assess(rows)["status"] == "fail"
     assert assess(rows[2:])["status"] == "pass"
     assert assess(rows[2:], True)["status"] == "fail"

@@ -39,6 +39,7 @@ jobs:
           build/venv/bin/pip install unicorn==2.1.4
           build/venv/bin/python tests/arm_replay.py build/demo/target/firmware/sensor.bin
           python3 tools/telemetry.py --recovery --replay build/demo/target/firmware/emulated.jsonl -o build/demo/recovery
+          python3 tools/evidence.py build/demo
       - name: MCP client and server integration
         run: |
           build/venv/bin/pip install -r requirements-agent.txt
