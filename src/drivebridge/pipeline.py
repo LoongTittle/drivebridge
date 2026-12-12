@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from drivebridge.checks import check_board, load_devices
+from drivebridge.firmware import link_firmware, validate_profile
 from drivebridge.gen_pinmux import find_mcu
 from drivebridge.netlist import compare_netlist, export_netlist
 from drivebridge.parser import parse_project
@@ -43,14 +44,14 @@ def compile_sources(directory: Path, cpu: str | None = None) -> dict:
             "sources": len(sources)}
 
 
-def build(project: Path, output: Path, *, arm: bool = False,
+def build(project: Path, output: Path, *, arm: bool = False, firmware: bool = False,
           netlist: Path | None = None, session: str | None = None,
           cli: str = "lceda-pro") -> dict:
     """输出目录必须不存在。拒绝混入旧源文件或覆盖手写代码。"""
     output.mkdir(parents=True, exist_ok=False)
     generated = output / "generated"
     report = {"status": "error", "stage": "parse", "output": str(output),
-              "arm_requested": arm}
+              "arm_requested": arm, "firmware_requested": firmware}
     try:
         board = parse_project(project)
         _save(output / "board.json", board)
@@ -83,6 +84,14 @@ def build(project: Path, output: Path, *, arm: bool = False,
             report.update(status="blocked", reason="原理图检查未通过，详见 checks.json")
             return report
 
+        if firmware:
+            report["stage"] = "profile"
+            try:
+                validate_profile(board)
+            except ValueError as exc:
+                report.update(status="blocked", reason=str(exc))
+                return report
+
         report["stage"] = "generate"
         report["generation"] = generate_all(board, generated)
         report["stage"] = "verify"
@@ -113,6 +122,13 @@ def build(project: Path, output: Path, *, arm: bool = False,
             report["arm_compile"] = compile_sources(generated, cpu)
             if report["arm_compile"]["status"] != "pass":
                 report.update(status="fail", reason="ARM 目标文件编译失败")
+                return report
+
+        if firmware:
+            report["stage"] = "firmware"
+            report["firmware"] = link_firmware(output / "firmware")
+            if report["firmware"]["status"] != "pass":
+                report.update(status="fail", reason="参考固件链接或导出失败")
                 return report
 
         warnings = checks["summary"]["warn"] or report["generation"]["warnings"]

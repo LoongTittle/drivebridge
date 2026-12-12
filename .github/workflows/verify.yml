@@ -29,6 +29,10 @@ jobs:
           python3 tools/test.py
       - name: Host link and Cortex-M3 object compilation
         run: python3 tools/demo.py -o build/demo --arm
+      - name: Link and inspect STM32F103 reference image
+        run: |
+          python3 tools/build.py tests/fixtures/RealDemo --firmware --netlist tests/fixtures/netlists/expected.net -o build/demo/target
+          arm-none-eabi-size build/demo/target/firmware/sensor.elf
       - name: Preserve build evidence
         if: always()
         uses: actions/upload-artifact@v4
