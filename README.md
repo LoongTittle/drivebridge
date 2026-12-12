@@ -2,6 +2,39 @@
 
 从嘉立创 EDA 专业版工程提取引脚和网络，检查接线，生成 C 固件骨架，并记录每一步的验证结果。面向嘉立创 EDA AI 驱动硬件开发工具生态热身赛 · AI Agent 赛道。
 
+## 评委复现与目标验收表
+
+在 Ubuntu 24.04 使用 `sudo apt-get install python3 gcc` 安装基础工具。ARM 检查另需 `gcc-arm-none-eabi` 和 `libnewlib-dev`。克隆仓库并进入根目录，运行：
+
+```sh
+python3 tools/demo.py -o build/review
+```
+
+打开 `build/review/index.html` 查看四个案例，也可读取 `acceptance.json`。退出码 0 表示四组行为均符合预期。每个案例可单独执行，以下命令使用独立输出目录。
+
+| 验收目标 | 命令 | 预期结果 |
+| --- | --- | --- |
+| 核对物理脚号并生成 | `python3 tools/build.py tests/fixtures/RealDemo --netlist tests/fixtures/netlists/expected.net -o build/a` | 4/4 端点一致，BME280 宿主链接成功，退出 0 |
+| 拦截信号交换 | `python3 tools/build.py tests/fixtures/RealDemo --netlist tests/fixtures/netlists/swapped.net -o build/b` | U2-5、U2-6 不符，保留差异，不生成代码，退出 1 |
+| 未支持的器件 | `python3 tools/build.py tests/fixtures/DemoSensor -o build/c` | AP3216C 跳过，空应用告警，退出 0 |
+| 真实工程解析 | `python3 tools/build.py tests/fixtures/RA6E2 -o build/d` | 35 个器件、46 个网络，预检阻断，退出 1 |
+
+前两份 .net 是人工构造的测试输入，仅用于验证比对算法。真实解析准确率需要另行导出同版本、同范围的官方网表。四组样例不计作实板验证。
+
+## 接入嘉立创 EDA 专业版 CLI
+
+已有网表可直接使用 `--netlist 文件.net`。如需读取编辑器画布，在安装专业版且 CLI 位于 PATH 的机器上操作：
+
+1. 执行 `lceda-pro doctor`，再执行 `lceda-pro open --path "/绝对路径/工程/工程.eprj3"`。
+2. 确认目标原理图已激活、磁盘工程已保存，且画布和输入目录覆盖同一组图页。取 open 返回的 `value.sessionId`。
+3. 执行 `python3 tools/build.py "/绝对路径/工程" --session "替换为会话ID" -o build/live`。国际版可加 `--cli easyeda-pro`，也支持可执行文件绝对路径。
+
+DriveBridge 只使用传入的会话。等待文档同步后调用 `sch_ManufactureData.getNetlistFile` 读取 Protel2，不写图、不保存、不关闭会话。该 API 处于 Beta 阶段。当前用模拟 CLI 回包验证协议，真实版本兼容性待测。若客户端不支持该 API，可在编辑器手动导出 Protel2 再用离线模式。
+
+查看 `netlist_diff.json` 中的参考值、解析值、无法映射的引脚与参考文本 SHA-256。遇到同名引脚无法唯一确定脚号、不同网名或端点缺失时停止生成。自动网名只对 `NET-数字` 和 `$数字N数字` 采用端点集合匹配。发生差异时先核对工程版本和导出范围，不能直接断言原理图接错。
+
+[官方 CLI 指南](https://prodocs.lceda.cn/cn/api/guide/cli.html) · [网表 API](https://prodocs.lceda.cn/cn/api/reference/pro-api.sch_manufacturedata.getnetlistfile.html) · [赛事要求](https://oshwhub.com/activities/ai-hardware-tool-ecosystem)
+
 ## 运行第一个工程
 
 需要 Python 3.10+ 和支持 `-fanalyzer` 的 GNU GCC。内核仅依赖 Python 标准库，无需启动 EDA 客户端。在仓库根目录执行：
