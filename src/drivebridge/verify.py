@@ -27,6 +27,7 @@
 from __future__ import annotations
 
 import json
+import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -35,38 +36,33 @@ REPORT_JSON = "verification_report.json"
 REPORT_MD = "verification_report.md"
 
 
-def _analyze_file(path: Path, include_dir: Path) -> list[str]:
-    """对单个 .c 做 gcc -fanalyzer 静态分析，返回发现摘要行。
-
-    用 ``-c -o /dev/null`` 做真实编译（-fsyntax-only 下分析器不工作，
-    已实测）。stderr 里含 "warning:" 的行即一条发现；分析器事件追踪
-    的多行细节不收进摘要，只保留首行，便于报告阅读。
-    分析失败（如缺头文件导致编译失败）时不伪造空发现：返回带
-    "analyzer-error:" 前缀的说明行，由调用方如实记录。
-    """
-    cmd = ["gcc", "-fanalyzer", "-c", "-Wall", "-Wextra",
-           f"-I{include_dir}", str(path), "-o", "/dev/null"]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    findings = [line.strip() for line in proc.stderr.splitlines()
-                if "warning:" in line]
-    if proc.returncode != 0 and not findings:
-        findings = [f"analyzer-error: {path.name} 分析编译失败 "
-                    f"(exit {proc.returncode})"]
-    return findings
+def run_compiler(cmd: list[str], timeout: int = 120) -> subprocess.CompletedProcess:
+    """统一诊断语言，避免非英文系统漏掉 warning。"""
+    return subprocess.run(cmd, capture_output=True, text=True, errors="replace",
+                          env={**os.environ, "LC_ALL": "C"}, timeout=timeout)
 
 
 def _check_file(path: Path, include_dir: Path) -> dict:
-    """对单个 .c 做 gcc 语法检查，返回逐文件结果。"""
-    cmd = ["gcc", "-fsyntax-only", "-Wall", "-Wextra",
-           f"-I{include_dir}", str(path)]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=60)
-    warnings = [line for line in proc.stderr.splitlines() if line.strip()]
-    return {
-        "file": path.name,
-        "status": "pass" if proc.returncode == 0 else "fail",
-        "warnings": warnings,
-        "analyzer_findings": _analyze_file(path, include_dir),
-    }
+    result = {"file": path.name, "status": "error", "warnings": [],
+              "analyzer_findings": []}
+    args = ["-Wall", "-Wextra", f"-I{include_dir}", str(path.resolve())]
+    try:
+        proc = run_compiler(["gcc", "-fsyntax-only", *args], timeout=60)
+        result["warnings"] = proc.stderr.splitlines()
+        if proc.returncode:
+            result["status"] = "fail"
+            return result
+        proc = run_compiler(["gcc", "-fanalyzer", "-c", *args, "-o", os.devnull])
+        if proc.returncode:
+            result["error"] = proc.stderr.strip() or f"分析失败 (exit {proc.returncode})"
+            return result
+        result["analyzer_findings"] = [
+            line.strip() for line in proc.stderr.splitlines()
+            if "warning:" in line and "-Wanalyzer-" in line]
+        result["status"] = "pass"
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        result["error"] = str(exc)
+    return result
 
 
 def _build_fix_list(files: list[dict]) -> list[dict]:
@@ -118,6 +114,8 @@ def verify_generated(out_dir: str | Path) -> dict:
     fix_list = _build_fix_list(files)
     if not files:
         overall, reason = "fail", "目录内未发现可验证的 .c 文件"
+    elif any(f["status"] == "error" for f in files):
+        overall, reason = "error", "编译器或静态分析未完成，详见逐文件诊断"
     elif any(f["status"] == "fail" for f in files):
         overall, reason = "fail", "存在语法检查未通过的文件"
     else:
@@ -200,6 +198,8 @@ def _write_reports(out_dir: Path, result: dict) -> dict[str, Path]:
         "",
     ]
     for f in result["files"]:
+        if "error" in f:
+            lines.append(f"- `{f['file']}`：{f['error']}")
         for w in f["warnings"]:
             lines.append(f"- `{f['file']}`：{w}")
     md_path = out_dir / REPORT_MD

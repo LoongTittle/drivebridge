@@ -4,6 +4,8 @@
 import json
 import sys
 import tempfile
+import subprocess
+from unittest.mock import patch
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
@@ -106,6 +108,12 @@ def main() -> int:
         saved4 = json.loads((probe_dir / REPORT_JSON).read_text(
             encoding="utf-8"))
         assert saved4["analyzer_findings_total"] > 0, saved4
+
+        with patch("drivebridge.verify.run_compiler",
+                   side_effect=subprocess.TimeoutExpired("gcc", 60)):
+            timeout = verify_generated(probe_dir)
+            assert timeout["overall"] == "error" and not timeout["fix_list"]
+            assert "timed out" in (probe_dir / REPORT_MD).read_text(encoding="utf-8")
 
     print("test_verify: all assertions passed")
     return 0
