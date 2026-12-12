@@ -8,7 +8,8 @@
 - C5 power_rail：缺少电源网络（VCC/3V3/5V/GND 任一）
 - C6 single_pin_net：网络只有 1 个引脚（悬空或提取不完整）
 - C7 interface_pin_mismatch：网络名指明的总线引脚与知识库固定复用不符
-  （仅对 confidence=verified 的固定复用做硬检查；flexible 器件跳过）
+  （C7 仅对 confidence=verified 的固定复用做硬检查；flexible 器件跳过）
+- C8 已知外设接口不完整或接反
 """
 from __future__ import annotations
 
@@ -33,6 +34,35 @@ def _is_i2c_net(name: str) -> bool:
     return bool(I2C_RE.search(name or "")) or "I2C" in (name or "").upper()
 
 
+def peripheral_connections(comp: dict, kb: dict, nets: list[dict]) -> set:
+    """从网表读取外设总线端点，兼容没有 components[].pins 的旧格式。"""
+    buses = {i["bus"] for i in kb["interfaces"]}
+    if "I2C" in buses:
+        buses.add("TWI")
+    pattern = re.compile(r"(?:" + "|".join(map(re.escape, sorted(buses))) +
+                         r")\d*_(?:SCL|SDA|SCK|MISO|MOSI|NSS|CS|SS|TX|RX)", re.I)
+    return {(net["name"], p["pin"]) for net in nets
+            if pattern.fullmatch(net["name"])
+            for p in net["pins"] if p.get("ref") == comp["ref"]}
+
+
+def matching_interfaces(kb: dict, connections: set) -> list[tuple[str, str]]:
+    """同一实例上所有必需信号均须接到对应外设引脚。"""
+    matches = []
+    for iface in kb["interfaces"]:
+        bus = iface["bus"]
+        instances = {name.rsplit("_", 1)[0].upper() for name, _ in connections}
+        for instance in sorted(instances):
+            if not (instance.startswith(bus) or (instance == "TWI" and bus == "I2C")):
+                continue
+            expected = {(f"{instance}_{sig}", pin) for sig, pin in iface["signals"].items()}
+            actual = {(name.upper(), pin) for name, pin in connections
+                      if name.upper().startswith(instance + "_")}
+            if actual == expected:
+                matches.append((bus, instance))
+    return matches
+
+
 def check_board(board: dict, devices: dict | None = None) -> dict:
     devices = devices if devices is not None else load_devices()
     findings = []
@@ -48,7 +78,7 @@ def check_board(board: dict, devices: dict | None = None) -> dict:
     for c in comps:
         if c.get("part") and c["part"] not in devices:
             add("C1", "warn", f"器件 {c.get('ref')} 型号 {c['part']} 不在知识库中",
-                "生成时按通用模板处理，复用引脚需人工复核")
+                "跳过未知器件的驱动生成，请人工复核")
 
     # C2/C3：未连接与冲突
     pin_net: dict[tuple, str] = {}
@@ -63,15 +93,27 @@ def check_board(board: dict, devices: dict | None = None) -> dict:
             else:
                 pin_net[key] = p["net"]
 
-    # C4：I2C 上拉
-    has_resistor = any(
-        "resistor" in (c.get("part") or "").lower() or (c.get("ref") or "").startswith("R")
-        for c in comps
-    )
+    # C4：逐线检查两端电阻，接地、跨线和无关电阻都不能证明有上拉。
+    positive = (POWER_NAMES - {"GND", "VSS"}) | {
+        rail["net"].upper() for rail in board.get("power_rails", [])
+        if rail.get("net") and (rail.get("voltage") or 0) > 0}
+    resistors = {c["ref"] for c in comps if
+                 re.fullmatch(r"R[0-9]+", c.get("ref") or "", re.I)
+                 or (c.get("part") or "").lower() == "resistor"}
+    terminals = {}
     for n in nets:
-        if _is_i2c_net(n.get("name", "")) and not has_resistor:
-            add("C4", "warn", f"I2C 网络 {n['name']} 未发现上拉电阻器件",
-                "SCL/SDA 需上拉到 VDD，否则总线无法拉高")
+        for pin in n.get("pins", []):
+            if pin.get("ref") in resistors:
+                terminals.setdefault(pin["ref"], set()).add((pin["pin"], n["name"]))
+    pulled = set()
+    for ends in terminals.values():
+        if len(ends) == 2 and len({pin for pin, _ in ends}) == 2:
+            if any(net.upper() in positive for _, net in ends):
+                pulled.update(net for _, net in ends)
+    for n in nets:
+        if _is_i2c_net(n["name"]) and n["name"] not in pulled:
+            add("C4", "warn", f"I2C 网络 {n['name']} 未确认上拉",
+                "未找到该线经两端电阻接正电源的路径，请核对外部上拉和电源网名")
 
     # C5：电源网络
     names = {n.get("name", "").upper() for n in nets}
@@ -96,16 +138,26 @@ def check_board(board: dict, devices: dict | None = None) -> dict:
             for sig, pin_name in iface.get("signals", {}).items():
                 if sig not in BUS_SIGNAL:
                     continue
-                want = f"{iface['bus']}{iface['instance'].replace(iface['bus'], '')}_{sig}"
+                want = f"{iface['instance']}_{sig}"
+                allowed = {pin_name, iface.get("alt_signals", {}).get(sig, "")}
                 for n in nets:
                     if n.get("name", "").upper() == want.upper():
                         actual = [p for p in n.get("pins", [])
                                   if p.get("ref") == mcu.get("ref")]
-                        if actual and all(p.get("pin") != pin_name for p in actual):
-                            add("C7", "fail",
+                        if actual and any(p.get("pin") not in allowed for p in actual):
+                            add("C7", "fail" if kb.get("confidence") == "verified" else "warn",
                                 f"{want} 在 {mcu['ref']} 上接到了 {actual[0]['pin']}，"
                                 f"知识库固定复用为 {pin_name}",
                                 f"来源：{kb.get('source', '')}")
+
+    for comp in comps:
+        kb = devices.get(comp.get("part"))
+        if not kb or kb.get("core") or not kb.get("interfaces"):
+            continue
+        connections = peripheral_connections(comp, kb, nets)
+        if connections and len(matching_interfaces(kb, connections)) != 1:
+            add("C8", "fail", f"{comp['ref']}（{comp['part']}）总线接线不完整或信号不符",
+                "；".join(f"{name} → {pin}" for name, pin in sorted(connections)))
 
     fails = sum(1 for f in findings if f["severity"] == "fail")
     warns = sum(1 for f in findings if f["severity"] == "warn")

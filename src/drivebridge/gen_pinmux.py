@@ -54,17 +54,16 @@ def generate_pinmux(board: dict, devices: dict | None = None) -> dict:
         raise ValueError("未找到知识库中有 core 字段的主控器件，无法生成引脚复用配置")
 
     kb = devices[mcu["part"]]
-    nets = {n.get("name", ""): n for n in board.get("nets", [])}
+    nets = {n.get("name", "").upper(): n for n in board.get("nets", [])}
     mcu_ref = mcu.get("ref")
     pins, warnings = [], []
 
     for iface in kb.get("interfaces", []):
         bus = iface.get("bus", "")
         instance = iface.get("instance", "")
-        suffix = instance[len(bus):] if instance.startswith(bus) else ""
         found = 0
         for signal in iface.get("signals", {}):
-            net_name = f"{bus}{suffix}_{signal}"
+            net_name = f"{instance}_{signal}"
             net = nets.get(net_name)
             if net is None:
                 continue
@@ -81,10 +80,10 @@ def generate_pinmux(board: dict, devices: dict | None = None) -> dict:
                     f"{net_name} 在 {mcu_ref} 上接 {mcu_pin}，知识库固定复用为 "
                     f"{'/'.join(expected)}（以原理图为准输出，错接由 M3 C7 拦）")
             pins.append({"bus": bus, "instance": instance, "signal": signal,
-                         "net": net_name, "mcu_pin": mcu_pin})
+                         "net": net["name"], "mcu_pin": mcu_pin})
         if 0 < found < len(iface.get("signals", {})):
             missing = [s for s in iface.get("signals", {})
-                       if f"{bus}{suffix}_{s}" not in nets]
+                       if f"{instance}_{s}" not in nets]
             warnings.append(f"{instance} 只接了部分信号，缺失：{', '.join(missing)}")
 
     lines = [HEADER]

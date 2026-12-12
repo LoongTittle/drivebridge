@@ -21,7 +21,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from drivebridge.checks import load_devices
+from drivebridge.checks import load_devices, matching_interfaces, peripheral_connections
 from drivebridge.gen_pinmux import find_mcu, generate_pinmux
 
 _ADDR_RE = re.compile(r"0[xX][0-9A-Fa-f]+")
@@ -39,19 +39,6 @@ def _addresses(iface: dict) -> list[str]:
         if addr not in seen:
             seen.append(addr)
     return seen
-
-
-def _peripheral_bus(comp: dict, kb: dict, pinmux_pins: list[dict]
-                    ) -> tuple[str, str] | None:
-    """外设所挂的总线：它的引脚落在哪些 pinmux 已确认接线的网络上。
-
-    返回 (bus, instance)，如 ("I2C", "I2C1")；未接上任何总线返回 None。
-    """
-    comp_nets = {p.get("net") for p in comp.get("pins", []) if p.get("net")}
-    for pin in pinmux_pins:
-        if pin["net"] in comp_nets:
-            return pin["bus"], pin["instance"]
-    return None
 
 
 def _generate_one(comp: dict, kb: dict, bus: str, instance: str) -> dict:
@@ -169,12 +156,17 @@ def generate_drivers(board: dict, devices: dict | None = None) -> dict:
         if not kb.get("interfaces"):
             warnings.append(f"{part} 知识库无接口定义，跳过驱动生成")
             continue
-        bus = _peripheral_bus(comp, kb, pinmux["pins"])
-        if bus is None:
+        confirmed = {p["net"] for p in pinmux["pins"]}
+        connections = peripheral_connections(comp, kb, board.get("nets", []))
+        matches = matching_interfaces(kb, {(n, p) for n, p in connections
+                                           if n in confirmed})
+        if len(matches) != 1:
             warnings.append(
-                f"{comp.get('ref')}（{part}）未接上任何已确认总线，跳过驱动生成")
+                f"{comp.get('ref')}（{part}）未能确认唯一且完整的总线，跳过驱动生成")
             continue
-        drivers.append(_generate_one(comp, kb, bus[0], bus[1]))
+        if any(_slug(d["part"]) == _slug(part) for d in drivers):
+            raise ValueError(f"{part} 多实例会覆盖同名驱动，请先区分实例")
+        drivers.append(_generate_one(comp, kb, *matches[0]))
     return {"drivers": drivers, "warnings": warnings}
 
 
