@@ -12,6 +12,8 @@ python3 -m venv .venv
 
 支持 Skill 格式的 Agent 宿主可直接加载 `skill/drivebridge/SKILL.md`，其中固化了四工具的调用顺序与证据边界；`tests/test_skill.py` 校验它与工具面一致。Skill 包已备好，但尚未在第二个宿主上实测，不计作多宿主兼容证据。
 
+未装 mcp SDK 的环境可用零依赖版 `tools/agent_jsonrpc.py`（仅标准库，参数与 `tools/agent.py` 相同）：两条通道共用 `src/drivebridge/agent_tools.py` 的工具实现，`tests/test_agent_jsonrpc.py` 用原始 JSON-RPC 客户端断言与 SDK 通道同一组预期。这是协议层验证，不计作第二个模型宿主的兼容实测。
+
 ## 客户端配置示例
 
 将 /work/drivebridge 全部替换为仓库绝对路径。使用支持 stdio 的客户端，按其配置格式设置 command 和 args。
