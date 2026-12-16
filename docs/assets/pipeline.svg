@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" font-family="-apple-system,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect width="1280" height="430" fill="#0d1117"/>
+<text x="40" y="52" font-size="26" fill="#e6edf3" text-anchor="start" font-weight="bold">驱桥 DriveBridge · 确定性内核 + AI 在边缘</text>
+<text x="40" y="84" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">解析、检查、生成、编译全部由确定性工具完成，输入定则输出定；Agent 只做任务编排与证据汇报</text>
+<rect x="40" y="120" width="178" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="129.0" y="158" font-size="18" fill="#e6edf3" text-anchor="middle" font-weight="bold">.eprj3 工程</text>
+<text x="129.0" y="188" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">嘉立创 EDA</text>
+<text x="129.0" y="212" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">原理图</text>
+<line x1="221" y1="175.0" x2="237" y2="175.0" stroke="#8b949e" stroke-width="2"/><polygon points="240,175.0 232,170.0 232,180.0" fill="#8b949e"/>
+<rect x="240" y="120" width="178" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="329.0" y="158" font-size="18" fill="#e6edf3" text-anchor="middle" font-weight="bold">M1 解析器</text>
+<text x="329.0" y="188" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">器件 / 引脚</text>
+<text x="329.0" y="212" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">网络连接</text>
+<line x1="421" y1="175.0" x2="437" y2="175.0" stroke="#8b949e" stroke-width="2"/><polygon points="440,175.0 432,170.0 432,180.0" fill="#8b949e"/>
+<rect x="440" y="120" width="178" height="110" rx="10" fill="#161b22" stroke="#58a6ff"/>
+<text x="529.0" y="158" font-size="18" fill="#58a6ff" text-anchor="middle" font-weight="bold">board.json</text>
+<text x="529.0" y="188" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">中间模型</text>
+<text x="529.0" y="212" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">唯一事实源</text>
+<line x1="621" y1="175.0" x2="637" y2="175.0" stroke="#8b949e" stroke-width="2"/><polygon points="640,175.0 632,170.0 632,180.0" fill="#8b949e"/>
+<rect x="640" y="120" width="178" height="110" rx="10" fill="#161b22" stroke="#58a6ff"/>
+<text x="729.0" y="158" font-size="18" fill="#58a6ff" text-anchor="middle" font-weight="bold">M3 就绪检查</text>
+<text x="729.0" y="188" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">C1–C9 接错</text>
+<text x="729.0" y="212" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">直接阻断</text>
+<line x1="821" y1="175.0" x2="837" y2="175.0" stroke="#8b949e" stroke-width="2"/><polygon points="840,175.0 832,170.0 832,180.0" fill="#8b949e"/>
+<rect x="840" y="120" width="178" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="929.0" y="158" font-size="18" fill="#e6edf3" text-anchor="middle" font-weight="bold">M4 生成器</text>
+<text x="929.0" y="188" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">引脚复用 / BSP</text>
+<text x="929.0" y="212" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">驱动 / 业务固件</text>
+<line x1="1021" y1="175.0" x2="1037" y2="175.0" stroke="#8b949e" stroke-width="2"/><polygon points="1040,175.0 1032,170.0 1032,180.0" fill="#8b949e"/>
+<rect x="1040" y="120" width="178" height="110" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="1129.0" y="158" font-size="18" fill="#e6edf3" text-anchor="middle" font-weight="bold">M5 构建验证</text>
+<text x="1129.0" y="188" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">编译 + 静态分析</text>
+<text x="1129.0" y="212" font-size="14" fill="#8b949e" text-anchor="middle" font-weight="normal">修正循环留痕</text>
+<rect x="40" y="268" width="1200" height="124" rx="10" fill="#161b22" stroke="#30363d"/>
+<text x="64" y="306" font-size="17" fill="#58a6ff" text-anchor="start" font-weight="bold">Agent 接入（三形态，同一工具核心）</text>
+<text x="64" y="340" font-size="15" fill="#e6edf3" text-anchor="start" font-weight="normal">Agent Skill 包  ·  MCP stdio 服务（inspect_board / audit_connections / build_project / replay_telemetry）  ·  零依赖 JSON-RPC 通道</text>
+<text x="64" y="370" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">验证通道：与嘉立创 EDA 官方 CLI 导出的 Protel2 网表逐项比对，不一致或端点缺失时阻断生成</text>
+</svg>

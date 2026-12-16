@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="470" viewBox="0 0 1280 470" font-family="-apple-system,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif">
+<rect width="1280" height="470" fill="#0d1117"/>
+<text x="40" y="52" font-size="26" fill="#e6edf3" text-anchor="start" font-weight="bold">接错拦在打板之前 · 网表核对阻断示例</text>
+<text x="40" y="84" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">同一工程、同一条命令，只换参考网表：接对了生成固件，接错了精确指出端点并拒绝生成</text>
+<rect x="40" y="112" width="580" height="318" rx="10" fill="#161b22" stroke="#f85149"/>
+<text x="64" y="150" font-size="17" fill="#f85149" text-anchor="start" font-weight="bold">✕ swapped.net —— BME280 的 SCL/SDA 对调</text>
+<text x="64" y="192" font-size="15" fill="#e6edf3" text-anchor="start" font-weight="normal">U2-3  参考网表 I2C1_SCL  ≠  解析结果 I2C1_SDA</text>
+<text x="64" y="224" font-size="15" fill="#e6edf3" text-anchor="start" font-weight="normal">U2-4  参考网表 I2C1_SDA  ≠  解析结果 I2C1_SCL</text>
+<text x="64" y="268" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">端点匹配 2/4，状态 mismatch</text>
+<text x="64" y="308" font-size="16" fill="#f85149" text-anchor="start" font-weight="bold">→ 阻止生成，不产出任何代码，退出码 1</text>
+<rect x="660" y="112" width="580" height="318" rx="10" fill="#161b22" stroke="#3fb950"/>
+<text x="684" y="150" font-size="17" fill="#3fb950" text-anchor="start" font-weight="bold">✓ expected.net —— 接线一致</text>
+<text x="684" y="192" font-size="15" fill="#e6edf3" text-anchor="start" font-weight="normal">端点匹配 4/4，总线 I2C1，驱动 BME280</text>
+<text x="684" y="228" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">generated/bme280.c</text>
+<text x="684" y="256" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">generated/bme280.h</text>
+<text x="684" y="284" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">generated/bsp.c</text>
+<text x="684" y="312" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">generated/bsp.h</text>
+<text x="684" y="340" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">generated/main.c</text>
+<text x="684" y="368" font-size="15" fill="#8b949e" text-anchor="start" font-weight="normal">generated/pinmux.h</text>
+<text x="684" y="412" font-size="15" fill="#3fb950" text-anchor="start" font-weight="normal">宿主编译链接 pass · 验证 pass · 状态 pass_with_warnings</text>
+</svg>
