@@ -1,0 +1,24 @@
+{
+  "task_id": "host-matrix-standard-task",
+  "task_version": 1,
+  "vendor": "DeepSeek",
+  "model": "DeepSeek V4.1 Flash 1214 Free (opencode/deepseek-v4.1-flash-free)",
+  "host": "OpenCode 桌面版 (Windows)",
+  "date": "2026-12-17",
+  "command": "python tools/agent.py tests/fixtures/RealDemo -o D:/010_Paimon/drivebridge-out --netlist tests/fixtures/netlists/expected.net --trace tests/fixtures/recovery.jsonl (MCP stdio, 经仓库根目录 opencode.json 配置)",
+  "prompt": "请调用 DriveBridge 检查工程，列出主控和外设之间的实际引脚、网表差异和未确认的电气条件。核对通过后构建，保留告警并给出报告路径。回放采样日志，说明故障前后各有多少有效帧。单独列出缺少的真机证据。",
+  "tool_calls": [
+    "inspect_board",
+    "audit_connections",
+    "build_project",
+    "replay_telemetry"
+  ],
+  "results": {
+    "checks_fail": 0,
+    "audit_matched": 4,
+    "build_status": "pass_with_warnings",
+    "replay_recovery_status": "pass"
+  },
+  "report": "## 1. 实际引脚与网络\n\n工程 `RealDemo`，解析到 2 个器件、2 条网络：\n\n| 网络 | 主控 U1 STM32F103C8T6 | 外设 U2 BME280 |\n|---|---|---|\n| `I2C1_SCL` | PB6（LQFP48 第 42 脚） | SCL（第 4 脚） |\n| `I2C1_SDA` | PB7（LQFP48 第 43 脚） | SDA（第 3 脚） |\n\n统计：15 条记录、4 个文档、未命名网络 0、悬空引脚 0、电源网络 0。\n\n## 2. 网表核对（Protel2 参考网表）\n\n- 结论：**match**\n- 端点：参考 4 / 解析 4 / 匹配 4\n- `differences`: 空，`unresolved`: 空\n- 参考网表 SHA-256：`25146fc83229ff9583d37ebc0619e44abd6b33473f8d26b31751ab75a9950829`\n\n即两根信号线的物理脚号与参考网表完全一致，无差异、无无法映射的脚号。\n\n## 3. 未确认的电气条件（保留告警）\n\n结论 `PASS_WITH_WARNINGS`（fail 0 / warn 3），以下三项未被证据确认：\n\n1. **C4**：`I2C1_SCL` 未确认上拉 —— 未找到该线经两端电阻接正电源的路径。\n2. **C4**：`I2C1_SDA` 未确认上拉 —— 同上。\n3. **C5**：未发现电源网络（VCC/3V3/5V/GND）—— `power_rails` 为空。\n\n补充：参考网表本身是合成测试输入，样例只画了两根信号线，**不能证明**电源接线、外部上拉、共地或串口连接。\n\n## 4. 构建结果\n\n标准构建：**`pass_with_warnings`**，stage=done。\n\n- 生成文件：`bme280.c/.h`、`bsp.c/.h`、`main.c`、`pinmux.h`\n- 总线：I2C1；器件：BME280\n- 宿主链接：pass（gcc，3 个源文件）\n- 验证：overall=pass，修复轮次 0，待修复 0\n- 告警：3 条（即上面三项）\n\n报告路径：\n\n- 汇总：`D:\\010_Paimon\\drivebridge-out\\e53af796d1874cb7b99e5cc7766beb56\\build.json`\n- 检查明细：`...\\checks.json`\n- 网表差异：`...\\netlist_diff.json`\n- 语法/静态分析报告：`...\\generated\\verification_report.md`（另有同名 `.json`）\n- 生成代码：`...\\generated\\`\n\n**固件交叉链接未成功**（我额外尝试了 `firmware=True`）：stage=firmware，`status=error`，`reason=[WinError 2] 系统找不到指定的文件`，输出目录 `D:\\010_Paimon\\drivebridge-out\\e699b634c30e49d88d7c42d8f4fcb2cd`。\n\n原因已定位：`arm-none-eabi-gcc` 不在 PATH 上；工具链实际存在：\n\n`D:\\001_App\\106_STM32CubeIDE_1.19.0\\STM32CubeIDE\\plugins\\com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344\\tools\\bin\\arm-none-eabi-gcc.exe`\n\n该目录已复制出 `firmware\\board.c / sensor.c / startup.c / flash.ld`，但**没有** `sensor.elf / .bin / .map`。按文档，只有 `firmware.status == pass` 的产物才可用，因此这个目录不应作为交付物。\n\n## 5. 采样日志回放\n\n回放对象：`tests\\fixtures\\recovery.jsonl`（5 帧，地址 118 = 0x76）。\n\n| 指标 | steady 模式 | recovery 模式 |\n|---|---|---|\n| 总帧数 | 5 | 5 |\n| 有效样本 | 4 | 4 |\n| 故障帧 | 1 | 1 |\n| 故障前有效帧 | null（不适用） | **1**（seq 0） |\n| 末尾连续有效帧 | 3 | **3**（seq 2–4） |\n| 结论 | fail | pass |\n\n- 故障点：seq 1，status=1（总线错误）、attempts=3，且该帧未携带温湿度值（符合\"异常帧不得带测量值\"）。\n- **故障前 1 帧有效，故障后连续 3 帧有效**；序号 0→4 连续，地址稳定在 118，温湿度在量程内。\n- steady 模式判 fail 是规则使然：稳态验收不允许任何错误帧，故报\"第 2 帧异常状态 1\"；这不是恢复逻辑失败。\n\n## 6. 缺少的真机证据（单列）\n\n1. **无真实串口采集**：本次是 fixture 合成日志回放，不是 `/dev/ttyUSB0` 实测；没有真实 `frames.jsonl` 与 `result.json`。\n2. **无可用固件镜像**：交叉编译未完成，缺少 `sensor.elf/.bin/.map`，也就没有 BIN SHA-256、占用、栈顶、复位入口校验。\n3. **未烧录、未上板**：文档明确构建与验收命令都不写开发板；0x08000000 目标与\"无 bootloader\"前提未验证。\n4. **无电气实测**：SCL/SDA 上拉阻值与 3.3V 归属、共地、总线边沿与波形均未测；电源网络在工程里根本不存在。\n5. **无时序证据**：8 MHz HSI 实际频率、SysTick 节拍、I²C 速率与超时行为均未在硬件上验证（模拟器加速了 SysTick）。\n6. **无物理失联复现**：恢复验收要求\"先正常采样→三次尝试失败→连续三帧有效\"，真实夹具（受控 I²C 隔离）未做。\n7. **地址/模式未实测**：CSB 接 VDDIO、SDO 接地/VDDIO 以及 0x76/0x77 探测仅停留在配置层面。\n8. **串口链路未验证**：PA9 → 3.3V USB-TTL RX、9600 8N1 的实际连通性未测。\n9. **引脚占用未核实**：PB6/PB7 是否被其他器件复用、目标板实际走线未复核。\n10. **精度与功能边界**：温湿度绝对精度、量程、气压通道（当前未启用）均无实测数据。\n\n> 说明：`verification_report.md` 自述仅做宿主 gcc 语法检查与 `-fanalyzer` 静态分析，**不代表交叉编译通过，也不代表固件能在目标板运行**。\n\n如需继续，我可以把 CubeIDE 的 `tools\\bin` 临时加入 PATH 后重跑一次固件链接（会在新目录产出 elf/bin/map），但上板与串口实测仍需你在真机上完成。\n",
+  "notes": "在 Aldrich 本人 Windows 电脑的 OpenCode 桌面版实测；宿主另有 shell 探索与 firmware=True 额外构建尝试（arm-none-eabi-gcc 不在 PATH 而失败），标准构建与回放结果如上。工具调用顺序据会话记录整理。"
+}
