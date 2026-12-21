@@ -1,0 +1,64 @@
+"""M7 评测集评分：按 eval/manifest.json 逐样例解析并比对关键断言，出汇总指标。
+
+一条命令出全部指标（开发指导 M7 验收）。外部工程的标准答案须来自
+嘉立创EDA本体导出的网表；仓内样例的 hand-checked 断言只验证骨架，
+不冒充外部评测结论。解析失败记为失败样例，不中断整轮。
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from .parser import parse_project
+
+
+def check_sample(board: dict, expect: dict) -> list[str]:
+    """返回未通过的断言说明列表，空列表即通过。"""
+    failures = []
+    comps = {c["ref"]: c for c in board["components"]}
+    nets = {n["name"] for n in board["nets"]}
+    if "mcu_part" in expect:
+        got = (board.get("mcu") or {}).get("part")
+        if got != expect["mcu_part"]:
+            failures.append(f"mcu_part 期望 {expect['mcu_part']}，实际 {got}")
+    if len(comps) < expect.get("min_components", 0):
+        failures.append(f"器件数 {len(comps)} < {expect['min_components']}")
+    named = [n for n in nets if not n.startswith("NET-")]
+    if len(named) < expect.get("min_named_nets", 0):
+        failures.append(f"命名网络数 {len(named)} < {expect['min_named_nets']}")
+    for net in expect.get("required_nets", []):
+        if net not in nets:
+            failures.append(f"缺失网络 {net}")
+    for ref, part in expect.get("required_parts", {}).items():
+        got = comps.get(ref, {}).get("part")
+        if got != part:
+            failures.append(f"{ref} 期望 {part}，实际 {got}")
+    for ref, prefix in expect.get("required_part_prefix", {}).items():
+        got = comps.get(ref, {}).get("part") or ""
+        if not got.startswith(prefix):
+            failures.append(f"{ref} 期望以 {prefix} 开头，实际 {got}")
+    return failures
+
+
+def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
+    manifest = json.loads(
+        (manifest_path or root / "eval" / "manifest.json").read_text(encoding="utf-8"))
+    results = []
+    for sample in manifest["samples"]:
+        entry = {"id": sample["id"], "stratum": sample["stratum"],
+                 "platform": sample["platform"],
+                 "ground_truth": sample["ground_truth"]}
+        try:
+            board = parse_project(root / sample["path"])
+        except Exception as exc:  # 解析失败是评测结果，不是程序崩溃
+            entry.update(ok=False, failures=[f"解析异常: {exc}"])
+        else:
+            failures = check_sample(board, sample["expect"])
+            entry.update(ok=not failures, failures=failures,
+                         components=len(board["components"]),
+                         nets=len(board["nets"]))
+        results.append(entry)
+    passed = sum(r["ok"] for r in results)
+    return {"samples": results,
+            "summary": {"total": len(results), "passed": passed,
+                        "pass_rate": passed / len(results) if results else 0.0}}

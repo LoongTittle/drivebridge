@@ -1,0 +1,34 @@
+"""M7 评测集一条命令出指标：python tools/eval.py [--json]"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from drivebridge.evalset import run_eval  # noqa: E402
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="M7 评测集评分")
+    ap.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    args = ap.parse_args()
+    report = run_eval(ROOT)
+    if args.json:
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        for r in report["samples"]:
+            mark = "PASS" if r["ok"] else "FAIL"
+            detail = (f"器件 {r['components']} / 网络 {r['nets']}"
+                      if r["ok"] else "; ".join(r["failures"]))
+            print(f"[{mark}] {r['id']} ({r['stratum']}/{r['platform']}, "
+                  f"{r['ground_truth']}) {detail}")
+        s = report["summary"]
+        print(f"汇总: {s['passed']}/{s['total']} 通过 "
+              f"(pass_rate={s['pass_rate']:.0%})")
+    return 0 if report["summary"]["passed"] == report["summary"]["total"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
