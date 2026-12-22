@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from .netlist import compare_netlist
 from .parser import parse_project
 
 
@@ -54,6 +55,20 @@ def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
             entry.update(ok=False, failures=[f"解析异常: {exc}"])
         else:
             failures = check_sample(board, sample["expect"])
+            if sample.get("netlist"):
+                # 标准答案网表比对：端点一致率进报告，不一致即样例失败。
+                # 外部工程的网表须嘉立创EDA本体导出；仓内夹具网表只验通道。
+                audit = compare_netlist(
+                    board, (root / sample["netlist"]).read_text(encoding="utf-8"))
+                entry["netlist_audit"] = {
+                    "status": audit["status"], "matched": audit["matched"],
+                    "reference_endpoints": audit["reference_endpoints"],
+                    "match_rate": (audit["matched"] / audit["reference_endpoints"]
+                                   if audit["reference_endpoints"] else 0.0)}
+                if audit["status"] != "match":
+                    failures.append(
+                        f"网表比对不一致: {audit['matched']}/"
+                        f"{audit['reference_endpoints']} 端点一致")
             entry.update(ok=not failures, failures=failures,
                          components=len(board["components"]),
                          nets=len(board["nets"]))

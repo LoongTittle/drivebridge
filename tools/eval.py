@@ -22,6 +22,10 @@ def main() -> int:
             mark = "PASS" if r["ok"] else "FAIL"
             detail = (f"器件 {r['components']} / 网络 {r['nets']}"
                       if r["ok"] else "; ".join(r["failures"]))
+            if r.get("netlist_audit"):
+                a = r["netlist_audit"]
+                detail += (f" / 网表端点 {a['matched']}/"
+                           f"{a['reference_endpoints']} ({a['match_rate']:.0%})")
             print(f"[{mark}] {r['id']} ({r['stratum']}/{r['platform']}, "
                   f"{r['ground_truth']}) {detail}")
         s = report["summary"]

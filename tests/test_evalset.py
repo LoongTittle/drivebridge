@@ -22,7 +22,23 @@ def main() -> int:
                                     "required_parts": {"U1": "W"},
                                     "required_part_prefix": {"U1": "V"}})
     assert len(failures) == 5, failures
-    print("test_evalset: ALL PASS (3/3 samples, checker rejects bad expects)")
+    # 网表标准答案通道：real-demo 挂夹具网表，4/4 端点一致
+    audit = next(r for r in report["samples"] if r["id"] == "real-demo")["netlist_audit"]
+    assert audit == {"status": "match", "matched": 4,
+                     "reference_endpoints": 4, "match_rate": 1.0}, audit
+    # 接反网表必须被检出为失败样例
+    import json, tempfile
+    manifest = json.loads((ROOT / "eval" / "manifest.json").read_text(encoding="utf-8"))
+    for smp in manifest["samples"]:
+        if smp["id"] == "real-demo":
+            smp["netlist"] = "tests/fixtures/netlists/swapped.net"
+    with tempfile.TemporaryDirectory() as tmp:
+        mp = Path(tmp) / "manifest.json"
+        mp.write_text(json.dumps(manifest), encoding="utf-8")
+        bad = run_eval(ROOT, mp)
+    entry = next(r for r in bad["samples"] if r["id"] == "real-demo")
+    assert not entry["ok"] and entry["netlist_audit"]["match_rate"] < 1.0, entry
+    print("test_evalset: ALL PASS (3/3 samples, netlist audit 4/4, swapped detected)")
     return 0
 
 
