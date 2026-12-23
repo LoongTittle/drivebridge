@@ -7,10 +7,12 @@
 from __future__ import annotations
 
 import json
+import tempfile
 from pathlib import Path
 
 from .netlist import compare_netlist
 from .parser import parse_project
+from .pipeline import build
 
 
 def check_sample(board: dict, expect: dict) -> list[str]:
@@ -69,11 +71,31 @@ def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
                     failures.append(
                         f"网表比对不一致: {audit['matched']}/"
                         f"{audit['reference_endpoints']} 端点一致")
+            # 生成+宿主编译维度（E1 编译通过率）：走完整流水线，
+            # 被检查门拦下记 blocked 且不计入编译分母，不冒充编译失败；
+            # 宿主 gcc 编译只是生成物可编译证据，不是交叉编译/真机验证。
+            with tempfile.TemporaryDirectory() as tmp:
+                result = build(root / sample["path"], Path(tmp) / "out")
+            host = (result.get("host_link") or {}).get("status", "not_reached")
+            entry["build"] = {"status": result["status"],
+                              "stage": result["stage"],
+                              "host_compile": host}
+            expect_build = sample.get("expect_build")
+            if expect_build and result["status"] != expect_build:
+                failures.append(
+                    f"构建状态期望 {expect_build}，实际 {result['status']}")
             entry.update(ok=not failures, failures=failures,
                          components=len(board["components"]),
                          nets=len(board["nets"]))
         results.append(entry)
     passed = sum(r["ok"] for r in results)
+    attempted = [r for r in results
+                 if r.get("build", {}).get("host_compile") in ("pass", "fail")]
+    compiled = sum(r["build"]["host_compile"] == "pass" for r in attempted)
     return {"samples": results,
             "summary": {"total": len(results), "passed": passed,
-                        "pass_rate": passed / len(results) if results else 0.0}}
+                        "pass_rate": passed / len(results) if results else 0.0,
+                        "compile_attempted": len(attempted),
+                        "compile_passed": compiled,
+                        "compile_pass_rate": (compiled / len(attempted)
+                                              if attempted else 0.0)}}

@@ -11,7 +11,12 @@ from drivebridge.evalset import check_sample, run_eval  # noqa: E402
 
 def main() -> int:
     report = run_eval(ROOT)
-    assert report["summary"] == {"total": 3, "passed": 3, "pass_rate": 1.0}, report
+    assert report["summary"] == {"total": 3, "passed": 3, "pass_rate": 1.0,
+                                 "compile_attempted": 2, "compile_passed": 2,
+                                 "compile_pass_rate": 1.0}, report
+    builds = {r["id"]: r["build"] for r in report["samples"]}
+    assert builds["ra6e2-official"]["status"] == "blocked"
+    assert builds["ra6e2-official"]["host_compile"] == "not_reached", builds
     strata = {r["stratum"] for r in report["samples"]}
     assert "hard" in strata, strata
     # 评分器必须能检出错误断言，不能无条件放行
@@ -38,7 +43,17 @@ def main() -> int:
         bad = run_eval(ROOT, mp)
     entry = next(r for r in bad["samples"] if r["id"] == "real-demo")
     assert not entry["ok"] and entry["netlist_audit"]["match_rate"] < 1.0, entry
-    print("test_evalset: ALL PASS (3/3 samples, netlist audit 4/4, swapped detected)")
+    # expect_build 写错必须被检出，不能无条件放行
+    for smp in manifest["samples"]:
+        if smp["id"] == "ra6e2-official":
+            smp["expect_build"] = "pass"
+    with tempfile.TemporaryDirectory() as tmp:
+        mp = Path(tmp) / "manifest.json"
+        mp.write_text(json.dumps(manifest), encoding="utf-8")
+        bad2 = run_eval(ROOT, mp)
+    entry = next(r for r in bad2["samples"] if r["id"] == "ra6e2-official")
+    assert not entry["ok"] and any("构建状态" in f for f in entry["failures"]), entry
+    print("test_evalset: ALL PASS (3/3 samples, compile 2/2, RA6E2 blocked, netlist 4/4)")
     return 0
 
 

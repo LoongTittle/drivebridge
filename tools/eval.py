@@ -22,6 +22,9 @@ def main() -> int:
             mark = "PASS" if r["ok"] else "FAIL"
             detail = (f"器件 {r['components']} / 网络 {r['nets']}"
                       if r["ok"] else "; ".join(r["failures"]))
+            if r.get("build"):
+                detail += (f" / 构建 {r['build']['status']}"
+                           f"（宿主编译 {r['build']['host_compile']}）")
             if r.get("netlist_audit"):
                 a = r["netlist_audit"]
                 detail += (f" / 网表端点 {a['matched']}/"
@@ -30,7 +33,10 @@ def main() -> int:
                   f"{r['ground_truth']}) {detail}")
         s = report["summary"]
         print(f"汇总: {s['passed']}/{s['total']} 通过 "
-              f"(pass_rate={s['pass_rate']:.0%})")
+              f"(pass_rate={s['pass_rate']:.0%})，宿主编译 "
+              f"{s['compile_passed']}/{s['compile_attempted']} "
+              f"(compile_pass_rate={s['compile_pass_rate']:.0%}，"
+              f"被检查门拦下不计分母)")
     return 0 if report["summary"]["passed"] == report["summary"]["total"] else 1
 
 

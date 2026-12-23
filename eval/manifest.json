@@ -1,5 +1,5 @@
 {
- "note": "M7 评测集分层清单（开发指导 E1）。标准答案口径：外部工程须用嘉立创EDA本体导出网表比对（ground_truth=eda-netlist）；现有 3 个仓内样例为人工核对的关键断言（ground_truth=hand-checked），只作骨架跑通，不冒充外部评测结论。CLI 不能拉开源广场工程，外部样例文件获取另行解决。 样例可带 netlist 字段走网表端点比对（match_rate 进报告）；real-demo 现挂的是仓内手写夹具网表，只验比对通道，ground_truth 仍为 hand-checked，不冒充 EDA 导出。",
+ "note": "M7 评测集分层清单（开发指导 E1）。标准答案口径：外部工程须用嘉立创EDA本体导出网表比对（ground_truth=eda-netlist）；现有 3 个仓内样例为人工核对的关键断言（ground_truth=hand-checked），只作骨架跑通，不冒充外部评测结论。CLI 不能拉开源广场工程，外部样例文件获取另行解决。 样例可带 netlist 字段走网表端点比对（match_rate 进报告）；real-demo 现挂的是仓内手写夹具网表，只验比对通道，ground_truth 仍为 hand-checked，不冒充 EDA 导出。 expect_build 为手核的流水线预期状态：合成样例应生成并宿主编译通过（pass_with_warnings），RA6E2 官方示例因器件库未覆盖被检查门拦下记 blocked、不计入编译通过率分母；宿主编译不等于交叉编译或真机验证。",
  "samples": [
   {
    "expect": {
@@ -17,7 +17,8 @@
    "id": "demo-sensor",
    "path": "tests/fixtures/DemoSensor",
    "platform": "STM32",
-   "stratum": "synthetic"
+   "stratum": "synthetic",
+   "expect_build": "pass_with_warnings"
   },
   {
    "expect": {
@@ -36,7 +37,8 @@
    "path": "tests/fixtures/RealDemo",
    "platform": "STM32",
    "stratum": "synthetic",
-   "netlist": "tests/fixtures/netlists/expected.net"
+   "netlist": "tests/fixtures/netlists/expected.net",
+   "expect_build": "pass_with_warnings"
   },
   {
    "expect": {
@@ -56,7 +58,8 @@
    "path": "tests/fixtures/RA6E2",
    "platform": "Renesas RA",
    "source": "嘉立创官方示例工程（easyeda/easyeda-viewer samples/RA6E2-eprj3 主原理图页）",
-   "stratum": "hard"
+   "stratum": "hard",
+   "expect_build": "blocked"
   }
  ],
  "strata_plan": {
