@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from drivebridge.evalset import check_sample, run_eval  # noqa: E402
+from drivebridge.evalset import check_sample, coverage, run_eval  # noqa: E402
 
 
 def main() -> int:
@@ -53,7 +53,21 @@ def main() -> int:
         bad2 = run_eval(ROOT, mp)
     entry = next(r for r in bad2["samples"] if r["id"] == "ra6e2-official")
     assert not entry["ok"] and any("构建状态" in f for f in entry["failures"]), entry
-    print("test_evalset: ALL PASS (3/3 samples, compile 2/2, RA6E2 blocked, netlist 4/4)")
+    # 覆盖度对账：现仓内 3 样例须如实报缺口，不能因全过就显示已齐
+    cov = report["coverage"]
+    assert cov["by_stratum"] == {"hard": 1, "synthetic": 2}, cov
+    assert cov["by_ground_truth"] == {"hand-checked": 3}, cov
+    assert len(cov["gaps"]) == 7, cov  # 热榜+疑难+4 平台+eda-netlist
+    # 凑齐 E1 下限时缺口为空（纯函数构造，不冒充真实样例）
+    full = ([{"stratum": "hot", "platform": "STM32",
+              "ground_truth": "eda-netlist"}] * 3
+            + [{"stratum": "hard", "platform": "STM32",
+                "ground_truth": "eda-netlist"}] * 2
+            + [{"stratum": "platform_random", "platform": p,
+                "ground_truth": "eda-netlist"}
+               for p in ("STM32", "ESP32", "CH32", "RP2040")])
+    assert coverage(full)["gaps"] == [], coverage(full)
+    print("test_evalset: ALL PASS (3/3 samples, compile 2/2, RA6E2 blocked, netlist 4/4, coverage gaps 7)")
     return 0
 
 

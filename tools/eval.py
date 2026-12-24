@@ -37,6 +37,11 @@ def main() -> int:
               f"{s['compile_passed']}/{s['compile_attempted']} "
               f"(compile_pass_rate={s['compile_pass_rate']:.0%}，"
               f"被检查门拦下不计分母)")
+        cov = report["coverage"]
+        print(f"覆盖: 分层 {cov['by_stratum']} / 平台 {cov['by_platform']} / "
+              f"标准答案 {cov['by_ground_truth']}")
+        if cov["gaps"]:
+            print("与 E1 分层计划的缺口: " + "；".join(cov["gaps"]))
     return 0 if report["summary"]["passed"] == report["summary"]["total"] else 1
 
 

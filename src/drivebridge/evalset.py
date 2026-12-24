@@ -43,6 +43,43 @@ def check_sample(board: dict, expect: dict) -> list[str]:
     return failures
 
 
+# E1 分层抽样计划的最低门槛（开发指导 §2 E1）：热榜层 3–5、疑难层 2–3、
+# 平台分层随机层 STM32/ESP32/CH32/RP2040 各抽几个（此处只查每平台至少 1 个，
+# 是缺口下限不是目标数）。外部样例标准答案须为 EDA 本体导出网表。
+STRATA_PLAN = {"hot_min": 3, "hard_min": 2,
+               "platform_random_platforms": ["STM32", "ESP32", "CH32", "RP2040"]}
+
+
+def coverage(entries: list[dict]) -> dict:
+    """按分层/平台/标准答案来源计数，并列出与 E1 计划的缺口。
+
+    缺口只报告、不判样例失败：仓内样例全过也不等于评测集已齐，
+    防止把骨架跑通写成外部评测结论。
+    """
+    def count(key: str) -> dict:
+        out: dict[str, int] = {}
+        for e in entries:
+            out[e[key]] = out.get(e[key], 0) + 1
+        return dict(sorted(out.items()))
+
+    by_stratum, by_platform = count("stratum"), count("platform")
+    by_truth = count("ground_truth")
+    gaps = []
+    if by_stratum.get("hot", 0) < STRATA_PLAN["hot_min"]:
+        gaps.append(f"热榜层 {by_stratum.get('hot', 0)}/{STRATA_PLAN['hot_min']}（下限）")
+    if by_stratum.get("hard", 0) < STRATA_PLAN["hard_min"]:
+        gaps.append(f"疑难层 {by_stratum.get('hard', 0)}/{STRATA_PLAN['hard_min']}（下限）")
+    random_platforms = {e["platform"] for e in entries
+                        if e["stratum"] == "platform_random"}
+    for plat in STRATA_PLAN["platform_random_platforms"]:
+        if plat not in random_platforms:
+            gaps.append(f"平台分层随机层缺 {plat} 样例")
+    if not by_truth.get("eda-netlist"):
+        gaps.append("无 eda-netlist 标准答案样例（外部工程须 EDA 本体导出网表）")
+    return {"by_stratum": by_stratum, "by_platform": by_platform,
+            "by_ground_truth": by_truth, "gaps": gaps}
+
+
 def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
     manifest = json.loads(
         (manifest_path or root / "eval" / "manifest.json").read_text(encoding="utf-8"))
@@ -92,7 +129,7 @@ def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
     attempted = [r for r in results
                  if r.get("build", {}).get("host_compile") in ("pass", "fail")]
     compiled = sum(r["build"]["host_compile"] == "pass" for r in attempted)
-    return {"samples": results,
+    return {"samples": results, "coverage": coverage(results),
             "summary": {"total": len(results), "passed": passed,
                         "pass_rate": passed / len(results) if results else 0.0,
                         "compile_attempted": len(attempted),
