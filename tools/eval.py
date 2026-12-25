@@ -17,6 +17,13 @@ def main() -> int:
     report = run_eval(ROOT)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
+        return 1 if report.get("manifest_errors") else \
+            (0 if report["summary"]["passed"] == report["summary"]["total"] else 1)
+    if report.get("manifest_errors"):
+        for err in report["manifest_errors"]:
+            print(f"[MANIFEST] {err}")
+        print("清单校验未通过，未运行样例（不出假指标）")
+        return 1
     else:
         for r in report["samples"]:
             mark = "PASS" if r["ok"] else "FAIL"

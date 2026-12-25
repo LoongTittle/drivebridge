@@ -80,9 +80,71 @@ def coverage(entries: list[dict]) -> dict:
             "by_ground_truth": by_truth, "gaps": gaps}
 
 
+# 清单入库校验门：外部样例（热榜/平台随机层）进来时先过这一关，
+# 防止手写断言冒充 EDA 网表标准答案、expect 键名写错被静默忽略导致
+# 样例"无条件通过"。校验只查清单结构与口径，不查工程文件本身。
+VALID_STRATA = {"synthetic", "hot", "hard", "platform_random"}
+VALID_GROUND_TRUTH = {"hand-checked", "eda-netlist"}
+VALID_EXPECT_BUILD = {"pass", "pass_with_warnings", "blocked", "fail", "error"}
+EXPECT_KEYS = {"mcu_part", "min_components", "min_named_nets",
+               "required_nets", "required_parts", "required_part_prefix"}
+
+
+def validate_manifest(manifest: dict) -> list[str]:
+    """返回清单结构/口径错误列表，空列表即合格。"""
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("samples"), list) \
+            or not manifest["samples"]:
+        return ["manifest 须为含非空 samples 列表的对象"]
+    errors, seen = [], set()
+    for i, smp in enumerate(manifest["samples"]):
+        tag = smp.get("id") if isinstance(smp, dict) else None
+        tag = tag if isinstance(tag, str) and tag else f"samples[{i}]"
+        if not isinstance(smp, dict):
+            errors.append(f"{tag}: 样例须为对象"); continue
+        for key in ("id", "path", "stratum", "platform", "ground_truth"):
+            if not isinstance(smp.get(key), str) or not smp[key]:
+                errors.append(f"{tag}: 缺非空字符串字段 {key}")
+        if smp.get("id") in seen:
+            errors.append(f"{tag}: id 重复")
+        seen.add(smp.get("id"))
+        stratum, truth = smp.get("stratum"), smp.get("ground_truth")
+        if stratum not in VALID_STRATA:
+            errors.append(f"{tag}: stratum {stratum!r} 不在 {sorted(VALID_STRATA)}")
+        if truth not in VALID_GROUND_TRUTH:
+            errors.append(f"{tag}: ground_truth {truth!r} 不在 {sorted(VALID_GROUND_TRUTH)}")
+        # E1 口径：外部层样例标准答案一律 EDA 本体导出网表，且须留来源
+        if stratum in ("hot", "platform_random"):
+            if truth != "eda-netlist":
+                errors.append(f"{tag}: {stratum} 层 ground_truth 须为 eda-netlist，实际 {truth!r}")
+            if not smp.get("source"):
+                errors.append(f"{tag}: {stratum} 层须写 source 来源")
+        if stratum == "platform_random" and \
+                smp.get("platform") not in STRATA_PLAN["platform_random_platforms"]:
+            errors.append(f"{tag}: platform_random 平台须为 "
+                          f"{STRATA_PLAN['platform_random_platforms']} 之一，实际 {smp.get('platform')!r}")
+        if truth == "eda-netlist" and not smp.get("netlist"):
+            errors.append(f"{tag}: eda-netlist 样例须挂 netlist 网表文件")
+        expect = smp.get("expect")
+        if not isinstance(expect, dict) or not expect:
+            errors.append(f"{tag}: expect 须为非空对象（空断言会无条件通过）")
+        else:
+            for key in sorted(set(expect) - EXPECT_KEYS):
+                errors.append(f"{tag}: expect 未知键 {key!r}（会被评分器静默忽略）")
+        if "expect_build" in smp and smp["expect_build"] not in VALID_EXPECT_BUILD:
+            errors.append(f"{tag}: expect_build {smp['expect_build']!r} 不在 {sorted(VALID_EXPECT_BUILD)}")
+    return errors
+
+
 def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
     manifest = json.loads(
         (manifest_path or root / "eval" / "manifest.json").read_text(encoding="utf-8"))
+    manifest_errors = validate_manifest(manifest)
+    if manifest_errors:  # 清单不合格就不跑样例，不出假指标
+        return {"samples": [], "manifest_errors": manifest_errors,
+                "coverage": coverage([]),
+                "summary": {"total": 0, "passed": 0, "pass_rate": 0.0,
+                            "compile_attempted": 0, "compile_passed": 0,
+                            "compile_pass_rate": 0.0}}
     results = []
     for sample in manifest["samples"]:
         entry = {"id": sample["id"], "stratum": sample["stratum"],
@@ -129,7 +191,8 @@ def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
     attempted = [r for r in results
                  if r.get("build", {}).get("host_compile") in ("pass", "fail")]
     compiled = sum(r["build"]["host_compile"] == "pass" for r in attempted)
-    return {"samples": results, "coverage": coverage(results),
+    return {"samples": results, "manifest_errors": [],
+            "coverage": coverage(results),
             "summary": {"total": len(results), "passed": passed,
                         "pass_rate": passed / len(results) if results else 0.0,
                         "compile_attempted": len(attempted),

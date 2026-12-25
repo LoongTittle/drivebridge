@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from drivebridge.evalset import check_sample, coverage, run_eval  # noqa: E402
+from drivebridge.evalset import check_sample, coverage, run_eval, validate_manifest  # noqa: E402
 
 
 def main() -> int:
@@ -67,6 +67,38 @@ def main() -> int:
                 "ground_truth": "eda-netlist"}
                for p in ("STM32", "ESP32", "CH32", "RP2040")])
     assert coverage(full)["gaps"] == [], coverage(full)
+    # 清单入库校验门：现清单合格；各类违规逐一被拦，不出假指标
+    import copy
+    base = json.loads((ROOT / "eval" / "manifest.json").read_text(encoding="utf-8"))
+    assert validate_manifest(base) == [], validate_manifest(base)
+    assert report["manifest_errors"] == []
+    def mutated(fn):
+        m = copy.deepcopy(base); fn(m); return validate_manifest(m)
+    assert any("id 重复" in e for e in mutated(
+        lambda m: m["samples"].append(copy.deepcopy(m["samples"][0]))))
+    assert any("eda-netlist" in e for e in mutated(
+        lambda m: m["samples"][0].update(stratum="hot")))  # 热榜手写断言冒充
+    assert any("netlist" in e for e in mutated(
+        lambda m: m["samples"][0].update(ground_truth="eda-netlist")))
+    assert any("source" in e for e in mutated(
+        lambda m: m["samples"][0].update(stratum="hot", ground_truth="eda-netlist",
+                                         netlist="x.net")))
+    assert any("platform_random 平台" in e for e in mutated(
+        lambda m: m["samples"][0].update(stratum="platform_random", platform="Renesas RA",
+                                         ground_truth="eda-netlist", netlist="x.net",
+                                         source="test")))
+    assert any("未知键" in e for e in mutated(
+        lambda m: m["samples"][0]["expect"].update(min_component=3)))  # 拼写错静默忽略
+    assert any("expect_build" in e for e in mutated(
+        lambda m: m["samples"][0].update(expect_build="ok")))
+    assert validate_manifest({"samples": []})
+    bad_manifest = copy.deepcopy(base)
+    bad_manifest["samples"][0]["stratum"] = "hot"
+    with tempfile.TemporaryDirectory() as tmp:
+        mp = Path(tmp) / "manifest.json"
+        mp.write_text(json.dumps(bad_manifest), encoding="utf-8")
+        gated = run_eval(ROOT, mp)
+    assert gated["manifest_errors"] and gated["summary"]["total"] == 0, gated
     print("test_evalset: ALL PASS (3/3 samples, compile 2/2, RA6E2 blocked, netlist 4/4, coverage gaps 7)")
     return 0
 
