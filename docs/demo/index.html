@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>驱桥 DriveBridge · 演示</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,'Segoe UI','Noto Sans CJK SC','Microsoft YaHei',sans-serif;overflow:hidden}
+.scene{display:none;height:100vh;padding:6vh 8vw;flex-direction:column;justify-content:center}
+.scene.on{display:flex}
+.kicker{color:#58a6ff;font-size:20px;letter-spacing:.35em;margin-bottom:18px}
+h1{font-size:64px;line-height:1.15;margin-bottom:22px}
+h2{font-size:46px;line-height:1.2;margin-bottom:26px}
+.sub{font-size:26px;color:#8b949e;line-height:1.6;max-width:1100px}
+.big{font-size:110px;font-weight:800;line-height:1}
+.green{color:#3fb950}.red{color:#f85149}.amber{color:#d29922}.blue{color:#58a6ff}.muted{color:#8b949e}
+.row{display:flex;gap:28px;align-items:stretch;margin-top:34px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:26px 30px;flex:1}
+.card h3{font-size:24px;margin-bottom:12px}
+.card p{font-size:20px;color:#8b949e;line-height:1.55}
+.chip{display:inline-block;border:1px solid #30363d;border-radius:999px;padding:6px 16px;font-size:18px;margin:4px 6px 4px 0;background:#161b22}
+pre{background:#010409;border:1px solid #30363d;border-radius:14px;padding:24px 28px;font-size:19px;line-height:1.55;overflow:hidden;color:#c9d1d9;font-family:ui-monospace,Consolas,monospace}
+.diagram{margin-top:30px}
+.foot{position:fixed;bottom:26px;left:8vw;right:8vw;display:flex;justify-content:space-between;color:#484f58;font-size:16px}
+table{border-collapse:collapse;font-size:21px;margin-top:10px}
+td,th{border-bottom:1px solid #30363d;padding:12px 22px 12px 0;text-align:left}
+th{color:#8b949e;font-weight:600}
+</style></head><body><section class="scene"><div class="kicker">驱桥 DRIVEBRIDGE</div><h1>读原理图，查接线，<br>生成能编译的固件</h1><p class="sub">接错拦在打板之前，而不是烧板之后。<br>解析 .eprj3 工程 · 网表逐项比对 · 确定性生成 · 编译验证</p></section><section class="scene"><div class="kicker">01 · 解析与接线</div><h2>原理图里，STM32F103C8T6 这样连着传感器</h2><svg class="diagram" width="1280" height="298" viewBox="0 0 1280 298"><rect x="40" y="30" width="360" height="238" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="68" y="82" font-size="30" font-weight="700" fill="#e6edf3">U1 · STM32F103C8T6</text><text x="382" y="158" font-size="24" text-anchor="end" fill="#e6edf3">PB6<tspan fill="#8b949e" font-size="19"> 脚42</tspan></text><circle cx="400" cy="150" r="9" fill="#3fb950"/><text x="382" y="232" font-size="24" text-anchor="end" fill="#e6edf3">PB7<tspan fill="#8b949e" font-size="19"> 脚43</tspan></text><circle cx="400" cy="224" r="9" fill="#3fb950"/><rect x="960" y="30" width="360" height="238" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="988" y="82" font-size="30" font-weight="700" fill="#e6edf3">U2 · BME280</text><text x="978" y="158" font-size="24" text-anchor="start" fill="#e6edf3">SCL<tspan fill="#8b949e" font-size="19"> 脚4</tspan></text><circle cx="960" cy="150" r="9" fill="#3fb950"/><text x="978" y="232" font-size="24" text-anchor="start" fill="#e6edf3">SDA<tspan fill="#8b949e" font-size="19"> 脚3</tspan></text><circle cx="960" cy="224" r="9" fill="#3fb950"/><path d="M400 150 C 680.0 150, 680.0 150, 960 150" fill="none" stroke="#3fb950" stroke-width="4"/><text x="680.0" y="136.0" font-size="23" text-anchor="middle" fill="#3fb950">I2C1_SCL</text><path d="M400 224 C 680.0 224, 680.0 224, 960 224" fill="none" stroke="#3fb950" stroke-width="4"/><text x="680.0" y="210.0" font-size="23" text-anchor="middle" fill="#3fb950">I2C1_SDA</text></svg><p class="sub">从 .eprj3 直接解析：2 个器件、2 个网络，引脚与网络名逐项对上 EDA 网表。</p></section><section class="scene"><div class="kicker">02 · 就绪检查</div><h2>检查结论：PASS_WITH_WARNINGS（fail 0 / warn 3）</h2><table><tr><th>规则</th><th>级别</th><th>发现</th></tr><tr><td>C4</td><td class="amber">warn</td><td>I2C 网络 I2C1_SCL 未确认上拉</td></tr><tr><td>C4</td><td class="amber">warn</td><td>I2C 网络 I2C1_SDA 未确认上拉</td></tr><tr><td>C5</td><td class="amber">warn</td><td>未发现电源网络（VCC/3V3/5V/GND）</td></tr></table><p class="sub" style="margin-top:24px">没确认的上拉和电源网络如实标黄，不假装没问题。</p></section><section class="scene"><div class="kicker">03 · 生成固件</div><h2>按接线生成的，不是一份通用模板</h2><div><span class="chip">bme280.c</span><span class="chip">bme280.h</span><span class="chip">bsp.c</span><span class="chip">bsp.h</span><span class="chip">main.c</span><span class="chip">pinmux.h</span></div><pre style="margin-top:26px">/* 由 DriveBridge 生成：引脚复用配置
+ * 来源：board.json（原理图实际接线）+ data/devices.json
+ * 注意：confidence=standard 的映射生成前仍需以数据手册复核；
+ * 本文件只做引脚定义，不含外设初始化（那是 BSP 生成器的事）。
+ */
+#ifndef DRIVEBRIDGE_PINMUX_H
+#define DRIVEBRIDGE_PINMUX_H
+
+
+/* 主控：STM32F103C8T6（U1）；来源：ST datasheet / Blue Pill pinout (I2C1 PB6/PB7, USART1 PA9/PA10, SPI1 PA5/PA6/PA7) */
+
+/* 网络 -&gt; 主控引脚 -&gt; 总线功能 */
+/*   I2C1_SCL     PB6    I2C1 SCL */
+/*   I2C1_SDA     PB7    I2C1 SDA */</pre></section><section class="scene"><div class="kicker">04 · 编译验证</div><h2>生成完立刻编译，过了才算数</h2><div class="big green">PASS</div><p class="sub" style="margin-top:26px">宿主链接 pass（gcc，3 个源文件） · 网表端点 4/4 一致 · 整体状态 pass_with_warnings</p></section><section class="scene"><div class="kicker">05 · 异常拦截</div><h2>故意把 SCL / SDA 接反——当场拦下</h2><svg class="diagram" width="1280" height="298" viewBox="0 0 1280 298"><rect x="40" y="30" width="360" height="238" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="68" y="82" font-size="30" font-weight="700" fill="#e6edf3">U1 · STM32F103C8T6</text><text x="382" y="158" font-size="24" text-anchor="end" fill="#e6edf3">PB6<tspan fill="#8b949e" font-size="19"> 脚42</tspan></text><circle cx="400" cy="150" r="9" fill="#3fb950"/><text x="382" y="232" font-size="24" text-anchor="end" fill="#e6edf3">PB7<tspan fill="#8b949e" font-size="19"> 脚43</tspan></text><circle cx="400" cy="224" r="9" fill="#3fb950"/><rect x="960" y="30" width="360" height="238" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/><text x="988" y="82" font-size="30" font-weight="700" fill="#e6edf3">U2 · BME280</text><text x="978" y="158" font-size="24" text-anchor="start" fill="#e6edf3">SCL<tspan fill="#8b949e" font-size="19"> 脚4</tspan></text><circle cx="960" cy="150" r="9" fill="#f85149"/><text x="978" y="232" font-size="24" text-anchor="start" fill="#e6edf3">SDA<tspan fill="#8b949e" font-size="19"> 脚3</tspan></text><circle cx="960" cy="224" r="9" fill="#f85149"/><path d="M400 150 C 680.0 150, 680.0 150, 960 150" fill="none" stroke="#f85149" stroke-width="4"/><text x="680.0" y="136.0" font-size="23" text-anchor="middle" fill="#f85149">I2C1_SCL</text><path d="M400 224 C 680.0 224, 680.0 224, 960 224" fill="none" stroke="#f85149" stroke-width="4"/><text x="680.0" y="210.0" font-size="23" text-anchor="middle" fill="#f85149">I2C1_SDA</text></svg><p class="sub"><span class="red">阻止生成。</span>U2-3 应为 I2C1_SCL，实际 I2C1_SDA；U2-4 应为 I2C1_SDA，实际 I2C1_SCL。错误定位到具体引脚，不生成一份错的固件让你去烧板。</p></section><section class="scene"><div class="kicker">06 · 真实工程</div><h2>官方示例工程，照样读得懂、拦得住</h2><div class="row"><div class="card"><div class="big">35</div><p>个器件解析成功</p></div><div class="card"><div class="big">46</div><p>个网络</p></div><div class="card"><div class="big red">阻断</div><p>35 个器件 · 46 个网络 · 29 项阻断，预检不通过就不生成</p></div></div></section><section class="scene"><div class="kicker">07 · 当前状态</div><h2>已跑通的，和还没验证的，分开说</h2><div class="row"><div class="card"><h3 class="green">已跑通</h3><p>解析 → 检查 → 网表比对 → 生成 → 编译全链；接反拦截；真实工程预检阻断；多模型实测已完成 1 家（DeepSeek，判分 14/14）。</p></div><div class="card"><h3 class="amber">未验证</h3><p>真机上板（hardware untested）；外部真实工程评测集；更多模型厂商实测。状态如实标注，不拔高。</p></div></div><p class="sub" style="margin-top:30px">#嘉立创EDA AI生态热身赛</p></section><div class="foot"><span>驱桥 DriveBridge · 数据来自当次真实运行</span><span id="pg"></span></div><script>
+let i=0;const s=[...document.querySelectorAll('.scene')];
+function show(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach((e,k)=>e.classList.toggle('on',k===i));
+document.getElementById('pg').textContent=(i+1)+' / '+s.length;}
+addEventListener('keydown',e=>{if(['ArrowRight',' ','PageDown'].includes(e.key))show(i+1);
+if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);});
+addEventListener('click',()=>show(i+1));show(0);
+</script></body></html>
