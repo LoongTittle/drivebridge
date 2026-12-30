@@ -1,4 +1,8 @@
-"""M7 评测集一条命令出指标：python tools/eval.py [--json]"""
+"""M7 评测集一条命令出指标：python tools/eval.py [--json] [--strict-coverage]
+
+默认覆盖缺口只报告不判失败（开发期如实看缺口）；--strict-coverage 是收官门：
+只要与 E1 分层计划仍有缺口就退出 1，防止样例全过被误读成评测集已齐。
+"""
 import argparse
 import json
 import sys
@@ -13,12 +17,17 @@ from drivebridge.evalset import run_eval  # noqa: E402
 def main() -> int:
     ap = argparse.ArgumentParser(description="M7 评测集评分")
     ap.add_argument("--json", action="store_true", help="输出 JSON 报告")
+    ap.add_argument("--strict-coverage", action="store_true",
+                    help="覆盖缺口非空即退出 1（收官门）")
     args = ap.parse_args()
     report = run_eval(ROOT)
     if args.json:
         print(json.dumps(report, ensure_ascii=False, indent=2))
-        return 1 if report.get("manifest_errors") else \
-            (0 if report["summary"]["passed"] == report["summary"]["total"] else 1)
+        if report.get("manifest_errors"):
+            return 1
+        if report["summary"]["passed"] != report["summary"]["total"]:
+            return 1
+        return 1 if args.strict_coverage and report["coverage"]["gaps"] else 0
     if report.get("manifest_errors"):
         for err in report["manifest_errors"]:
             print(f"[MANIFEST] {err}")
@@ -49,7 +58,11 @@ def main() -> int:
               f"标准答案 {cov['by_ground_truth']}")
         if cov["gaps"]:
             print("与 E1 分层计划的缺口: " + "；".join(cov["gaps"]))
-    return 0 if report["summary"]["passed"] == report["summary"]["total"] else 1
+            if args.strict_coverage:
+                print("[STRICT] 覆盖缺口未清零，收官门未通过")
+    if report["summary"]["passed"] != report["summary"]["total"]:
+        return 1
+    return 1 if args.strict_coverage and report["coverage"]["gaps"] else 0
 
 
 if __name__ == "__main__":

@@ -99,6 +99,14 @@ def main() -> int:
         mp.write_text(json.dumps(bad_manifest), encoding="utf-8")
         gated = run_eval(ROOT, mp)
     assert gated["manifest_errors"] and gated["summary"]["total"] == 0, gated
+    # --strict-coverage 收官门：缺口在时默认退出 0、严格模式退出 1
+    import subprocess
+    cli = [sys.executable, "-X", "utf8", str(ROOT / "tools/eval.py")]
+    plain = subprocess.run(cli, cwd=ROOT, capture_output=True, text=True)
+    assert plain.returncode == 0 and "缺口" in plain.stdout, plain.stdout
+    strict = subprocess.run(cli + ["--strict-coverage"], cwd=ROOT,
+                            capture_output=True, text=True)
+    assert strict.returncode == 1 and "[STRICT]" in strict.stdout, strict.stdout
     print("test_evalset: ALL PASS (3/3 samples, compile 2/2, RA6E2 blocked, netlist 4/4, coverage gaps 7)")
     return 0
 
