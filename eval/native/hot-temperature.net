@@ -1,0 +1,292 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+
+PARTTYPE
+STM32F103C8T6 开发板
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U1
+Device
+STM32F103C8T6 开发板
+PCB Layer
+Default
+Symbol
+STM32F103C8T6 开发板
+Name
+STM32F103C8T6 开发板
+Value
+STM32F103C8T6 开发板
+Unique ID
+wiring-U1
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+
+PARTTYPE
+光敏传感器模块
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U2
+Device
+光敏传感器模块
+PCB Layer
+Default
+Symbol
+光敏传感器模块
+Name
+光敏传感器模块
+Value
+光敏传感器模块
+Unique ID
+wiring-U2
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+
+PARTTYPE
+温敏开关模块
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U3
+Device
+温敏开关模块
+PCB Layer
+Default
+Symbol
+温敏开关模块
+Name
+温敏开关模块
+Value
+温敏开关模块
+Unique ID
+wiring-U3
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U4
+FOOTPRINT
+
+PARTTYPE
+SSD1306 OLED
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U4
+Device
+SSD1306 OLED
+PCB Layer
+Default
+Symbol
+SSD1306 OLED
+Name
+SSD1306 OLED
+Value
+SSD1306 OLED
+Unique ID
+wiring-U4
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U5
+FOOTPRINT
+
+PARTTYPE
+蜂鸣器模块
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+U5
+Device
+蜂鸣器模块
+PCB Layer
+Default
+Symbol
+蜂鸣器模块
+Name
+蜂鸣器模块
+Value
+蜂鸣器模块
+Unique ID
+wiring-U5
+Description
+
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+
+PARTTYPE
+LED 指示灯
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D1
+Device
+LED 指示灯
+PCB Layer
+Default
+Symbol
+LED 指示灯
+Name
+LED 指示灯
+Value
+LED 指示灯
+Unique ID
+wiring-D1
+Description
+
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+
+PARTTYPE
+LED 指示灯
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D2
+Device
+LED 指示灯
+PCB Layer
+Default
+Symbol
+LED 指示灯
+Name
+LED 指示灯
+Value
+LED 指示灯
+Unique ID
+wiring-D2
+Description
+
+
+*
+]
+(
+PA0 
+U1-5 STM32F103C8T6 开发板-PA0 Passive 
+U2-4 光敏传感器模块-AO Passive 
+)
+(
+PA6 
+U1-11 STM32F103C8T6 开发板-PA6 Passive 
+U5-2 蜂鸣器模块-I/O Passive 
+)
+(
+3V3 
+U1-21 STM32F103C8T6 开发板-3V3 Passive 
+U2-1 光敏传感器模块-VCC Passive 
+U3-3 温敏开关模块-VCC Passive 
+U4-2 SSD1306 OLED-VCC Passive 
+U5-3 蜂鸣器模块-VCC Passive 
+)
+(
+GND 
+U1-22 STM32F103C8T6 开发板-GND Passive 
+U2-2 光敏传感器模块-GND Passive 
+U3-2 温敏开关模块-GND Passive 
+U4-1 SSD1306 OLED-GND Passive 
+U5-1 蜂鸣器模块-GND Passive 
+D1-2 LED 指示灯-负极 Passive 
+D2-2 LED 指示灯-负极 Passive 
+)
+(
+PB9 
+U1-24 STM32F103C8T6 开发板-PB9 Passive 
+U3-1 温敏开关模块-DO Passive 
+)
+(
+PB7 
+U1-26 STM32F103C8T6 开发板-PB7 Passive 
+U4-4 SSD1306 OLED-SDA Passive 
+)
+(
+PB6 
+U1-27 STM32F103C8T6 开发板-PB6 Passive 
+U4-3 SSD1306 OLED-SCL Passive 
+)
+(
+PA8 
+U1-36 STM32F103C8T6 开发板-PA8 Passive 
+D1-1 LED 指示灯-正极 Passive 
+)
+(
+PB15 
+U1-37 STM32F103C8T6 开发板-PB15 Passive 
+D2-1 LED 指示灯-正极 Passive 
+)

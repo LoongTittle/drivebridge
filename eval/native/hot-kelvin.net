@@ -1,0 +1,654 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+J1
+FOOTPRINT
+TERM_2P_5.08
+PARTTYPE
+PWR_IN_A
+DESCRIPTION
+Channel A 2-Pin 5.08mm Power Input Terminal Block
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+PWR_IN_A
+PCB Layer
+Default
+Name
+PWR_IN_A
+Designator
+J1
+Symbol
+HDR_2P_INA
+Unique ID
+gge1
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+TERM_2P_5.08
+Description
+Channel A 2-Pin 5.08mm Power Input Terminal Block
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R2512
+PARTTYPE
+WSLP25125L000FEA
+DESCRIPTION
+2512 5mΩ 1% 3W Current Sense Shunt Resistor
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+WSLP25125L000FEA
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge2
+Relevance
+[]
+Name
+WSLP25125L000FEA
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+5mR
+Manufacturer Part
+WSLP25125L000FEA
+Description
+2512 5mΩ 1% 3W Current Sense Shunt Resistor
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+TERM_2P_5.08
+PARTTYPE
+PWR_IN_B
+DESCRIPTION
+Channel B 2-Pin 5.08mm Power Input Terminal Block
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+PWR_IN_B
+PCB Layer
+Default
+Name
+PWR_IN_B
+Designator
+J2
+Symbol
+HDR_2P_INB
+Unique ID
+gge3
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+TERM_2P_5.08
+Description
+Channel B 2-Pin 5.08mm Power Input Terminal Block
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R2512
+PARTTYPE
+WSLP25125L000FEA
+DESCRIPTION
+2512 5mΩ 1% 3W Current Sense Shunt Resistor
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+WSLP25125L000FEA
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge4
+Relevance
+[]
+Name
+WSLP25125L000FEA
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+5mR
+Manufacturer Part
+WSLP25125L000FEA
+Description
+2512 5mΩ 1% 3W Current Sense Shunt Resistor
+
+*
+]
+[
+DESIGNATOR
+J3
+FOOTPRINT
+TERM_2P_5.08
+PARTTYPE
+PGND_RET
+DESCRIPTION
+Common Low-Side Power Return Terminal Block
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+PGND_RET
+PCB Layer
+Default
+Name
+PGND_RET
+Designator
+J3
+Symbol
+HDR_2P_PGND_RET
+Unique ID
+gge5
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+TERM_2P_5.08
+Description
+Common Low-Side Power Return Terminal Block
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+SOP-8_L8.1-W5.1-P1.27
+PARTTYPE
+INA240A1D
+DESCRIPTION
+Current Sense Amplifier 20V/V SOIC-8 (Channel A)
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+INA240A1D
+PCB Layer
+Default
+Name
+INA240A1D
+Designator
+U1
+Symbol
+INA240A1D
+Unique ID
+gge6
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+INA240A1D
+Manufacturer Part
+INA240A1DR
+Description
+Current Sense Amplifier 20V/V SOIC-8 (Channel A)
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+SOP-8_L8.1-W5.1-P1.27
+PARTTYPE
+INA240A1D
+DESCRIPTION
+Current Sense Amplifier 20V/V SOIC-8 (Channel B)
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+INA240A1D
+PCB Layer
+Default
+Name
+INA240A1D
+Designator
+U2
+Symbol
+INA240A1D
+Unique ID
+gge7
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+INA240A1D
+Manufacturer Part
+INA240A1DR
+Description
+Current Sense Amplifier 20V/V SOIC-8 (Channel B)
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+C0603
+PARTTYPE
+100nF
+DESCRIPTION
+0603 100nF 50V X7R Decoupling Capacitor
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+100nF
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge8
+Relevance
+[]
+Name
+100nF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+100nF
+Manufacturer Part
+CL10B104KB8NNNC
+Description
+0603 100nF 50V X7R Decoupling Capacitor
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+C0603
+PARTTYPE
+100nF
+DESCRIPTION
+0603 100nF 50V X7R Decoupling Capacitor
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C2
+Device
+100nF
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge9
+Relevance
+[]
+Name
+100nF
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+100nF
+Manufacturer Part
+CL10B104KB8NNNC
+Description
+0603 100nF 50V X7R Decoupling Capacitor
+
+*
+]
+[
+DESIGNATOR
+J4
+FOOTPRINT
+HDR_4P_2.54
+PARTTYPE
+SENSE_OUT_4P
+DESCRIPTION
+4-Pin 2.54mm Dual-Channel Analog Output Header
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SENSE_OUT_4P
+PCB Layer
+Default
+Name
+SENSE_OUT_4P
+Designator
+J4
+Symbol
+HDR_4P_SENSE
+Unique ID
+gge10
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+HDR_4P_2.54
+Description
+4-Pin 2.54mm Dual-Channel Analog Output Header
+
+*
+]
+[
+DESIGNATOR
+MH1
+FOOTPRINT
+MH_M3
+PARTTYPE
+MOUNTING_HOLE
+DESCRIPTION
+M3 Mounting Hole
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MOUNTING_HOLE
+PCB Layer
+Default
+Designator
+MH1
+Symbol
+TEST_POINT
+Unique ID
+gge11
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+M3
+Description
+M3 Mounting Hole
+Name
+MOUNTING_HOLE
+
+*
+]
+[
+DESIGNATOR
+MH2
+FOOTPRINT
+MH_M3
+PARTTYPE
+MOUNTING_HOLE
+DESCRIPTION
+M3 Mounting Hole
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MOUNTING_HOLE
+PCB Layer
+Default
+Designator
+MH2
+Symbol
+TEST_POINT
+Unique ID
+gge12
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+M3
+Description
+M3 Mounting Hole
+Name
+MOUNTING_HOLE
+
+*
+]
+[
+DESIGNATOR
+MH3
+FOOTPRINT
+MH_M3
+PARTTYPE
+MOUNTING_HOLE
+DESCRIPTION
+M3 Mounting Hole
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MOUNTING_HOLE
+PCB Layer
+Default
+Designator
+MH3
+Symbol
+TEST_POINT
+Unique ID
+gge13
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+M3
+Description
+M3 Mounting Hole
+Name
+MOUNTING_HOLE
+
+*
+]
+[
+DESIGNATOR
+MH4
+FOOTPRINT
+MH_M3
+PARTTYPE
+MOUNTING_HOLE
+DESCRIPTION
+M3 Mounting Hole
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MOUNTING_HOLE
+PCB Layer
+Default
+Designator
+MH4
+Symbol
+TEST_POINT
+Unique ID
+gge14
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+M3
+Description
+M3 Mounting Hole
+Name
+MOUNTING_HOLE
+
+*
+]
+(
+GND 
+J1-2 PWR_IN_A-GND Passive 
+J2-2 PWR_IN_B-GND Passive 
+J3-2 PGND_RET-GND Passive 
+U1-2 INA240A1D-GND Passive 
+U1-3 INA240A1D-REF2 Passive 
+U2-2 INA240A1D-GND Passive 
+U2-3 INA240A1D-REF2 Passive 
+C1-2 100nF-2 Input   
+C2-2 100nF-2 Input   
+J4-4 SENSE_OUT_4P-GND Passive 
+)
+(
+INA 
+J1-1 PWR_IN_A-INA Passive 
+R1-1 WSLP25125L000FEA-1 Input   
+U1-8 INA240A1D-IN+ Passive 
+)
+(
+PGND_RET 
+R1-2 WSLP25125L000FEA-2 Input   
+R2-2 WSLP25125L000FEA-2 Input   
+J3-1 PGND_RET-PGND_RET Passive 
+U1-1 INA240A1D-IN- Passive 
+U2-1 INA240A1D-IN- Passive 
+)
+(
+INB 
+J2-1 PWR_IN_B-INB Passive 
+R2-1 WSLP25125L000FEA-1 Input   
+U2-8 INA240A1D-IN+ Passive 
+)
+(
+VCC 
+U1-7 INA240A1D-REF1 Passive 
+U1-6 INA240A1D-VS Passive 
+U2-7 INA240A1D-REF1 Passive 
+U2-6 INA240A1D-VS Passive 
+C1-1 100nF-1 Input   
+C2-1 100nF-1 Input   
+J4-1 SENSE_OUT_4P-VCC Passive 
+)
+(
+OUT_A 
+U1-5 INA240A1D-OUT Passive 
+J4-2 SENSE_OUT_4P-OUT_A Passive 
+)
+(
+OUT_B 
+U2-5 INA240A1D-OUT Passive 
+J4-3 SENSE_OUT_4P-OUT_B Passive 
+)

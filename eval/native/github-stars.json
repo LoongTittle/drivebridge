@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-31",
+  "query": "https://api.github.com/search/repositories?q=eprj3+in:readme+license:mit+stars:%3E0&sort=stars&order=desc&per_page=100",
+  "total_count": 106,
+  "incomplete_results": false,
+  "first_page": [
+    {
+      "rank": 1,
+      "repo": "hyl64/jlcmcp",
+      "stars": 304
+    },
+    {
+      "rank": 2,
+      "repo": "easyeda/easyeda-eprj3-skill",
+      "stars": 181
+    },
+    {
+      "rank": 3,
+      "repo": "donghuixin/low-power-iot-hardware-design",
+      "stars": 124
+    },
+    {
+      "rank": 4,
+      "repo": "makoshan/vibehw-stack",
+      "stars": 42
+    },
+    {
+      "rank": 5,
+      "repo": "gemma0816/jlc-circuit-skills",
+      "stars": 31
+    },
+    {
+      "rank": 6,
+      "repo": "XiangyuYue/boardwise",
+      "stars": 19
+    },
+    {
+      "rank": 7,
+      "repo": "linxi27667/agent-eda-flow",
+      "stars": 18
+    },
+    {
+      "rank": 8,
+      "repo": "xuxiaojiu0701-collab/jlc-fab-verify",
+      "stars": 13
+    },
+    {
+      "rank": 9,
+      "repo": "ztztzt6666/boardpilot",
+      "stars": 12
+    },
+    {
+      "rank": 10,
+      "repo": "hillihill161/KelvinScope",
+      "stars": 10
+    },
+    {
+      "rank": 11,
+      "repo": "noshijiu/jlc-ddr-tuner",
+      "stars": 6
+    },
+    {
+      "rank": 12,
+      "repo": "HAJImi0507/jlceda-board-agent",
+      "stars": 5
+    },
+    {
+      "rank": 13,
+      "repo": "gyfisavailable/SchemJenny",
+      "stars": 4
+    },
+    {
+      "rank": 14,
+      "repo": "2160763843a-cpu/qingpingdiao-eda",
+      "stars": 4
+    },
+    {
+      "rank": 15,
+      "repo": "Cai-aa/EDA-Agent-Hub",
+      "stars": 4
+    },
+    {
+      "rank": 16,
+      "repo": "Yvainekuozyx-la/lceda-pro-skills",
+      "stars": 4
+    },
+    {
+      "rank": 17,
+      "repo": "ETO-ze/easyeda-design-workbench",
+      "stars": 4
+    },
+    {
+      "rank": 18,
+      "repo": "X-NB-C/ProbePilot-",
+      "stars": 4
+    },
+    {
+      "rank": 19,
+      "repo": "yuan666-yuan/lceda-pro-skill",
+      "stars": 4
+    },
+    {
+      "rank": 20,
+      "repo": "Edward-e-o/Shell2Eprj-JLCEDA-MCAD",
+      "stars": 3
+    },
+    {
+      "rank": 21,
+      "repo": "zmjjcjb/lceda-pcb-copilot",
+      "stars": 3
+    },
+    {
+      "rank": 22,
+      "repo": "PaiJiang153/pcb-smt-viewer",
+      "stars": 3
+    },
+    {
+      "rank": 23,
+      "repo": "SteelAndWater/temperature_survey",
+      "stars": 3
+    },
+    {
+      "rank": 24,
+      "repo": "BitBrow/foc-840-eda-input",
+      "stars": 2
+    },
+    {
+      "rank": 25,
+      "repo": "luoleiyong/jlc-pcb-design-skill",
+      "stars": 2
+    },
+    {
+      "rank": 26,
+      "repo": "yuki-z1/pinbridge-eda",
+      "stars": 2
+    },
+    {
+      "rank": 27,
+      "repo": "hding1314-hue/axiom-eda",
+      "stars": 2
+    },
+    {
+      "rank": 28,
+      "repo": "Fan-JB/boardrev",
+      "stars": 2
+    },
+    {
+      "rank": 29,
+      "repo": "Chenwei-Yuan/ASDA",
+      "stars": 2
+    },
+    {
+      "rank": 30,
+      "repo": "lemonsana/layout-polish-agent",
+      "stars": 2
+    },
+    {
+      "rank": 31,
+      "repo": "Reagan17-hub/doraemon",
+      "stars": 2
+    },
+    {
+      "rank": 32,
+      "repo": "Dekeo/EDA-Persona-Layout",
+      "stars": 2
+    },
+    {
+      "rank": 33,
+      "repo": "shoufa56/PowerEDA-Skill",
+      "stars": 2
+    },
+    {
+      "rank": 34,
+      "repo": "1demon5/refit",
+      "stars": 2
+    },
+    {
+      "rank": 35,
+      "repo": "v0id-byte/lceda-pcb-automation",
+      "stars": 2
+    },
+    {
+      "rank": 36,
+      "repo": "zfh278217606-spec/CouponGuard",
+      "stars": 2
+    },
+    {
+      "rank": 37,
+      "repo": "toyeerq-glitch/reelplan-eda",
+      "stars": 2
+    },
+    {
+      "rank": 38,
+      "repo": "ST5412/BoardLink",
+      "stars": 2
+    },
+    {
+      "rank": 39,
+      "repo": "dodvac/lceda-preflight",
+      "stars": 2
+    },
+    {
+      "rank": 40,
+      "repo": "naixi000777/eprj3-doctor",
+      "stars": 1
+    },
+    {
+      "rank": 41,
+      "repo": "0ysy9/eprj3-enclosure",
+      "stars": 1
+    },
+    {
+      "rank": 42,
+      "repo": "0ysy9/eprj3-thermo",
+      "stars": 1
+    },
+    {
+      "rank": 43,
+      "repo": "zhoushoujianwork/eprj3-lab",
+      "stars": 1
+    },
+    {
+      "rank": 44,
+      "repo": "Wyy3119/lceda-bringup",
+      "stars": 1
+    },
+    {
+      "rank": 45,
+      "repo": "baihanna926-ctrl/PinBridge-Agent",
+      "stars": 1
+    },
+    {
+      "rank": 46,
+      "repo": "c123178/jlc-forge-agent",
+      "stars": 1
+    },
+    {
+      "rank": 47,
+      "repo": "deepseek2026128-hash/jlc-bom-pilot",
+      "stars": 1
+    },
+    {
+      "rank": 48,
+      "repo": "Ji-Mu-Star/jlc-eco-agent",
+      "stars": 1
+    },
+    {
+      "rank": 49,
+      "repo": "For-Zer/circuit-rea",
+      "stars": 1
+    },
+    {
+      "rank": 50,
+      "repo": "xiaogusi2/jlc-eda-guard",
+      "stars": 1
+    },
+    {
+      "rank": 51,
+      "repo": "lemonxiny55/jlc-smt-loop",
+      "stars": 1
+    },
+    {
+      "rank": 52,
+      "repo": "FFreshFish/keyforge-ai-seraphsplit65",
+      "stars": 1
+    },
+    {
+      "rank": 53,
+      "repo": "aidileide/eprj3-eco-pilot",
+      "stars": 1
+    },
+    {
+      "rank": 54,
+      "repo": "WeiZhuoFeng/jlc-review-agent",
+      "stars": 1
+    },
+    {
+      "rank": 55,
+      "repo": "klein4861/boarddiff",
+      "stars": 1
+    },
+    {
+      "rank": 56,
+      "repo": "lemonxiny55/eprj-mcad",
+      "stars": 1
+    },
+    {
+      "rank": 57,
+      "repo": "For-Zer/fr4-panel-agent",
+      "stars": 1
+    },
+    {
+      "rank": 58,
+      "repo": "lyc-28/PinBridge-EDA",
+      "stars": 1
+    },
+    {
+      "rank": 59,
+      "repo": "yinli-in/chipspec-auditor",
+      "stars": 1
+    },
+    {
+      "rank": 60,
+      "repo": "glindayuan/dyad-band",
+      "stars": 1
+    },
+    {
+      "rank": 61,
+      "repo": "xzx071115-bit/DupontZero",
+      "stars": 1
+    },
+    {
+      "rank": 62,
+      "repo": "ChenACKLab/zhibu-layout",
+      "stars": 1
+    },
+    {
+      "rank": 63,
+      "repo": "ignorance444/circuitguard-easyeda",
+      "stars": 1
+    },
+    {
+      "rank": 64,
+      "repo": "dongxu-04/schguard-ai",
+      "stars": 1
+    },
+    {
+      "rank": 65,
+      "repo": "xysx90301-code/lceda-ai-pcb-studio",
+      "stars": 1
+    },
+    {
+      "rank": 66,
+      "repo": "For-Zer/pcb-fault-gym",
+      "stars": 1
+    },
+    {
+      "rank": 67,
+      "repo": "dai442/EDA_AI_Fixer",
+      "stars": 1
+    },
+    {
+      "rank": 68,
+      "repo": "dreamnotenough/wish2board",
+      "stars": 1
+    },
+    {
+      "rank": 69,
+      "repo": "2737439821/circuit-bricks",
+      "stars": 1
+    },
+    {
+      "rank": 70,
+      "repo": "body-cmd/bom-rag-agent",
+      "stars": 1
+    },
+    {
+      "rank": 71,
+      "repo": "Xulijun180/jlceda-pcb-workflow",
+      "stars": 1
+    },
+    {
+      "rank": 72,
+      "repo": "YS-makera/zhuomo",
+      "stars": 1
+    },
+    {
+      "rank": 73,
+      "repo": "For-Zer/eda-core",
+      "stars": 1
+    },
+    {
+      "rank": 74,
+      "repo": "jiesou/RoboLink",
+      "stars": 1
+    },
+    {
+      "rank": 75,
+      "repo": "huicishengbodebianfu/eco-copilot",
+      "stars": 1
+    },
+    {
+      "rank": 76,
+      "repo": "pluto566/board-harness-compat-workflow",
+      "stars": 1
+    },
+    {
+      "rank": 77,
+      "repo": "MeteorCodes/easyeda-pro-cli",
+      "stars": 1
+    },
+    {
+      "rank": 78,
+      "repo": "3365292776/lceda-netgate",
+      "stars": 1
+    },
+    {
+      "rank": 79,
+      "repo": "Ccmra404/stm32f103cbt6-rs485-io-controller",
+      "stars": 1
+    },
+    {
+      "rank": 80,
+      "repo": "liyufuxin/dfm-guard",
+      "stars": 1
+    },
+    {
+      "rank": 81,
+      "repo": "Chuanxing-Zheng/AIEDA-Design",
+      "stars": 1
+    },
+    {
+      "rank": 82,
+      "repo": "Coisini-duck/first-light",
+      "stars": 1
+    },
+    {
+      "rank": 83,
+      "repo": "yesuright/eda-sentinel",
+      "stars": 1
+    },
+    {
+      "rank": 84,
+      "repo": "L7-wed/constraint-pcb-agent",
+      "stars": 1
+    },
+    {
+      "rank": 85,
+      "repo": "Chenzhouhui/lceda-pro-design",
+      "stars": 1
+    },
+    {
+      "rank": 86,
+      "repo": "81OvO/ElectroMechRunbook",
+      "stars": 1
+    },
+    {
+      "rank": 87,
+      "repo": "Orinkle/pcb-verify",
+      "stars": 1
+    },
+    {
+      "rank": 88,
+      "repo": "xiexu-fengshuang/margin-sentinel",
+      "stars": 1
+    },
+    {
+      "rank": 89,
+      "repo": "qtfyzzl/jlceda-pro-skill",
+      "stars": 1
+    },
+    {
+      "rank": 90,
+      "repo": "18256598546-create/pcb-interface-revision-checker",
+      "stars": 1
+    },
+    {
+      "rank": 91,
+      "repo": "links1919/wishboard",
+      "stars": 1
+    },
+    {
+      "rank": 92,
+      "repo": "ricardivalme2-commits/erespin-agent",
+      "stars": 1
+    },
+    {
+      "rank": 93,
+      "repo": "ngHackerX86/rebuild_in_jlceda",
+      "stars": 1
+    },
+    {
+      "rank": 94,
+      "repo": "cc38324/pcb-revcheck",
+      "stars": 1
+    },
+    {
+      "rank": 95,
+      "repo": "doubleloves/full-featured-debug-console",
+      "stars": 1
+    },
+    {
+      "rank": 96,
+      "repo": "Yue1666888/PCB-Art-skills",
+      "stars": 1
+    },
+    {
+      "rank": 97,
+      "repo": "lyf-forever/SakuraEDA-MCP",
+      "stars": 1
+    },
+    {
+      "rank": 98,
+      "repo": "song-wenjun/preflight",
+      "stars": 1
+    },
+    {
+      "rank": 99,
+      "repo": "cjz-wr/esp32-forge-competition",
+      "stars": 1
+    },
+    {
+      "rank": 100,
+      "repo": "78/highway-first-pcb-routing",
+      "stars": 1
+    }
+  ]
+}

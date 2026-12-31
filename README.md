@@ -46,7 +46,7 @@ python3 tools/test.py                   # 全部自动化测试
 - 仓库包含 31 套自动化测试（`python3 tools/test.py`），CI 自动跑验收并归档制品。
 - 生成物与参考固件目前是「宿主检查 + ARM 目标编译通过」，**尚未上真板，hardware 状态如实标 untested**。
 - 多模型实测标准任务与判分器已固化，**已实测 1 家**（DeepSeek，OpenCode 桌面版，判分器 14/14，记录见 `eval/host_matrix/records/`），逐家补齐中。
-- 解析结果可与嘉立创 EDA 官方 CLI 导出的 Protel2 网表逐项比对；已在 Windows 版 4.1.148 离线会话实测。见 [M7 评测集](eval/README.md)，9 份原生网表共 440 个端点，热榜样例仍待补齐。
+- 解析结果可与嘉立创 EDA 官方 CLI 导出的 Protel2 网表逐项比对；已在 Windows 版 4.1.148 离线会话实测。见 [M7 评测集](eval/README.md)，12 份原生网表共 528 个端点，含 3 个按 GitHub 仓库 Stars 选取的工程。
 
 ## 从原理图到运行证据
 

@@ -1,0 +1,653 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+CN1
+FOOTPRINT
+HDR_2P
+PARTTYPE
+PWR_24V
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+PWR_24V
+PCB Layer
+Default
+Name
+PWR_24V
+Designator
+CN1
+Symbol
+PWR_24V_IN
+Unique ID
+gge100
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer Part
+KF301-2P
+Value
+24V_IN
+Supplier Part
+C8465
+Description
+
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+SMA
+PARTTYPE
+DIODE
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+DIODE
+PCB Layer
+Default
+Symbol
+DIODE
+Designator
+D1
+Unique ID
+gge101
+Relevance
+[]
+Name
+DIODE
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+SMBJ33CA
+Supplier Part
+C113946
+Manufacturer Part
+SMBJ33CA
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+RES
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+RES
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge102
+Relevance
+[]
+Name
+RES
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+100kΩ
+Supplier Part
+C25803
+Manufacturer Part
+0603WAF1003T5E
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+RES
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+RES
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge103
+Relevance
+[]
+Name
+RES
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+10kΩ
+Supplier Part
+C25804
+Manufacturer Part
+0603WAF1002T5E
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+C0603
+PARTTYPE
+CAP
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+CAP
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge104
+Relevance
+[]
+Name
+CAP
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+100nF
+Supplier Part
+C14663
+Manufacturer Part
+CC0603KRX7R9BB104
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C4
+FOOTPRINT
+C0603
+PARTTYPE
+CAP
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C4
+Device
+CAP
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge105
+Relevance
+[]
+Name
+CAP
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+100nF
+Supplier Part
+C14663
+Manufacturer Part
+CC0603KRX7R9BB104
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+SOIC-6
+PARTTYPE
+STM32F103C8T6
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+STM32F103C8T6
+PCB Layer
+Default
+Name
+STM32F103C8T6
+Designator
+U1
+Symbol
+STM32_CORE_6P
+Unique ID
+gge106
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer Part
+STM32F103C8T6
+Value
+STM32F103C8T6
+Supplier Part
+C8734
+Description
+
+
+*
+]
+[
+DESIGNATOR
+X1
+FOOTPRINT
+SMD3225
+PARTTYPE
+8MHz
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+8MHz
+PCB Layer
+Default
+Name
+8MHz
+Designator
+X1
+Symbol
+XTAL_2P
+Unique ID
+gge107
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer Part
+X32258MSB4SI
+Value
+8MHz
+Supplier Part
+C115962
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+C0603
+PARTTYPE
+CAP
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C2
+Device
+CAP
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge108
+Relevance
+[]
+Name
+CAP
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+22pF
+Supplier Part
+C1653
+Manufacturer Part
+CL10C220JB8NNNC
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+C0603
+PARTTYPE
+CAP
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C3
+Device
+CAP
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge109
+Relevance
+[]
+Name
+CAP
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+22pF
+Supplier Part
+C1653
+Manufacturer Part
+CL10C220JB8NNNC
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+R0603
+PARTTYPE
+RES
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R3
+Device
+RES
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge110
+Relevance
+[]
+Name
+RES
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+0Ω
+Supplier Part
+C21190
+Manufacturer Part
+0603WAF0000T5E
+Description
+
+
+*
+]
+[
+DESIGNATOR
+CN2
+FOOTPRINT
+HDR_2P
+PARTTYPE
+SMA_ANT
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SMA_ANT
+PCB Layer
+Default
+Name
+SMA_ANT
+Designator
+CN2
+Symbol
+RF_SMA_2P
+Unique ID
+gge111
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Manufacturer Part
+SMA-KWE
+Value
+SMA-50R
+Supplier Part
+C496550
+Description
+
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+SMA
+PARTTYPE
+DIODE
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+DIODE
+PCB Layer
+Default
+Symbol
+DIODE
+Designator
+D2
+Unique ID
+gge112
+Relevance
+[]
+Name
+DIODE
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Value
+PESD5V0U1BL
+Supplier Part
+C15879
+Manufacturer Part
+PESD5V0U1BL
+Description
+
+
+*
+]
+(
+VDD24V 
+CN1-1 PWR_24V-VDD24V Passive 
+D1-1 DIODE-K Passive 
+R1-1 RES-1 Input   
+)
+(
+GND 
+CN1-2 PWR_24V-GND Passive 
+D1-2 DIODE-A Passive 
+R2-2 RES-2 Input   
+C1-2 CAP-2 Input   
+C4-2 CAP-2 Input   
+U1-2 STM32F103C8T6-GND Passive 
+C2-2 CAP-2 Input   
+C3-2 CAP-2 Input   
+CN2-2 SMA_ANT-GND Passive 
+D2-2 DIODE-A Passive 
+)
+(
+MCU_ADC0 
+R1-2 RES-2 Input   
+R2-1 RES-1 Input   
+C1-1 CAP-1 Input   
+U1-3 STM32F103C8T6-PA0_ADC0 Passive 
+)
+(
+VCC3V3 
+C4-1 CAP-1 Input   
+U1-1 STM32F103C8T6-VDD3V3 Passive 
+)
+(
+MCU_HSE_OUT 
+U1-5 STM32F103C8T6-HSE_OUT Passive 
+X1-2 8MHz-HSE_OUT Passive 
+C3-1 CAP-1 Input   
+)
+(
+MCU_HSE_IN 
+U1-4 STM32F103C8T6-HSE_IN Passive 
+X1-1 8MHz-HSE_IN Passive 
+C2-1 CAP-1 Input   
+)
+(
+ANT_MAIN 
+U1-6 STM32F103C8T6-RF_TX Passive 
+R3-1 RES-1 Input   
+)
+(
+ANT_FEED 
+R3-2 RES-2 Input   
+CN2-1 SMA_ANT-RF Passive 
+D2-1 DIODE-K Passive 
+)

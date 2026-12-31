@@ -204,12 +204,72 @@
     }
    },
    "expect_build": "blocked"
+  },
+  {
+   "id": "hot-emc",
+   "stratum": "hot",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/linxi27667/agent-eda-flow/tree/48623ebf56cc84ae4b09f087d5bbfa185c5e293e/examples/case2-4layer-mcu-emc-audit/fixed_board",
+   "github_rank": 7,
+   "github_stars": 18,
+   "path": "eval/native/hot-emc",
+   "netlist": "eval/native/hot-emc.net",
+   "netlist_sha256": "08c47c578413ddbcd49d65bae1a8a5ca2da4810b65cd1b1ab8faca551b6e4185",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6"
+    },
+    "min_components": 13,
+    "min_named_nets": 8
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "hot-kelvin",
+   "stratum": "hot",
+   "platform": "Analog",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/hillihill161/KelvinScope/tree/bee922c903e1cefca2f50f678ee83e9dff1b8570/examples/showcase/dual-shunt-crosstalk/after",
+   "github_rank": 10,
+   "github_stars": 10,
+   "path": "eval/native/hot-kelvin",
+   "netlist": "eval/native/hot-kelvin.net",
+   "netlist_sha256": "76b46e686ace2b03e95bd593acaeeb179516eccd8da95fa2e9ff898569ac7704",
+   "expect": {
+    "required_parts": {
+     "U1": "INA240A1D"
+    },
+    "min_components": 14,
+    "min_named_nets": 7
+   },
+   "expect_build": "blocked"
+  },
+  {
+   "id": "hot-temperature",
+   "stratum": "hot",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/SteelAndWater/temperature_survey/tree/ffa5983f6d113d6ccdd5f5cf0619c8bafb313985/hardware/EasyEDA",
+   "github_rank": 23,
+   "github_stars": 3,
+   "path": "eval/native/hot-temperature",
+   "netlist": "eval/native/hot-temperature.net",
+   "netlist_sha256": "f3087220831deab1eb353d2b3e92710e208cb32d2379170ce4a37d3762a5b94f",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6 开发板"
+    },
+    "min_components": 7,
+    "min_named_nets": 9
+   },
+   "expect_build": "blocked"
   }
  ],
  "strata_plan": {
   "hard": "疑难层 2-3 个（多页/大工程/带总线，探上限）",
-  "hot": "热榜层 3-5 个（完整规范，兼顾社区影响力）",
+  "hot": "GitHub Stars 层，3–5 个不同仓库，快照和筛选方法见 eval/README.md",
   "platform_random": "按主控平台分层随机：STM32/ESP32/CH32/RP2040 各抽几个，出真实成功率"
  },
- "version": 2
+ "version": 3
 }

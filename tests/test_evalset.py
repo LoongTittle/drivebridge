@@ -1,4 +1,4 @@
-"""M7 评测集骨架测试：清单可读、12 个样例全过、坏断言能被检出。
+"""M7 评测集骨架测试：清单可读、15 个样例全过、坏断言能被检出。
 运行：python tests/test_evalset.py"""
 import sys
 from pathlib import Path
@@ -11,8 +11,8 @@ from drivebridge.evalset import check_sample, coverage, run_eval, validate_manif
 
 def main() -> int:
     report = run_eval(ROOT)
-    assert report["summary"] == {"total": 12, "passed": 12, "pass_rate": 1.0,
-                                 "compile_attempted": 8, "compile_passed": 8,
+    assert report["summary"] == {"total": 15, "passed": 15, "pass_rate": 1.0,
+                                 "compile_attempted": 9, "compile_passed": 9,
                                  "compile_pass_rate": 1.0}, report
     builds = {r["id"]: r["build"] for r in report["samples"]}
     assert builds["ra6e2-official"]["status"] == "blocked"
@@ -75,13 +75,22 @@ def main() -> int:
         bad2 = run_eval(ROOT, mp)
     entry = next(r for r in bad2["samples"] if r["id"] == "ra6e2-official")
     assert not entry["ok"] and any("构建状态" in f for f in entry["failures"]), entry
-    # 覆盖度对账：现有样例须如实报缺口，不能因全过就显示已齐
+    # 覆盖度对账：检查当前清单及删除任一热度样例后的缺口
     cov = report["coverage"]
-    assert cov["by_stratum"] == {"hard": 2, "synthetic": 6, "platform_random": 4}, cov
-    assert cov["by_ground_truth"] == {"hand-checked": 3, "eda-netlist": 9}, cov
-    assert cov["gaps"] == ["热榜层 0/3（下限）"], cov
+    assert cov["by_stratum"] == {"hard": 2, "hot": 3, "synthetic": 6, "platform_random": 4}, cov
+    assert cov["by_ground_truth"] == {"hand-checked": 3, "eda-netlist": 12}, cov
+    assert cov["gaps"] == [], cov
+    ranks = json.loads((ROOT / "eval/native/github-stars.json").read_bytes())["first_page"]
+    hot = [s for s in samples.values() if s["stratum"] == "hot"]
+    assert len({s["github_rank"] for s in hot}) == 3
+    for item in hot:
+        row = ranks[item["github_rank"] - 1]
+        assert row["stars"] == item["github_stars"] > 0
+        assert item["source"].startswith(f"https://github.com/{row['repo']}/tree/")
+        reduced = coverage([s for s in report["samples"] if s["id"] != item["id"]])
+        assert reduced["gaps"] == ["热榜层 2/3（下限）"]
     native = [r for r in report["samples"] if r["ground_truth"] == "eda-netlist"]
-    assert sum(r["netlist_audit"]["matched"] for r in native) == 440
+    assert sum(r["netlist_audit"]["matched"] for r in native) == 528
     assert all(r["netlist_audit"]["status"] == "match" for r in native)
     assert builds["eda-esp32"]["stage"] == "check"
     # 凑齐 E1 下限时缺口为空（纯函数构造，不冒充真实样例）
@@ -144,15 +153,29 @@ def main() -> int:
         mp.write_text(json.dumps(bad_path), encoding="utf-8")
         gated2 = run_eval(ROOT, mp)
     assert gated2["manifest_errors"] and gated2["summary"]["total"] == 0, gated2
-    # --strict-coverage 收官门：缺口在时默认退出 0、严格模式退出 1
+    # 实际 CLI 必须严格通过；模拟缺一项时，只有严格模式应报错。
     import subprocess
+    from unittest.mock import patch
+    from contextlib import redirect_stdout
+    import io
     cli = [sys.executable, "-X", "utf8", str(ROOT / "tools/eval.py")]
-    plain = subprocess.run(cli, cwd=ROOT, capture_output=True, encoding="utf-8")
-    assert plain.returncode == 0 and "缺口" in plain.stdout, plain.stdout
     strict = subprocess.run(cli + ["--strict-coverage"], cwd=ROOT,
                             capture_output=True, encoding="utf-8")
-    assert strict.returncode == 1 and "[STRICT]" in strict.stdout, strict.stdout
-    print("test_evalset: ALL PASS (12/12 samples, compile 8/8, native endpoints 440/440, hot gap)")
+    assert strict.returncode == 0, (strict.stdout, strict.stderr)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("drivebridge_cli_eval", ROOT / "tools/eval.py")
+    eval_cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(eval_cli)
+    for item in hot:
+        remaining = [s for s in report["samples"] if s["id"] != item["id"]]
+        partial = dict(report, samples=remaining, coverage=coverage(remaining),
+                       summary=dict(report["summary"], passed=len(remaining),
+                                    total=len(remaining)))
+        with patch.object(eval_cli, "run_eval", return_value=partial):
+            for args, code in [([], 0), (["--strict-coverage"], 1)]:
+                with patch.object(sys, "argv", ["eval.py", *args]), redirect_stdout(io.StringIO()):
+                    assert eval_cli.main() == code
+    print("test_evalset: ALL PASS (15/15 samples, compile 9/9, native endpoints 528/528)")
     return 0
 
 
