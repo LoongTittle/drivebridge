@@ -1,0 +1,13 @@
+2026-12-31  STM32F407ZGT6 / ST-Link  (recording 15, excerpt)
+arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -std=gnu11 -Wall -Wextra -Werror -Os -ffreestanding -ffunction-sections -fdata-sections -nostdlib -Wl,--gc-sections -T flash.ld startup.c board.c imu.c -lgcc -o check.elf
+arm-none-eabi-objcopy -O binary check.elf check.bin
+STM32_Programmer_CLI -c port=SWD mode=HOTPLUG freq=4000 -u 0x08000000 2460 build/flash_read.bin
+Voltage     : 3.15V
+Device ID   : 0x413
+Device name : STM32F405xx/F407xx/F415xx/F417xx
+Flash size  : 1 MBytes
+Size          : 2460 Bytes
+Build 858916f6bfd5a916e41211df131c343f30d4bef5cdd4eb7a30f2698848af529d
+Flash 858916f6bfd5a916e41211df131c343f30d4bef5cdd4eb7a30f2698848af529d
+Readback MATCH   /   2460 bytes
+EXIT 0

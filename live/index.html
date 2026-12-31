@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>DriveBridge · 姿态监测</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,"></head>
+<body><header>
+<div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="3.6"><path d="M3 8h16a12 12 0 0 1 0 24H3M3 16h16a4 4 0 0 1 0 8H3"/><path stroke="#ecf7ff" d="M9 4v32"/></svg>DriveBridge</div><span class="divider"></span><span class="caption">惯性测量台</span>
+<div class="spacer"></div><div class="mode"><button id="live" class="active">实时</button><button id="demo">回放</button></div>
+<button id="pause" title="空格键暂停或继续"><svg viewBox="0 0 20 20"><path d="M7 4v12M13 4v12" stroke-width="3"/></svg><span>暂停</span></button>
+<button id="csv" title="导出最近 60 秒的数据"><svg viewBox="0 0 20 20"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>导出 CSV</button>
+<button id="full" title="全屏 / 退出全屏" aria-label="全屏"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg></button></header>
+<main><section class="top"><div><small>STM32F407ZG <b>/</b> MPU6050</small><h1>六轴姿态监测</h1></div>
+<div class="stats"><div><label>传感器温度</label><strong id="temp">—</strong> °C</div><div><label>采样频率</label><strong id="hz">—</strong> Hz</div><div><label>数据帧序号</label><strong id="seq">—</strong></div><div><label id="serial">COM6 · 115200</label><em id="signal">连接中</em></div></div></section>
+<div class="grid">
+<section class="panel attitude"><div class="panelHead"><h2><i class="cube"></i>空间姿态</h2><button id="zero" title="保持静止 2 秒，测量陀螺偏置并重设姿态参考"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"/><path d="M10 0v6m0 8v6M0 10h6m8 0h6"/></svg>静止校准</button></div>
+<div id="scene"><div id="notice" hidden></div><div id="hint">拖动旋转视角 · 双击复位</div><button id="reset" title="还原初始视角">复位视角</button></div>
+<div class="angles"><div><label><i></i>横滚 <b>ROLL</b></label><strong id="roll">—</strong> °</div><div><label><i></i>俯仰 <b>PITCH</b></label><strong id="pitch">—</strong> °</div><div><label><i></i>相对航向 <b>YAW</b></label><strong id="yaw">—</strong> °</div></div></section>
+<div class="plots"></div></div>
+<footer><span id="message">等待串口数据…</span><span id="lost">丢帧 —</span><span id="clock">—</span><span class="spacer"></span><span>六轴融合 · 航向为相对值，长时间积分会漂移</span></footer></main>
+<template id="plot"><section class="panel chart"><div class="panelHead"><h2><svg viewBox="0 0 22 20"><path d="M1 11h5l3-8 4 14 3-9 2 3h3"/></svg><span></span><small></small></h2><select aria-label="显示时间范围"><option value="5">5 秒</option><option value="10" selected>10 秒</option><option value="30">30 秒</option></select></div><div class="legend"></div><div class="trace"><canvas></canvas></div></section></template>
+<script type="module" src="dashboard.js"></script></body></html>
