@@ -273,6 +273,11 @@ def _parse_page(doc, part_pins, device_names, board, by_ref, anonymous):
         symbol = attrs.get("Symbol")
         if symbol:
             pins = variants.get(symbol, [])
+            # 部分单分部符号实例使用默认 partId，库内仍为旧名称。
+            if not pins and comp["partId"] == "pid8a0e77bacb214e":
+                matches = [v[symbol] for v in part_pins.values() if symbol in v]
+                if len(matches) == 1:
+                    pins = matches[0]
         elif len(variants) > 1:
             raise ValueError(f"{comp['ref']} 的 partId 对应多个符号，缺少 Symbol UUID")
         else:

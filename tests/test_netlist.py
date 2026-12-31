@@ -21,9 +21,25 @@ def main():
     text = (NETS / "expected.net").read_text(encoding="utf-8")
     board = parse_project(DEMO)
     decorated = "\ufeff[\nU1\nLQFP48\n]\n" + text.replace("U1-42", "U1-42 Part-42 Input")
+    header = "PROTEL NETLIST 2.0\r\n"
+    assert read_protel("\ufeff" + header + text) == read_protel(text)
+    # 库中保留旧分部名称，实例用默认分部 ID 和明确的符号 UUID。
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        (root / "test.eprj3").touch()
+        page = root / "main.esch2"
+        src = next(DEMO.rglob("*.esch2")).read_text(encoding="utf-8")
+        src = src.replace('"partId":"BME280.1","x":200', '"partId":"pid8a0e77bacb214e","x":200')
+        src += '\n{"type":"ATTR","id":"sym"}||{"parentId":"c100000000000002","key":"Symbol","value":"sym-sensor-0001"}|\n'
+        page.write_text(src, encoding="utf-8")
+        assert compare_netlist(parse_project(root), header + text)["status"] == "match"
+        extra = '{"type":"PIN","id":"other"}||{"partId":"another","x":0,"y":0}|\n'
+        pos = src.index('\n', src.index('"uuid":"sym-sensor-0001"')) + 1
+        page.write_text(src[:pos] + extra + src[pos:], encoding="utf-8")
+        assert compare_netlist(parse_project(root), text)["status"] != "match"
     result = compare_netlist(board, decorated.replace("\n", "\r\n"))
     assert result["matched"] == 4 and result["status"] == "match"
-    for malformed in ("", "()", "(\nN\nU1-1", "(\nN\n)\n", text + text,
+    for malformed in (header + header + text, "PROTEL NETLIST 9.0\n" + text, "", "()", "(\nN\nU1-1", "(\nN\n)\n", text + text,
                       text.replace("U1-42", "U2-4"), text.replace("U1-42", "?")):
         try:
             read_protel(malformed)

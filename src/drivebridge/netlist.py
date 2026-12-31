@@ -42,6 +42,8 @@ def read_protel(text: str) -> dict[str, set[str]]:
         token = line.strip()
         if not token:
             continue
+        if index == 1 and token == "PROTEL NETLIST 2.0":
+            continue
         if state == "component":
             if token == "]":
                 state = "outside"
