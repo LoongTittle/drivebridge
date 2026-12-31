@@ -90,8 +90,11 @@ EXPECT_KEYS = {"mcu_part", "min_components", "min_named_nets",
                "required_nets", "required_parts", "required_part_prefix"}
 
 
-def validate_manifest(manifest: dict) -> list[str]:
-    """返回清单结构/口径错误列表，空列表即合格。"""
+def validate_manifest(manifest: dict, root: Path | None = None) -> list[str]:
+    """返回清单结构/口径错误列表，空列表即合格。
+
+    传入 root 时还查样例 path/netlist 在仓库内真实存在：路径写错是
+    清单错误，不该混进样例失败率污染评测指标。"""
     if not isinstance(manifest, dict) or not isinstance(manifest.get("samples"), list) \
             or not manifest["samples"]:
         return ["manifest 须为含非空 samples 列表的对象"]
@@ -132,13 +135,23 @@ def validate_manifest(manifest: dict) -> list[str]:
                 errors.append(f"{tag}: expect 未知键 {key!r}（会被评分器静默忽略）")
         if "expect_build" in smp and smp["expect_build"] not in VALID_EXPECT_BUILD:
             errors.append(f"{tag}: expect_build {smp['expect_build']!r} 不在 {sorted(VALID_EXPECT_BUILD)}")
+        if root is not None:
+            for key in ("path", "netlist"):
+                rel = smp.get(key)
+                if not isinstance(rel, str) or not rel:
+                    continue
+                parts = Path(rel).parts
+                if Path(rel).is_absolute() or ".." in parts:
+                    errors.append(f"{tag}: {key} {rel!r} 须为仓库内相对路径")
+                elif not (root / rel).exists():
+                    errors.append(f"{tag}: {key} {rel!r} 在仓库内不存在")
     return errors
 
 
 def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
     manifest = json.loads(
         (manifest_path or root / "eval" / "manifest.json").read_text(encoding="utf-8"))
-    manifest_errors = validate_manifest(manifest)
+    manifest_errors = validate_manifest(manifest, root)
     if manifest_errors:  # 清单不合格就不跑样例，不出假指标
         return {"samples": [], "manifest_errors": manifest_errors,
                 "coverage": coverage([]),

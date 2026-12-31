@@ -99,6 +99,25 @@ def main() -> int:
         mp.write_text(json.dumps(bad_manifest), encoding="utf-8")
         gated = run_eval(ROOT, mp)
     assert gated["manifest_errors"] and gated["summary"]["total"] == 0, gated
+    # 路径存在门：path/netlist 写错是清单错误，不混进样例失败率
+    def mutated_root(fn):
+        m = copy.deepcopy(base); fn(m); return validate_manifest(m, ROOT)
+    assert validate_manifest(base, ROOT) == []
+    assert any("不存在" in e for e in mutated_root(
+        lambda m: m["samples"][0].update(path="tests/fixtures/NoSuch"))), "missing path"
+    assert any("不存在" in e for e in mutated_root(
+        lambda m: m["samples"][1].update(netlist="tests/fixtures/netlists/nope.net"))), "missing netlist"
+    assert any("仓库内相对路径" in e for e in mutated_root(
+        lambda m: m["samples"][0].update(path="../outside"))), "escaping path"
+    assert any("仓库内相对路径" in e for e in mutated_root(
+        lambda m: m["samples"][0].update(path="/etc"))), "absolute path"
+    bad_path = copy.deepcopy(base)
+    bad_path["samples"][0]["path"] = "tests/fixtures/NoSuch"
+    with tempfile.TemporaryDirectory() as tmp:
+        mp = Path(tmp) / "manifest.json"
+        mp.write_text(json.dumps(bad_path), encoding="utf-8")
+        gated2 = run_eval(ROOT, mp)
+    assert gated2["manifest_errors"] and gated2["summary"]["total"] == 0, gated2
     # --strict-coverage 收官门：缺口在时默认退出 0、严格模式退出 1
     import subprocess
     cli = [sys.executable, "-X", "utf8", str(ROOT / "tools/eval.py")]
