@@ -1,0 +1,2171 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+CN1
+FOOTPRINT
+XT30UPB-M
+PARTTYPE
+XT30UPB-M
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+CN1
+Device
+XT30UPB-M
+PCB Layer
+Default
+Symbol
+XT30
+DesignItemID
+XT30UPB-M
+LibraryName
+Schlib1
+BOM_Supplier Part
+C428721
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+AMASS
+BOM_Manufacturer Part
+XT30UPB-M
+Unique ID
+11596023c43b4205
+Name
+XT30UPB-M
+Description
+
+Origin Footprint
+XT30
+
+*
+]
+[
+DESIGNATOR
+SW1
+FOOTPRINT
+SW-TH_SS-12F44-GX
+PARTTYPE
+SS-12F44-G6
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SS-12F44-G6
+PCB Layer
+Default
+Name
+SS-12F44-G6
+Designator
+SW1
+Symbol
+SS-12F44-G6
+DesignItemID
+SS-12F44-G6
+LibraryName
+Schlib1
+BOM_Supplier Part
+C698210
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+USAKRO
+BOM_Manufacturer Part
+SS-12F44-G6
+Unique ID
+217eff9f7f5c4123
+Description
+
+Contributor
+LCSC
+BOM_JLCPCB Part Class
+Extended Part
+spicePre
+S
+spiceSymbolName
+SS-12F44-G6
+Origin Footprint
+SW-TH_SS-12F44-GX
+
+*
+]
+[
+DESIGNATOR
+Q1
+FOOTPRINT
+FQP47P06 P-MOS -60V TO-220
+PARTTYPE
+FQP47P06
+DESCRIPTION
+P-MOS -60V TO-220
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+Q1
+Device
+FQP47P06
+PCB Layer
+Default
+Symbol
+FQP47P06
+DesignItemID
+FQP47P06
+LibraryName
+PID_P0
+BOM_Supplier Part
+C462765
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+onsemi
+BOM_Manufacturer Part
+FQP47P06
+Unique ID
+0413cb39cf2f4ba2
+Name
+FQP47P06
+Description
+P-MOS -60V TO-220
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+0805_H
+PARTTYPE
+100k
+DESCRIPTION
+0805 gate pull-up
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+100k
+PCB Layer
+Default
+Symbol
+100k
+DesignItemID
+100k
+LibraryName
+PID_P0
+BOM_Supplier Part
+C96346
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+RC0805FR-07100KL
+Unique ID
+446253c0b52c422c
+Name
+100k
+Description
+0805 gate pull-up
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+0805_H
+PARTTYPE
+10k
+DESCRIPTION
+0805 Q1 gate series resistor
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+10k
+PCB Layer
+Default
+Symbol
+10k
+DesignItemID
+10k
+LibraryName
+PID_V2
+BOM_Supplier Part
+C17414
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+RC0805FR-0710KL
+Unique ID
+364d5ad02acd495a
+Name
+10k
+Description
+0805 Q1 gate series resistor
+
+*
+]
+[
+DESIGNATOR
+R5
+FOOTPRINT
+0805_H
+PARTTYPE
+1.2k
+DESCRIPTION
+0805 SPDT gate charge limiter
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R5
+Device
+1.2k
+PCB Layer
+Default
+Symbol
+10k
+DesignItemID
+1.2k
+LibraryName
+PID_V5
+BOM_Supplier Part
+C138272
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+AC0805FR-071K2L
+Unique ID
+2078babd2a914e82
+Name
+1.2k
+Description
+0805 SPDT gate charge limiter
+
+*
+]
+[
+DESIGNATOR
+C4
+FOOTPRINT
+0805_H
+PARTTYPE
+22nF 50V X7R
+DESCRIPTION
+0805 Q1 Miller soft-start cap
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C4
+Device
+22nF 50V X7R
+PCB Layer
+Default
+Symbol
+22nF 50V X7R
+DesignItemID
+22nF 50V X7R
+LibraryName
+PID_V2
+BOM_Supplier Part
+C17560
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+Samsung(三星)
+BOM_Manufacturer Part
+CL21B223KBCNNNC
+Unique ID
+7afd43b9be204924
+Name
+22nF 50V X7R
+Description
+0805 Q1 Miller soft-start cap
+
+*
+]
+[
+DESIGNATOR
+C5
+FOOTPRINT
+0805_H
+PARTTYPE
+470nF 50V X7R
+DESCRIPTION
+0805 Q1 gate-source capacitor
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C5
+Device
+470nF 50V X7R
+PCB Layer
+Default
+Symbol
+22nF 50V X7R
+DesignItemID
+470nF 50V X7R
+LibraryName
+PID_V5
+BOM_Supplier Part
+C6766054
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+Samsung(三星)
+BOM_Manufacturer Part
+CL21B474KBFNNNF
+Unique ID
+579f29dfe74d4a5a
+Name
+470nF 50V X7R
+Description
+0805 Q1 gate-source capacitor
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+SMBJ15A TVS 15V SMB
+PARTTYPE
+SMBJ15A
+DESCRIPTION
+TVS 15V SMB
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D1
+Device
+SMBJ15A
+PCB Layer
+Default
+Symbol
+SMBJ15A
+DesignItemID
+SMBJ15A
+LibraryName
+PID_P0
+BOM_Supplier Part
+C85399
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+MDD(辰达半导体)
+BOM_Manufacturer Part
+SMBJ15A
+Unique ID
+bbc836eacedd4c14
+Name
+SMBJ15A
+Description
+TVS 15V SMB
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+47uF 35V radial 6.3mm 2.5mm pitch
+PARTTYPE
+47uF 35V
+DESCRIPTION
+radial 6.3mm 2.5mm pitch / DNP
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+47uF 35V
+PCB Layer
+Default
+Symbol
+47uF 35V
+DesignItemID
+47uF 35V
+LibraryName
+PID_P0
+BOM_Supplier Part
+C134743
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+AISHI(艾华集团)
+BOM_Manufacturer Part
+ERS1VM470E11OT
+Unique ID
+bc525cad593443fc
+Name
+47uF 35V
+Description
+radial 6.3mm 2.5mm pitch / DNP
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+100nF 50V X7R 0805 VBAT bypass
+PARTTYPE
+100nF 50V X7R
+DESCRIPTION
+0805 VBAT bypass
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C3
+Device
+100nF 50V X7R
+PCB Layer
+Default
+Symbol
+100nF 50V X7R
+DesignItemID
+100nF 50V X7R
+LibraryName
+PID_P0
+BOM_Supplier Part
+C49678
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+Samsung(三星)
+BOM_Manufacturer Part
+CL21B104KBCNNNC
+Unique ID
+096fbf7d5a514722
+Name
+100nF 50V X7R
+Description
+0805 VBAT bypass
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+10uF 16V X7R 0805 5V bypass
+PARTTYPE
+10uF 16V X7R
+DESCRIPTION
+0805 5V bypass / DNP
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C2
+Device
+10uF 16V X7R
+PCB Layer
+Default
+Symbol
+10uF 16V X7R
+DesignItemID
+10uF 16V X7R
+LibraryName
+PID_P0
+BOM_Supplier Part
+C15850
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+Samsung(三星)
+BOM_Manufacturer Part
+CL21A106KOQNNNE
+Unique ID
+ec8cc309c43a41a5
+Name
+10uF 16V X7R
+Description
+0805 5V bypass / DNP
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+5V_BUCK
+PARTTYPE
+5v_buck
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+5v_buck
+PCB Layer
+Default
+Name
+5v_buck
+Designator
+U2
+Symbol
+5v_buck
+DesignItemID
+5v_buck
+LibraryName
+Schlib1
+Unique ID
+31a04a8e2b474ad1
+Description
+
+Contributor
+fsxqn
+spicePre
+U
+spiceSymbolName
+5v_buck
+Origin Footprint
+5V_BUCK
+
+*
+]
+[
+DESIGNATOR
+JP1
+FOOTPRINT
+RUN / USB 2.54mm shunt
+PARTTYPE
+RUN / USB
+DESCRIPTION
+2.54 mm 1x2 vertical header and removable shunt
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+JP1
+Device
+RUN / USB
+PCB Layer
+Default
+Symbol
+RUN / USB
+DesignItemID
+RUN / USB
+LibraryName
+PID_P0
+BOM_Manufacturer Part
+HDR-M-2.54_1x2
+Unique ID
+0287f085ab974502
+Name
+RUN / USB
+Description
+2.54 mm 1x2 vertical header and removable shunt
+BOM_Supplier
+
+BOM_Supplier Part
+
+BOM_Manufacturer
+
+
+*
+]
+[
+DESIGNATOR
+M1
+FOOTPRINT
+M3
+PARTTYPE
+M3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+M1
+Device
+M3
+PCB Layer
+Default
+Symbol
+M3
+DesignItemID
+M3
+LibraryName
+Schlib1
+Unique ID
+bd67776688c04875
+Name
+M3
+Description
+
+Origin Footprint
+M3
+
+*
+]
+[
+DESIGNATOR
+M2
+FOOTPRINT
+M3
+PARTTYPE
+M3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+M2
+Device
+M3
+PCB Layer
+Default
+Symbol
+M3
+DesignItemID
+M3
+LibraryName
+Schlib1
+Unique ID
+50ef59ab939d4e1b
+Name
+M3
+Description
+
+Origin Footprint
+M3
+
+*
+]
+[
+DESIGNATOR
+M3
+FOOTPRINT
+M3
+PARTTYPE
+M3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+M3
+Device
+M3
+PCB Layer
+Default
+Symbol
+M3
+DesignItemID
+M3
+LibraryName
+Schlib1
+Unique ID
+cbcabc14062d4e56
+Name
+M3
+Description
+
+Origin Footprint
+M3
+
+*
+]
+[
+DESIGNATOR
+M4
+FOOTPRINT
+M3
+PARTTYPE
+M3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+M4
+Device
+M3
+PCB Layer
+Default
+Symbol
+M3
+DesignItemID
+M3
+LibraryName
+Schlib1
+Unique ID
+1ea7ff3aa4fc45ae
+Name
+M3
+Description
+
+Origin Footprint
+M3
+
+*
+]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+stm32f103coreboard
+PARTTYPE
+STM32F103c8t6
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+STM32F103c8t6
+PCB Layer
+Default
+Name
+MCU 2x20
+Designator
+U1
+Symbol
+STM32F103c8t6
+DesignItemID
+STM32F103c8t6
+LibraryName
+Schlib1
+Unique ID
+0bfdba6e00af4be4
+Description
+
+Contributor
+fsxqn
+spicePre
+U
+spiceSymbolName
+STM32F103c8t6最小系统板
+Package Display
+Yes
+Origin Footprint
+stm32f103coreboard
+
+*
+]
+[
+DESIGNATOR
+SW2
+FOOTPRINT
+KEY_5
+PARTTYPE
+KEY_5
+DESCRIPTION
+五向导航按钮
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+SW2
+Device
+KEY_5
+PCB Layer
+Default
+Symbol
+KEY_5
+DesignItemID
+KEY_5
+LibraryName
+Schlib1
+Unique ID
+0c11f80395404b43
+Name
+KEY_5
+Description
+五向导航按钮
+Origin Footprint
+KEY_5
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+HDR-M-2.54_1X8
+PARTTYPE
+HDR-M-2.54_1x8
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M-2.54_1x8
+PCB Layer
+Default
+Name
+HDR-M-2.54_1x8
+Designator
+J1
+Symbol
+HDR-M-2.54_1x8
+DesignItemID
+HDR-M-2.54_1x8
+LibraryName
+Schlib1
+BOM_Supplier Part
+C190820
+BOM_Supplier
+LCSC
+Unique ID
+076e02f48a4d4d2b
+Description
+
+Contributor
+LCEDA_Lib
+spicePre
+J
+spiceSymbolName
+HDR-M-2.54_1x8
+Origin Footprint
+HDR-M-2.54_1X8
+
+*
+]
+[
+DESIGNATOR
+OLED1
+FOOTPRINT
+0.96OLED_4P
+PARTTYPE
+0.96OLED_4P_MODULE_JX
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0.96OLED_4P_MODULE_JX
+PCB Layer
+Default
+Name
+0.96OLED_4P_MODULE_JX
+Designator
+OLED1
+Symbol
+0.96OLED_4P_MODULE_JX
+DesignItemID
+0.96OLED_4P_MODULE_JX
+LibraryName
+Schlib1
+BOM_Supplier Part
+C9900004566
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+null
+BOM_Manufacturer Part
+0.96OLED_4P_MODULE_JX
+Unique ID
+7f2d3b1f859848f5
+Description
+
+Contributor
+LCSC
+BOM_JLCPCB Part Class
+Extended Part
+spicePre
+O
+spiceSymbolName
+0.96OLED_4P_MODULE_JX
+Origin Footprint
+0.96OLED_4P
+
+*
+]
+[
+DESIGNATOR
+J4
+FOOTPRINT
+HDR-M-2.54_1X4
+PARTTYPE
+HDR-M-2.54_1x4
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M-2.54_1x4
+PCB Layer
+Default
+Name
+HDR-M-2.54_1x4
+Designator
+J4
+Symbol
+HDR-M-2.54_1x4
+DesignItemID
+HDR-M-2.54_1x4
+LibraryName
+Schlib1
+BOM_Supplier Part
+C124378
+BOM_Supplier
+LCSC
+Unique ID
+1a579a949334460d
+Description
+
+Contributor
+LCEDA_Lib
+spicePre
+J
+spiceSymbolName
+HDR-M-2.54_1x4
+Origin Footprint
+HDR-M-2.54_1X4
+
+*
+]
+[
+DESIGNATOR
+R3
+FOOTPRINT
+R0603 / 1608
+PARTTYPE
+4.7k (选焊)
+DESCRIPTION
+Optional 0603 I2C pull-up / DNP
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+R3
+Device
+4.7k (选焊)
+PCB Layer
+Default
+Symbol
+4.7k (选焊)
+DesignItemID
+4.7k (选焊)
+LibraryName
+PID_V2
+BOM_Supplier Part
+C99782
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+RC0603FR-074K7L
+Unique ID
+36862b450db742a9
+Name
+4.7k (选焊)
+Description
+Optional 0603 I2C pull-up / DNP
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+R0603 / 1608
+PARTTYPE
+4.7k (选焊)
+DESCRIPTION
+Optional 0603 I2C pull-up / DNP
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+R4
+Device
+4.7k (选焊)
+PCB Layer
+Default
+Symbol
+4.7k (选焊)
+DesignItemID
+4.7k (选焊)
+LibraryName
+PID_V2
+BOM_Supplier Part
+C99782
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+RC0603FR-074K7L
+Unique ID
+bcde2b7ff13344b8
+Name
+4.7k (选焊)
+Description
+Optional 0603 I2C pull-up / DNP
+
+*
+]
+[
+DESIGNATOR
+J5
+FOOTPRINT
+HDR-M-2.54_1X4
+PARTTYPE
+HDR-M-2.54_1x4
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+HDR-M-2.54_1x4
+PCB Layer
+Default
+Name
+HDR-M-2.54_1x4
+Designator
+J5
+Symbol
+HDR-M-2.54_1x4
+DesignItemID
+HDR-M-2.54_1x4
+LibraryName
+Schlib1
+BOM_Supplier Part
+C124378
+BOM_Supplier
+LCSC
+Unique ID
+d39f5a4e04954ef7
+Description
+
+Contributor
+LCEDA_Lib
+spicePre
+J
+spiceSymbolName
+HDR-M-2.54_1x4
+Origin Footprint
+HDR-M-2.54_1X4
+
+*
+]
+[
+DESIGNATOR
+P1
+FOOTPRINT
+JST XH-3 2.50mm
+PARTTYPE
+B3B-XH-A(LF)(SN)
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+B3B-XH-A(LF)(SN)
+PCB Layer
+Default
+Name
+B3B-XH-A(LF)(SN)
+Designator
+P1
+Symbol
+XH-3P
+DesignItemID
+B3B-XH-A(LF)(SN)
+LibraryName
+Schlib1
+BOM_Supplier Part
+C144394
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+JST
+BOM_Manufacturer Part
+B3B-XH-A(LF)(SN)
+Unique ID
+0577b3ec708e49b9
+Description
+
+Origin Footprint
+XH3pin
+
+*
+]
+[
+DESIGNATOR
+P2
+FOOTPRINT
+JST XH-3 2.50mm
+PARTTYPE
+B3B-XH-A(LF)(SN)
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+B3B-XH-A(LF)(SN)
+PCB Layer
+Default
+Name
+B3B-XH-A(LF)(SN)
+Designator
+P2
+Symbol
+XH-3P
+DesignItemID
+B3B-XH-A(LF)(SN)
+LibraryName
+Schlib1
+BOM_Supplier Part
+C144394
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+JST
+BOM_Manufacturer Part
+B3B-XH-A(LF)(SN)
+Unique ID
+3804ca9fac444ac2
+Description
+
+Origin Footprint
+XH3pin
+
+*
+]
+[
+DESIGNATOR
+P3
+FOOTPRINT
+JST XH-3 2.50mm
+PARTTYPE
+B3B-XH-A(LF)(SN)
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+B3B-XH-A(LF)(SN)
+PCB Layer
+Default
+Name
+B3B-XH-A(LF)(SN)
+Designator
+P3
+Symbol
+XH-3P
+DesignItemID
+B3B-XH-A(LF)(SN)
+LibraryName
+Schlib1
+BOM_Supplier Part
+C144394
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+JST
+BOM_Manufacturer Part
+B3B-XH-A(LF)(SN)
+Unique ID
+37565805e94b410a
+Description
+
+Origin Footprint
+XH3pin
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+ZH1.5-8P
+PARTTYPE
+zh1.5-8p
+DESCRIPTION
+Reuse original motor connector, 8P 1.50 mm SMD. Verify latch and housing before buying.
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+zh1.5-8p
+PCB Layer
+Default
+Name
+zh1.5-8p
+Designator
+J2
+Symbol
+zh1.5-8p
+DesignItemID
+zh1.5-8p
+LibraryName
+Schlib1
+Unique ID
+51d7db0765e24853
+Description
+Reuse original motor connector, 8P 1.50 mm SMD. Verify latch and housing before buying.
+BOM_Supplier Part
+
+BOM_Supplier
+
+Contributor
+LCEDA_Lib
+spicePre
+J
+spiceSymbolName
+zh1.5-8p
+Origin Footprint
+ZH1.5-8P
+
+*
+]
+[
+DESIGNATOR
+J3
+FOOTPRINT
+ZH1.5-8P
+PARTTYPE
+zh1.5-8p
+DESCRIPTION
+Reuse original motor connector, 8P 1.50 mm SMD. Verify latch and housing before buying.
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+zh1.5-8p
+PCB Layer
+Default
+Name
+zh1.5-8p
+Designator
+J3
+Symbol
+zh1.5-8p
+DesignItemID
+zh1.5-8p
+LibraryName
+Schlib1
+Unique ID
+3d7a0753c72c4143
+Description
+Reuse original motor connector, 8P 1.50 mm SMD. Verify latch and housing before buying.
+BOM_Supplier Part
+
+BOM_Supplier
+
+Contributor
+LCEDA_Lib
+spicePre
+J
+spiceSymbolName
+zh1.5-8p
+Origin Footprint
+ZH1.5-8P
+
+*
+]
+[
+DESIGNATOR
+R6
+FOOTPRINT
+R_0603_820R
+PARTTYPE
+820R
+DESCRIPTION
+Motor inhibit default / 0603
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R6
+Device
+820R
+PCB Layer
+Default
+Symbol
+820R
+DesignItemID
+820R
+LibraryName
+PID_V6
+BOM_Supplier Part
+C2098992
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+AF0603FR-07820RL
+Unique ID
+36a9fe95290544a4
+Name
+820R
+Description
+Motor inhibit default / 0603
+
+*
+]
+[
+DESIGNATOR
+R8
+FOOTPRINT
+R_0603_1k
+PARTTYPE
+1k
+DESCRIPTION
+Indicator resistor / 0603
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R8
+Device
+1k
+PCB Layer
+Default
+Symbol
+1k
+DesignItemID
+1k
+LibraryName
+PID_V6
+BOM_Supplier Part
+C22548
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+RC0603FR-071KL
+Unique ID
+54d7c0fb30814937
+Name
+1k
+Description
+Indicator resistor / 0603
+
+*
+]
+[
+DESIGNATOR
+D2
+FOOTPRINT
+LED_0603_K1_RED 0603
+PARTTYPE
+RED 0603
+DESCRIPTION
+Motor enable monitor / K=1 A=2
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D2
+Device
+RED 0603
+PCB Layer
+Default
+Symbol
+RED 0603
+DesignItemID
+RED 0603
+LibraryName
+PID_V6
+BOM_Supplier Part
+C2286
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+KENTO
+BOM_Manufacturer Part
+KT-0603R
+Unique ID
+d2508fc6906a42fa
+Name
+RED 0603
+Description
+Motor enable monitor / K=1 A=2
+
+*
+]
+[
+DESIGNATOR
+R7
+FOOTPRINT
+R_0603_820R
+PARTTYPE
+820R
+DESCRIPTION
+Motor inhibit default / 0603
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R7
+Device
+820R
+PCB Layer
+Default
+Symbol
+820R
+DesignItemID
+820R
+LibraryName
+PID_V6
+BOM_Supplier Part
+C2098992
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+AF0603FR-07820RL
+Unique ID
+83845b817f2148b5
+Name
+820R
+Description
+Motor inhibit default / 0603
+
+*
+]
+[
+DESIGNATOR
+R9
+FOOTPRINT
+R_0603_1k
+PARTTYPE
+1k
+DESCRIPTION
+Indicator resistor / 0603
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R9
+Device
+1k
+PCB Layer
+Default
+Symbol
+1k
+DesignItemID
+1k
+LibraryName
+PID_V6
+BOM_Supplier Part
+C22548
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+YAGEO
+BOM_Manufacturer Part
+RC0603FR-071KL
+Unique ID
+2b356d2447114315
+Name
+1k
+Description
+Indicator resistor / 0603
+
+*
+]
+[
+DESIGNATOR
+D3
+FOOTPRINT
+LED_0603_K1_RED 0603
+PARTTYPE
+RED 0603
+DESCRIPTION
+Motor enable monitor / K=1 A=2
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+D3
+Device
+RED 0603
+PCB Layer
+Default
+Symbol
+RED 0603
+DesignItemID
+RED 0603
+LibraryName
+PID_V6
+BOM_Supplier Part
+C2286
+BOM_Supplier
+LCSC
+BOM_Manufacturer
+KENTO
+BOM_Manufacturer Part
+KT-0603R
+Unique ID
+e099417a086e4a1d
+Name
+RED 0603
+Description
+Motor enable monitor / K=1 A=2
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+POGO_2.54_8_DRIVE
+PARTTYPE
+DRIVE
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+TP1
+Device
+DRIVE
+PCB Layer
+Default
+Symbol
+DRIVE
+DesignItemID
+DRIVE
+LibraryName
+PID_V6
+Unique ID
+34d70a29e9fd4254
+Name
+DRIVE
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+[
+DESIGNATOR
+TP2
+FOOTPRINT
+POGO_2.54_3_ENC2
+PARTTYPE
+ENC2
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+TP2
+Device
+ENC2
+PCB Layer
+Default
+Symbol
+ENC2
+DesignItemID
+ENC2
+LibraryName
+PID_V6
+Unique ID
+9c770a02815640cf
+Name
+ENC2
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+[
+DESIGNATOR
+TP3
+FOOTPRINT
+POGO_2.54_4_I2C
+PARTTYPE
+I2C
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+TP3
+Device
+I2C
+PCB Layer
+Default
+Symbol
+I2C
+DesignItemID
+I2C
+LibraryName
+PID_V6
+Unique ID
+912d65251ae14a7c
+Name
+I2C
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+[
+DESIGNATOR
+TP4
+FOOTPRINT
+POGO_2.54_2_VBAT SW
+PARTTYPE
+VBAT SW
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+TP4
+Device
+VBAT SW
+PCB Layer
+Default
+Symbol
+VBAT SW
+DesignItemID
+VBAT SW
+LibraryName
+PID_V6
+Unique ID
+c88455356dac433a
+Name
+VBAT SW
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+[
+DESIGNATOR
+TP5
+FOOTPRINT
+POGO_2.54_2_BUCK
+PARTTYPE
+BUCK
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+TP5
+Device
+BUCK
+PCB Layer
+Default
+Symbol
+BUCK
+DesignItemID
+BUCK
+LibraryName
+PID_V6
+Unique ID
+e19c4defb9864abd
+Name
+BUCK
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+[
+DESIGNATOR
+TP6
+FOOTPRINT
+POGO_2.54_3_CORE
+PARTTYPE
+CORE
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+TP6
+Device
+CORE
+PCB Layer
+Default
+Symbol
+CORE
+DesignItemID
+CORE
+LibraryName
+PID_V6
+Unique ID
+b6bdf81cc19444aa
+Name
+CORE
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+[
+DESIGNATOR
+J6
+FOOTPRINT
+POGO_2.54_5_DEBUG 3V3
+PARTTYPE
+DEBUG 3V3
+DESCRIPTION
+Bare pads / 2.54 mm pitch / no paste
+Component Kind
+Standard
+Add into BOM
+no
+Convert to PCB
+yes
+Designator
+J6
+Device
+DEBUG 3V3
+PCB Layer
+Default
+Symbol
+DEBUG 3V3
+DesignItemID
+DEBUG 3V3
+LibraryName
+PID_V6
+Unique ID
+f94ebcc43457441b
+Name
+DEBUG 3V3
+Description
+Bare pads / 2.54 mm pitch / no paste
+
+*
+]
+(
+BAT_IN 
+CN1-1 XT30UPB-M-+ Passive 
+SW1-1 SS-12F44-G6-1 Passive 
+Q1-3 FQP47P06-S Passive 
+R1-1 100k-1 Passive 
+C5-1 470nF 50V X7R-1 Passive 
+)
+(
+GND 
+CN1-2 XT30UPB-M-- Passive 
+SW1-5 SS-12F44-G6-5 Passive 
+SW1-4 SS-12F44-G6-4 Passive 
+R2-1 10k-1 Passive 
+D1-2 SMBJ15A-A Passive 
+C1-2 47uF 35V-- Passive 
+C3-2 100nF 50V X7R-2 Passive 
+C2-2 10uF 16V X7R-2 Passive 
+U2-1 5v_buck-in- Passive 
+U2-3 5v_buck-out- Passive 
+M1-1 M3-1 Passive 
+M2-1 M3-1 Passive 
+M3-1 M3-1 Passive 
+M4-1 M3-1 Passive 
+U1-19 STM32F103c8t6-GND Passive 
+U1-39 STM32F103c8t6-GND Passive 
+SW2-1 KEY_5-GND Passive 
+J1-2 HDR-M-2.54_1x8-2 Passive 
+OLED1-1 0.96OLED_4P_MODULE_JX-GND Passive 
+J4-2 HDR-M-2.54_1x4-2 Passive 
+J5-1 HDR-M-2.54_1x4-1 Passive 
+P1-2 B3B-XH-A(LF)(SN)-2 Passive 
+P2-2 B3B-XH-A(LF)(SN)-2 Passive 
+P3-2 B3B-XH-A(LF)(SN)-2 Passive 
+J2-2 zh1.5-8p-2 Passive 
+J3-2 zh1.5-8p-2 Passive 
+R6-2 820R-2 Passive 
+D2-1 RED 0603-K Passive 
+R7-2 820R-2 Passive 
+D3-1 RED 0603-K Passive 
+TP1-5 DRIVE-G Passive 
+TP1-8 DRIVE-G Passive 
+TP2-1 ENC2-G Passive 
+TP3-1 I2C-G Passive 
+TP4-1 VBAT SW-G Passive 
+TP5-1 BUCK-G Passive 
+TP6-2 CORE-G Passive 
+J6-5 DEBUG 3V3-G Passive 
+)
+(
+SW_ON 
+SW1-3 SS-12F44-G6-3 Passive 
+R2-2 10k-2 Passive 
+)
+(
+SW_CTL 
+SW1-2 SS-12F44-G6-2 Passive 
+R5-2 1.2k-2 Passive 
+)
+(
+SW_GATE 
+Q1-1 FQP47P06-G Passive 
+R1-2 100k-2 Passive 
+R5-1 1.2k-1 Passive 
+C4-1 22nF 50V X7R-1 Passive 
+C5-2 470nF 50V X7R-2 Passive 
+)
+(
+VBAT 
+Q1-2 FQP47P06-D Passive 
+C4-2 22nF 50V X7R-2 Passive 
+D1-1 SMBJ15A-K Passive 
+C1-1 47uF 35V-+ Passive 
+C3-1 100nF 50V X7R-1 Passive 
+U2-2 5v_buck-in+ Passive 
+J2-1 zh1.5-8p-1 Passive 
+J3-1 zh1.5-8p-1 Passive 
+TP4-2 VBAT SW-BAT Passive 
+)
+(
+5V 
+C2-1 10uF 16V X7R-1 Passive 
+U2-4 5v_buck-out+ Passive 
+JP1-1 RUN / USB-1 Passive 
+J4-1 HDR-M-2.54_1x4-1 Passive 
+TP5-2 BUCK-5V Passive 
+)
+(
+MCU_5V 
+JP1-2 RUN / USB-2 Passive 
+U1-18 STM32F103c8t6-5V Passive 
+TP6-1 CORE-V5M Passive 
+)
+(
+DO1 
+U1-1 STM32F103c8t6-B12 Passive 
+P1-1 B3B-XH-A(LF)(SN)-1 Passive 
+)
+(
+DO2 
+U1-2 STM32F103c8t6-B13 Passive 
+P2-1 B3B-XH-A(LF)(SN)-1 Passive 
+)
+(
+DO3 
+U1-3 STM32F103c8t6-B14 Passive 
+P3-1 B3B-XH-A(LF)(SN)-1 Passive 
+)
+(
+DBG_B15 
+U1-4 STM32F103c8t6-B15 Passive 
+J6-1 DEBUG 3V3-STX Passive 
+)
+(
+DBG_A8 
+U1-5 STM32F103c8t6-A8 Passive 
+J6-2 DEBUG 3V3-SRX Passive 
+)
+(
+Trig_RX_SCL 
+U1-6 STM32F103c8t6-A9 Passive 
+J5-3 HDR-M-2.54_1x4-3 Passive 
+J6-3 DEBUG 3V3-TX Passive 
+)
+(
+Echo_TX_SDA 
+U1-7 STM32F103c8t6-A10 Passive 
+J5-2 HDR-M-2.54_1x4-2 Passive 
+J6-4 DEBUG 3V3-RX Passive 
+)
+(
+KEY_OK 
+U1-13 STM32F103c8t6-B5 Passive 
+SW2-3 KEY_5-OK Passive 
+)
+(
+M2Encoder1 
+U1-14 STM32F103c8t6-B6 Passive 
+J3-7 zh1.5-8p-7 Passive 
+TP2-2 ENC2-2A Passive 
+)
+(
+M2Encoder2 
+U1-15 STM32F103c8t6-B7 Passive 
+J3-8 zh1.5-8p-8 Passive 
+TP2-3 ENC2-2B Passive 
+)
+(
+iic_scl 
+U1-16 STM32F103c8t6-B8 Passive 
+J1-3 HDR-M-2.54_1x8-3 Passive 
+OLED1-3 0.96OLED_4P_MODULE_JX-SCL Passive 
+R3-2 4.7k (选焊)-2 Passive 
+TP3-3 I2C-SCL Passive 
+)
+(
+iic_sda 
+U1-17 STM32F103c8t6-B9 Passive 
+J1-4 HDR-M-2.54_1x8-4 Passive 
+OLED1-4 0.96OLED_4P_MODULE_JX-SDA Passive 
+R4-2 4.7k (选焊)-2 Passive 
+TP3-4 I2C-SDA Passive 
+)
+(
+3V3 
+U1-20 STM32F103c8t6-3.3 Passive 
+U1-38 STM32F103c8t6-3.3 Passive 
+J1-1 HDR-M-2.54_1x8-1 Passive 
+OLED1-2 0.96OLED_4P_MODULE_JX-VCC Passive 
+R3-1 4.7k (选焊)-1 Passive 
+R4-1 4.7k (选焊)-1 Passive 
+J5-4 HDR-M-2.54_1x4-4 Passive 
+P1-3 B3B-XH-A(LF)(SN)-3 Passive 
+P2-3 B3B-XH-A(LF)(SN)-3 Passive 
+P3-3 B3B-XH-A(LF)(SN)-3 Passive 
+J2-6 zh1.5-8p-6 Passive 
+J3-6 zh1.5-8p-6 Passive 
+TP3-2 I2C-3V3 Passive 
+TP6-3 CORE-3V3 Passive 
+)
+(
+PC14 
+U1-23 STM32F103c8t6-C14 Passive 
+SW2-2 KEY_5-LEFT Passive 
+)
+(
+PC15 
+U1-24 STM32F103c8t6-C15 Passive 
+SW2-4 KEY_5-UP Passive 
+)
+(
+M1Encoder1 
+U1-25 STM32F103c8t6-A0 Passive 
+J2-8 zh1.5-8p-8 Passive 
+TP1-7 DRIVE-1A Passive 
+)
+(
+M1Encoder2 
+U1-26 STM32F103c8t6-A1 Passive 
+J2-7 zh1.5-8p-7 Passive 
+TP1-6 DRIVE-1B Passive 
+)
+(
+PA2 
+U1-27 STM32F103c8t6-A2 Passive 
+SW2-5 KEY_5-RIGHT Passive 
+)
+(
+PA3 
+U1-28 STM32F103c8t6-A3 Passive 
+SW2-6 KEY_5-DOWN Passive 
+)
+(
+M1BRK 
+U1-29 STM32F103c8t6-A4 Passive 
+J2-3 zh1.5-8p-3 Passive 
+R6-1 820R-1 Passive 
+R8-1 1k-1 Passive 
+TP1-4 DRIVE-B1 Passive 
+)
+(
+M2BRK 
+U1-30 STM32F103c8t6-A5 Passive 
+J3-3 zh1.5-8p-3 Passive 
+R7-1 820R-1 Passive 
+R9-1 1k-1 Passive 
+TP1-3 DRIVE-B2 Passive 
+)
+(
+M1PWM 
+U1-31 STM32F103c8t6-A6 Passive 
+J2-4 zh1.5-8p-4 Passive 
+TP1-2 DRIVE-P1 Passive 
+)
+(
+M2PWM 
+U1-32 STM32F103c8t6-A7 Passive 
+J3-4 zh1.5-8p-4 Passive 
+TP1-1 DRIVE-P2 Passive 
+)
+(
+M1Dir 
+U1-33 STM32F103c8t6-B0 Passive 
+J2-5 zh1.5-8p-5 Passive 
+)
+(
+M2Dir 
+U1-34 STM32F103c8t6-B1 Passive 
+J3-5 zh1.5-8p-5 Passive 
+)
+(
+bluetooth_rx 
+U1-35 STM32F103c8t6-B10 Passive 
+J4-4 HDR-M-2.54_1x4-4 Passive 
+)
+(
+bluetooth_tx 
+U1-36 STM32F103c8t6-B11 Passive 
+J4-3 HDR-M-2.54_1x4-3 Passive 
+)
+(
+EN1_LED 
+R8-2 1k-2 Passive 
+D2-2 RED 0603-A Passive 
+)
+(
+EN2_LED 
+R9-2 1k-2 Passive 
+D3-2 RED 0603-A Passive 
+)

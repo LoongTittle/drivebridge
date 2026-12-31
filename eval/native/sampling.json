@@ -1,0 +1,69 @@
+{
+  "seed": 20261231,
+  "pool": {
+    "STM32": [
+      "yxwh11888-xy/examples/stm32f103_sensor_node",
+      "lsdd10520-hub/examples/case1-stm32-audit-fix",
+      "lsdd10520-hub/examples/case3-stm32-remap-eco/rev1-before",
+      "lsdd10520-hub/examples/case3-stm32-remap-eco/rev2-after",
+      "lsdd10520-hub/examples/case4-stm32-4layer-industrial"
+    ],
+    "ESP32": [
+      "yxwh11888-xy/examples/esp32_classic_smart_relay",
+      "yxwh11888-xy/examples/esp32c3_iot_battery_node",
+      "yxwh11888-xy/examples/esp32s3_ai_badge",
+      "yxwh11888-xy/examples/esp32s3_ai_badge_rev2",
+      "yxwh11888-xy/examples/esp32s3_fault_strapping_i2c",
+      "yxwh11888-xy/examples/esp32s3_flash_power_fault",
+      "lsdd10520-hub/examples/case2-esp32s3-codegen"
+    ],
+    "CH32": [
+      "yxwh11888-xy/examples/ch32v307_industrial_gateway"
+    ],
+    "RP2040": [
+      "yxwh11888-xy/examples/rp2040_robot_controller"
+    ]
+  },
+  "selected": {
+    "STM32": {
+      "key": "lsdd10520-hub/examples/case3-stm32-remap-eco/rev2-after",
+      "name": "case3-stm32-remap",
+      "page": "p1",
+      "repo": "lsdd10520-hub/pinsync-eda-agent",
+      "sha": "708991930c8c15ba6477e7f587ce0f8ce1320645",
+      "path": "examples/case3-stm32-remap-eco/rev2-after/case3-stm32-remap.eprj3"
+    },
+    "ESP32": {
+      "key": "yxwh11888-xy/examples/esp32c3_iot_battery_node",
+      "name": "esp32c3_iot_battery_node",
+      "page": "P1",
+      "repo": "yxwh11888-xy/PinBridge",
+      "sha": "d0261576b0890907bbaca07050204f2ca08eddef",
+      "path": "examples/esp32c3_iot_battery_node/esp32c3_iot_battery_node.eprj3"
+    },
+    "CH32": {
+      "key": "yxwh11888-xy/examples/ch32v307_industrial_gateway",
+      "name": "ch32v307_industrial_gateway",
+      "page": "P1",
+      "repo": "yxwh11888-xy/PinBridge",
+      "sha": "d0261576b0890907bbaca07050204f2ca08eddef",
+      "path": "examples/ch32v307_industrial_gateway/ch32v307_industrial_gateway.eprj3"
+    },
+    "RP2040": {
+      "key": "yxwh11888-xy/examples/rp2040_robot_controller",
+      "name": "rp2040_robot_controller",
+      "page": "P1",
+      "repo": "yxwh11888-xy/PinBridge",
+      "sha": "d0261576b0890907bbaca07050204f2ca08eddef",
+      "path": "examples/rp2040_robot_controller/rp2040_robot_controller.eprj3"
+    },
+    "multi": {
+      "key": "AAAclc/hardware/PID_Balance_Car_3MCU_V7",
+      "name": "PID_Balance_Car_3MCU_V7",
+      "page": "P1",
+      "repo": "AAAclc/SchFirm",
+      "sha": "13fbd7c6bfab06cc4ac784460f9cbe001d6753f0",
+      "path": "hardware/PID_Balance_Car_3MCU_V7/PID_Balance_Car_3MCU_V7.eprj3"
+    }
+  }
+}

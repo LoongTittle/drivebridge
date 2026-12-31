@@ -1,5 +1,5 @@
 {
- "note": "M7 评测集分层清单（开发指导 E1）。标准答案口径：外部工程须用嘉立创EDA本体导出网表比对（ground_truth=eda-netlist）；现有 3 个仓内样例为人工核对的关键断言（ground_truth=hand-checked），只作骨架跑通，不冒充外部评测结论。CLI 不能拉开源广场工程，外部样例文件获取另行解决。 样例可带 netlist 字段走网表端点比对（match_rate 进报告）；real-demo 现挂的是仓内手写夹具网表，只验比对通道，ground_truth 仍为 hand-checked，不冒充 EDA 导出。 expect_build 为手核的流水线预期状态：合成样例应生成并宿主编译通过（pass_with_warnings），RA6E2 官方示例因器件库未覆盖被检查门拦下记 blocked、不计入编译通过率分母；宿主编译不等于交叉编译或真机验证。",
+ "note": "前 3 项为人工断言。外部样例以嘉立创专业版 4.1.148 离线导出的原始 Protel2 为标准答案。分层、许可和指标范围见 eval/README.md。",
  "samples": [
   {
    "expect": {
@@ -60,6 +60,150 @@
    "source": "嘉立创官方示例工程（easyeda/easyeda-viewer samples/RA6E2-eprj3 主原理图页）",
    "stratum": "hard",
    "expect_build": "blocked"
+  },
+  {
+   "id": "eda-rev-a",
+   "stratum": "synthetic",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yangwei251003/jlceda-stm32-bringup/tree/4f0b6fc25070833f09986911db2a365a2fea9eb8/examples/rev-a",
+   "path": "eval/native/rev-a",
+   "netlist": "eval/native/rev-a.net",
+   "netlist_sha256": "53253e25f6464b01ccc0a29fbf9e53e8d54c27dca84246a13fb874aea681b55b",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6"
+    }
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "eda-rev-b",
+   "stratum": "synthetic",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yangwei251003/jlceda-stm32-bringup/tree/4f0b6fc25070833f09986911db2a365a2fea9eb8/examples/rev-b",
+   "path": "eval/native/rev-b",
+   "netlist": "eval/native/rev-b.net",
+   "netlist_sha256": "279a378f0183e12cbfa847c4cd9471b4de24e1525c06de5e631275dba30aa697",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6"
+    }
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "eda-usart2",
+   "stratum": "synthetic",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yangwei251003/jlceda-stm32-bringup/tree/4f0b6fc25070833f09986911db2a365a2fea9eb8/examples/usart2",
+   "path": "eval/native/usart2",
+   "netlist": "eval/native/usart2.net",
+   "netlist_sha256": "44791761e421858e72997dabb783ac3488aa1c999681a975a2d980d8229eaa2b",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6"
+    }
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "eda-conflict",
+   "stratum": "synthetic",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yangwei251003/jlceda-stm32-bringup/tree/4f0b6fc25070833f09986911db2a365a2fea9eb8/examples/conflict",
+   "path": "eval/native/conflict",
+   "netlist": "eval/native/conflict.net",
+   "netlist_sha256": "1c60eb1518ce6cbffc7dbe19869e9bf283a9b4713a29829eee6b1387ae6c988e",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6"
+    }
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "eda-stm32",
+   "stratum": "platform_random",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/lsdd10520-hub/pinsync-eda-agent/tree/708991930c8c15ba6477e7f587ce0f8ce1320645/examples/case3-stm32-remap-eco/rev2-after",
+   "path": "eval/native/STM32",
+   "netlist": "eval/native/STM32.net",
+   "netlist_sha256": "c6331663cfed808f2ff2d36128cef880aa4158449cafedd9d0162a0cc9305240",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103C8T6"
+    }
+   },
+   "expect_build": "blocked"
+  },
+  {
+   "id": "eda-esp32",
+   "stratum": "platform_random",
+   "platform": "ESP32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yxwh11888-xy/PinBridge/tree/d0261576b0890907bbaca07050204f2ca08eddef/examples/esp32c3_iot_battery_node",
+   "path": "eval/native/ESP32",
+   "netlist": "eval/native/ESP32.net",
+   "netlist_sha256": "63ffbf929f03f0f4e4a5aac81827b5986cef7b1fa5a00d0372ddcde20501b5a7",
+   "expect": {
+    "required_parts": {
+     "U1": "ESP32-C3-MINI-1"
+    }
+   },
+   "expect_build": "blocked"
+  },
+  {
+   "id": "eda-ch32",
+   "stratum": "platform_random",
+   "platform": "CH32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yxwh11888-xy/PinBridge/tree/d0261576b0890907bbaca07050204f2ca08eddef/examples/ch32v307_industrial_gateway",
+   "path": "eval/native/CH32",
+   "netlist": "eval/native/CH32.net",
+   "netlist_sha256": "6dccf9323664e16971845eab1a738cba1b1f454ab04d32afb03e7a63598ba0b6",
+   "expect": {
+    "required_parts": {
+     "U1": "CH32V307VCT6"
+    }
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "eda-rp2040",
+   "stratum": "platform_random",
+   "platform": "RP2040",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/yxwh11888-xy/PinBridge/tree/d0261576b0890907bbaca07050204f2ca08eddef/examples/rp2040_robot_controller",
+   "path": "eval/native/RP2040",
+   "netlist": "eval/native/RP2040.net",
+   "netlist_sha256": "79cbb67ed3aa146e77c77e23ceddf0899407e69c3334875b3d5bbb371a7bac91",
+   "expect": {
+    "required_parts": {
+     "U1": "RP2040"
+    }
+   },
+   "expect_build": "pass_with_warnings"
+  },
+  {
+   "id": "eda-multi",
+   "stratum": "hard",
+   "platform": "STM32",
+   "ground_truth": "eda-netlist",
+   "source": "https://github.com/AAAclc/SchFirm/tree/13fbd7c6bfab06cc4ac784460f9cbe001d6753f0/hardware/PID_Balance_Car_3MCU_V7",
+   "path": "eval/native/multi",
+   "netlist": "eval/native/multi.net",
+   "netlist_sha256": "cd54760f39a0e6c21597e3040fd1d22e5e0f3870a095ba4f7a79f663bac231ec",
+   "expect": {
+    "required_parts": {
+     "U1": "STM32F103c8t6"
+    }
+   },
+   "expect_build": "blocked"
   }
  ],
  "strata_plan": {
@@ -67,5 +211,5 @@
   "hot": "热榜层 3-5 个（完整规范，兼顾社区影响力）",
   "platform_random": "按主控平台分层随机：STM32/ESP32/CH32/RP2040 各抽几个，出真实成功率"
  },
- "version": 1
+ "version": 2
 }

@@ -87,6 +87,10 @@ def check_board(board: dict, devices: dict | None = None) -> dict:
             add("C1", "warn", f"器件 {c.get('ref')} 型号 {c['part']} 不在知识库中",
                 "跳过未知器件的驱动生成，请人工复核")
 
+    if not any(devices.get(c.get("part"), {}).get("core") for c in comps):
+        add("C1", "fail", "未识别到知识库支持的主控，无法生成 BSP",
+            "核对主控型号和封装，补充器件库后再生成。")
+
     # C2/C3：未连接与冲突
     pin_net: dict[tuple, str] = {}
     for c in comps:

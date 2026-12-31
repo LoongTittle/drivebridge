@@ -1,0 +1,335 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+LQFP-48_L10.7-W10.7-P0.50
+PARTTYPE
+STM32F103C8T6
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+STM32F103C8T6
+PCB Layer
+Default
+Name
+STM32F103C8T6
+Designator
+U1
+Symbol
+STM32F103C8T6
+Unique ID
+gge1
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+J1
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+I2C sensor
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+I2C sensor
+PCB Layer
+Default
+Name
+I2C sensor
+Designator
+J1
+Symbol
+I2C sensor
+Unique ID
+gge2
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+J2
+FOOTPRINT
+HDR-3_L7.4-W2.3-P2.54
+PARTTYPE
+Debug UART
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+Debug UART
+PCB Layer
+Default
+Name
+Debug UART
+Designator
+J2
+Symbol
+Debug UART
+Unique ID
+gge3
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+J3
+FOOTPRINT
+HDR-5_L12.4-W2.3-P2.54
+PARTTYPE
+SWD
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SWD
+PCB Layer
+Default
+Name
+SWD
+Designator
+J3
+Symbol
+SWD
+Unique ID
+gge4
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+RES
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+RES
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge5
+Relevance
+[]
+Name
+RES
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+RES
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+RES
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge6
+Relevance
+[]
+Name
+RES
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+C0603
+PARTTYPE
+CAP
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+C1
+Device
+CAP
+PCB Layer
+Default
+Symbol
+CAP
+Unique ID
+gge7
+Relevance
+[]
+Name
+CAP
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+(
+3V3 
+U1-1 STM32F103C8T6-VBAT Passive 
+U1-9 STM32F103C8T6-VDDA Passive 
+U1-24 STM32F103C8T6-VDD_1 Passive 
+U1-36 STM32F103C8T6-VDD_2 Passive 
+U1-48 STM32F103C8T6-VDD_3 Passive 
+J1-3 I2C sensor-3V3 Passive 
+J3-1 SWD-VTref Passive 
+R1-1 RES-1 Input   
+R2-1 RES-1 Input   
+C1-1 CAP-1 Input   
+)
+(
+NRST 
+U1-7 STM32F103C8T6-NRST Passive 
+J3-4 SWD-NRST Passive 
+)
+(
+GND 
+U1-23 STM32F103C8T6-VSS_1 Passive 
+U1-35 STM32F103C8T6-VSS_2 Passive 
+U1-47 STM32F103C8T6-VSS_3 Passive 
+U1-8 STM32F103C8T6-VSSA Passive 
+U1-44 STM32F103C8T6-BOOT0 Passive 
+J1-4 I2C sensor-GND Passive 
+J2-3 Debug UART-GND Passive 
+J3-5 SWD-GND Passive 
+C1-2 CAP-2 Input   
+)
+(
+SWCLK 
+U1-37 STM32F103C8T6-PA14 Passive 
+J3-3 SWD-CLK Passive 
+)
+(
+SENSOR_DATA 
+U1-43 STM32F103C8T6-PB7 Passive 
+J1-2 I2C sensor-SDA Passive 
+J2-2 Debug UART-MCU_RX Passive 
+R2-2 RES-2 Input   
+)
+(
+SWDIO 
+U1-34 STM32F103C8T6-PA13 Passive 
+J3-2 SWD-DIO Passive 
+)
+(
+SENSOR_CLK 
+U1-42 STM32F103C8T6-PB6 Passive 
+J1-1 I2C sensor-SCL Passive 
+J2-1 Debug UART-MCU_TX Passive 
+R1-2 RES-2 Input   
+)

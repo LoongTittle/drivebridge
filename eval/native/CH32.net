@@ -1,0 +1,600 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+QFN-20_L5.1-W5.1-P0.51
+PARTTYPE
+CH32V307VCT6
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+CH32V307VCT6
+PCB Layer
+Default
+Name
+CH32V307VCT6
+Designator
+U1
+Symbol
+CH32V307
+Unique ID
+gge1
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+SOP-6_L8.1-W3.9-P1.27
+PARTTYPE
+W25Q64_SPI_FLASH
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+W25Q64_SPI_FLASH
+PCB Layer
+Default
+Name
+W25Q64_SPI_FLASH
+Designator
+U2
+Symbol
+W25Q64
+Unique ID
+gge2
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+HDR-6_L15.0-W2.3-P2.54
+PARTTYPE
+ST7789_SPI_LCD
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+ST7789_SPI_LCD
+PCB Layer
+Default
+Name
+ST7789_SPI_LCD
+Designator
+U3
+Symbol
+ST7789
+Unique ID
+gge3
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U4
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+SHT30_ENV_SENSOR
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SHT30_ENV_SENSOR
+PCB Layer
+Default
+Name
+SHT30_ENV_SENSOR
+Designator
+U4
+Symbol
+SHT30
+Unique ID
+gge4
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U5
+FOOTPRINT
+SOP-4_L8.1-W2.6-P1.27
+PARTTYPE
+MAX485_RS485_BUS
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MAX485_RS485_BUS
+PCB Layer
+Default
+Name
+MAX485_RS485_BUS
+Designator
+U5
+Symbol
+MAX485
+Unique ID
+gge5
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+LED1
+FOOTPRINT
+LED0603
+PARTTYPE
+LED_RUN_0603
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+LED_RUN_0603
+PCB Layer
+Default
+Name
+LED_RUN_0603
+Designator
+LED1
+Symbol
+LED
+Unique ID
+gge6
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+R0603_4.7k
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+R0603_4.7k
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge7
+Relevance
+[]
+Name
+R0603_4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+R0603_4.7k
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+R0603_4.7k
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge8
+Relevance
+[]
+Name
+R0603_4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP1
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP1
+PCB Layer
+Default
+Designator
+TP1
+Symbol
+TEST_POINT
+Unique ID
+gge9
+Relevance
+[]
+Name
+TP1
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP2
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP2
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP2
+PCB Layer
+Default
+Designator
+TP2
+Symbol
+TEST_POINT
+Unique ID
+gge10
+Relevance
+[]
+Name
+TP2
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP3
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP3
+PCB Layer
+Default
+Designator
+TP3
+Symbol
+TEST_POINT
+Unique ID
+gge11
+Relevance
+[]
+Name
+TP3
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP4
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP4
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP4
+PCB Layer
+Default
+Designator
+TP4
+Symbol
+TEST_POINT
+Unique ID
+gge12
+Relevance
+[]
+Name
+TP4
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP5
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP5
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP5
+PCB Layer
+Default
+Designator
+TP5
+Symbol
+TEST_POINT
+Unique ID
+gge13
+Relevance
+[]
+Name
+TP5
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+(
+3V3 
+U1-1 CH32V307VCT6-3V3 Passive 
+U2-1 W25Q64_SPI_FLASH-VCC Passive 
+U3-1 ST7789_SPI_LCD-VCC Passive 
+U4-1 SHT30_ENV_SENSOR-VDD Passive 
+U5-1 MAX485_RS485_BUS-VCC Passive 
+R1-2 R0603_4.7k-2 Input   
+R2-2 R0603_4.7k-2 Input   
+TP1-1 TP1-1 Input   
+)
+(
+RUN_LED_PWM 
+U1-5 CH32V307VCT6-PA0 Passive 
+LED1-1 LED_RUN_0603-A Passive 
+)
+(
+FLASH_CS 
+U1-9 CH32V307VCT6-PA4 Passive 
+U2-3 W25Q64_SPI_FLASH-CS Passive 
+)
+(
+SPI1_MISO 
+U1-11 CH32V307VCT6-PA6 Passive 
+U2-5 W25Q64_SPI_FLASH-MISO Passive 
+U3-5 ST7789_SPI_LCD-MISO Passive 
+)
+(
+RS485_UART_TX 
+U1-13 CH32V307VCT6-PA9 Passive 
+U5-3 MAX485_RS485_BUS-TX Passive 
+TP5-1 TP5-1 Input   
+)
+(
+I2C1_SDA 
+U1-17 CH32V307VCT6-PB7 Passive 
+U4-4 SHT30_ENV_SENSOR-SDA Passive 
+R1-1 R0603_4.7k-1 Input   
+TP4-1 TP4-1 Input   
+)
+(
+GND 
+U1-2 CH32V307VCT6-GND Passive 
+U2-2 W25Q64_SPI_FLASH-GND Passive 
+U3-2 ST7789_SPI_LCD-GND Passive 
+U4-2 SHT30_ENV_SENSOR-GND Passive 
+U5-2 MAX485_RS485_BUS-GND Passive 
+LED1-2 LED_RUN_0603-K Passive 
+TP2-1 TP2-1 Input   
+)
+(
+LCD_CS 
+U1-6 CH32V307VCT6-PA1 Passive 
+U3-3 ST7789_SPI_LCD-CS Passive 
+)
+(
+SPI1_SCLK 
+U1-10 CH32V307VCT6-PA5 Passive 
+U2-6 W25Q64_SPI_FLASH-SCLK Passive 
+U3-6 ST7789_SPI_LCD-SCLK Passive 
+TP3-1 TP3-1 Input   
+)
+(
+SPI1_MOSI 
+U1-12 CH32V307VCT6-PA7 Passive 
+U2-4 W25Q64_SPI_FLASH-MOSI Passive 
+U3-4 ST7789_SPI_LCD-MOSI Passive 
+)
+(
+RS485_UART_RX 
+U1-14 CH32V307VCT6-PA10 Passive 
+U5-4 MAX485_RS485_BUS-RX Passive 
+)
+(
+I2C1_SCL 
+U1-16 CH32V307VCT6-PB6 Passive 
+U4-3 SHT30_ENV_SENSOR-SCL Passive 
+R2-1 R0603_4.7k-1 Input   
+)

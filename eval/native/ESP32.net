@@ -1,0 +1,453 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+QFN-16_L4.6-W4.6-P0.51
+PARTTYPE
+ESP32-C3-MINI-1
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+ESP32-C3-MINI-1
+PCB Layer
+Default
+Name
+ESP32-C3-MINI-1
+Designator
+U1
+Symbol
+ESP32-C3
+Unique ID
+gge1
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+BME280_ENV_SENSOR
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+BME280_ENV_SENSOR
+PCB Layer
+Default
+Name
+BME280_ENV_SENSOR
+Designator
+U2
+Symbol
+BME280
+Unique ID
+gge2
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+UART_DEBUG_PORT
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+UART_DEBUG_PORT
+PCB Layer
+Default
+Name
+UART_DEBUG_PORT
+Designator
+U3
+Symbol
+UART_DBG
+Unique ID
+gge3
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U4
+FOOTPRINT
+SOT23-3_L3.8-W3.3-P1.90
+PARTTYPE
+ADC_VBAT_DIVIDER
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+ADC_VBAT_DIVIDER
+PCB Layer
+Default
+Name
+ADC_VBAT_DIVIDER
+Designator
+U4
+Symbol
+VBAT_ADC
+Unique ID
+gge4
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+LED1
+FOOTPRINT
+LED0603
+PARTTYPE
+LED_STATUS_0603
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+LED_STATUS_0603
+PCB Layer
+Default
+Name
+LED_STATUS_0603
+Designator
+LED1
+Symbol
+LED
+Unique ID
+gge5
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+R0603_4.7k
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+R0603_4.7k
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge6
+Relevance
+[]
+Name
+R0603_4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+R0603_4.7k
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+R0603_4.7k
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge7
+Relevance
+[]
+Name
+R0603_4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP1
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP1
+PCB Layer
+Default
+Designator
+TP1
+Symbol
+TEST_POINT
+Unique ID
+gge8
+Relevance
+[]
+Name
+TP1
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP2
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP2
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP2
+PCB Layer
+Default
+Designator
+TP2
+Symbol
+TEST_POINT
+Unique ID
+gge9
+Relevance
+[]
+Name
+TP2
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP3
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP3
+PCB Layer
+Default
+Designator
+TP3
+Symbol
+TEST_POINT
+Unique ID
+gge10
+Relevance
+[]
+Name
+TP3
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+(
+3V3 
+U1-1 ESP32-C3-MINI-1-3V3 Passive 
+U2-1 BME280_ENV_SENSOR-VDD Passive 
+U3-1 UART_DEBUG_PORT-VCC Passive 
+U4-1 ADC_VBAT_DIVIDER-VCC Passive 
+R1-2 R0603_4.7k-2 Input   
+R2-2 R0603_4.7k-2 Input   
+TP1-1 TP1-1 Input   
+)
+(
+STATUS_LED_PWM 
+U1-7 ESP32-C3-MINI-1-GPIO3 Passive 
+LED1-1 LED_STATUS_0603-A Passive 
+)
+(
+I2C0_SCL 
+U1-9 ESP32-C3-MINI-1-GPIO5 Passive 
+U2-3 BME280_ENV_SENSOR-SCL Passive 
+R2-1 R0603_4.7k-1 Input   
+)
+(
+UART0_RX 
+U1-15 ESP32-C3-MINI-1-GPIO20 Passive 
+U3-4 UART_DEBUG_PORT-RX Passive 
+)
+(
+GND 
+U1-2 ESP32-C3-MINI-1-GND Passive 
+U2-2 BME280_ENV_SENSOR-GND Passive 
+U3-2 UART_DEBUG_PORT-GND Passive 
+U4-2 ADC_VBAT_DIVIDER-GND Passive 
+LED1-2 LED_STATUS_0603-K Passive 
+)
+(
+VBAT_ADC_IN 
+U1-4 ESP32-C3-MINI-1-GPIO0 Passive 
+U4-3 ADC_VBAT_DIVIDER-ADC Passive 
+TP3-1 TP3-1 Input   
+)
+(
+I2C0_SDA 
+U1-8 ESP32-C3-MINI-1-GPIO4 Passive 
+U2-4 BME280_ENV_SENSOR-SDA Passive 
+R1-1 R0603_4.7k-1 Input   
+TP2-1 TP2-1 Input   
+)
+(
+UART0_TX 
+U1-16 ESP32-C3-MINI-1-GPIO21 Passive 
+U3-3 UART_DEBUG_PORT-TX Passive 
+)

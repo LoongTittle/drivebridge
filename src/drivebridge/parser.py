@@ -238,7 +238,16 @@ def _parse_page(doc, part_pins, device_names, board, by_ref, anonymous):
             }
             attrs_inline = body.get("attrs") or {}
             if attrs_inline.get("DeviceName"):
-                comp["part"] = attrs_inline["DeviceName"]
+                # 新版 EDA 将器件名和 UUID 一起编码为 JSON 字符串。
+                name = attrs_inline["DeviceName"]
+                if isinstance(name, str) and name.lstrip().startswith("{"):
+                    try:
+                        info = json.loads(name)
+                    except ValueError:
+                        info = {}
+                    if isinstance(info.get("name"), str) and info["name"].strip():
+                        name = info["name"].strip()
+                comp["part"] = name
             components[cid] = comp
         elif rtype == "ATTR":
             parent = body.get("parentId", "")
@@ -336,7 +345,10 @@ def _parse_page(doc, part_pins, device_names, board, by_ref, anonymous):
         pins_on = []
         for comp, pin in attached:
             pin["net"] = name
-            pins_on.append({"ref": comp["ref"], "pin": pin["name"] or pin["number"]})
+            endpoint = {"ref": comp["ref"], "pin": pin["name"] or pin["number"]}
+            if pin["number"]:
+                endpoint["number"] = str(pin["number"])
+            pins_on.append(endpoint)
         board["nets"].append({"name": name, "pins": pins_on})
 
     # 多部件符号合并：同一 Designator 的多个 COMPONENT 实例是一个器件

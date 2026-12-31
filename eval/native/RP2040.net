@@ -1,0 +1,544 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+QFN-20_L5.1-W5.1-P0.51
+PARTTYPE
+RP2040
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+RP2040
+PCB Layer
+Default
+Name
+RP2040
+Designator
+U1
+Symbol
+RP2040
+Unique ID
+gge1
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U2
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+MPU6050_IMU_6AXIS
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+MPU6050_IMU_6AXIS
+PCB Layer
+Default
+Name
+MPU6050_IMU_6AXIS
+Designator
+U2
+Symbol
+MPU6050
+Unique ID
+gge2
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U3
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+SSD1306_OLED_096
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+SSD1306_OLED_096
+PCB Layer
+Default
+Name
+SSD1306_OLED_096
+Designator
+U3
+Symbol
+OLED_I2C
+Unique ID
+gge3
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U4
+FOOTPRINT
+SOP-4_L8.1-W2.6-P1.27
+PARTTYPE
+DRV8833_MOTOR_DRV
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+DRV8833_MOTOR_DRV
+PCB Layer
+Default
+Name
+DRV8833_MOTOR_DRV
+Designator
+U4
+Symbol
+DRV8833
+Unique ID
+gge4
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+U5
+FOOTPRINT
+HDR-4_L9.9-W2.3-P2.54
+PARTTYPE
+UART_TELEMETRY
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+UART_TELEMETRY
+PCB Layer
+Default
+Name
+UART_TELEMETRY
+Designator
+U5
+Symbol
+UART_HDR
+Unique ID
+gge5
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+LED1
+FOOTPRINT
+SOT23-3_L3.8-W3.3-P1.90
+PARTTYPE
+WS2812B-2020
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+WS2812B-2020
+PCB Layer
+Default
+Name
+WS2812B-2020
+Designator
+LED1
+Symbol
+WS2812
+Unique ID
+gge6
+Relevance
+[]
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+R0603_4.7k
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R1
+Device
+R0603_4.7k
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge7
+Relevance
+[]
+Name
+R0603_4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+R0603_4.7k
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Designator
+R2
+Device
+R0603_4.7k
+PCB Layer
+Default
+Symbol
+RES
+Unique ID
+gge8
+Relevance
+[]
+Name
+R0603_4.7k
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP1
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP1
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP1
+PCB Layer
+Default
+Designator
+TP1
+Symbol
+TEST_POINT
+Unique ID
+gge9
+Relevance
+[]
+Name
+TP1
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP2
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP2
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP2
+PCB Layer
+Default
+Designator
+TP2
+Symbol
+TEST_POINT
+Unique ID
+gge10
+Relevance
+[]
+Name
+TP2
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP3
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP3
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP3
+PCB Layer
+Default
+Designator
+TP3
+Symbol
+TEST_POINT
+Unique ID
+gge11
+Relevance
+[]
+Name
+TP3
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+[
+DESIGNATOR
+TP4
+FOOTPRINT
+TP0.5
+PARTTYPE
+TP4
+DESCRIPTION
+
+Component Kind
+Standard
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TP4
+PCB Layer
+Default
+Designator
+TP4
+Symbol
+TEST_POINT
+Unique ID
+gge12
+Relevance
+[]
+Name
+TP4
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Description
+
+
+*
+]
+(
+3V3 
+U1-1 RP2040-3V3 Passive 
+U2-1 MPU6050_IMU_6AXIS-VCC Passive 
+U3-1 SSD1306_OLED_096-VCC Passive 
+U4-1 DRV8833_MOTOR_DRV-VCC Passive 
+U5-1 UART_TELEMETRY-VCC Passive 
+LED1-1 WS2812B-2020-VDD Passive 
+R1-2 R0603_4.7k-2 Input   
+R2-2 R0603_4.7k-2 Input   
+TP1-1 TP1-1 Input   
+)
+(
+UART0_RX 
+U1-5 RP2040-GP1 Passive 
+U5-4 UART_TELEMETRY-RX Passive 
+)
+(
+I2C0_SCL 
+U1-9 RP2040-GP5 Passive 
+U2-3 MPU6050_IMU_6AXIS-SCL Passive 
+U3-3 SSD1306_OLED_096-SCL Passive 
+R2-1 R0603_4.7k-1 Input   
+)
+(
+MOTOR_R_PWM 
+U1-15 RP2040-GP11 Passive 
+U4-4 DRV8833_MOTOR_DRV-PWM_R Passive 
+)
+(
+GND 
+U1-2 RP2040-GND Passive 
+U2-2 MPU6050_IMU_6AXIS-GND Passive 
+U3-2 SSD1306_OLED_096-GND Passive 
+U4-2 DRV8833_MOTOR_DRV-GND Passive 
+U5-2 UART_TELEMETRY-GND Passive 
+LED1-2 WS2812B-2020-GND Passive 
+)
+(
+UART0_TX 
+U1-4 RP2040-GP0 Passive 
+U5-3 UART_TELEMETRY-TX Passive 
+)
+(
+I2C0_SDA 
+U1-8 RP2040-GP4 Passive 
+U2-4 MPU6050_IMU_6AXIS-SDA Passive 
+U3-4 SSD1306_OLED_096-SDA Passive 
+R1-1 R0603_4.7k-1 Input   
+TP2-1 TP2-1 Input   
+)
+(
+MOTOR_L_PWM 
+U1-14 RP2040-GP10 Passive 
+U4-3 DRV8833_MOTOR_DRV-PWM_L Passive 
+TP3-1 TP3-1 Input   
+)
+(
+NEOPIXEL_DIN 
+U1-18 RP2040-GP16 Passive 
+LED1-3 WS2812B-2020-DIN Passive 
+TP4-1 TP4-1 Input   
+)

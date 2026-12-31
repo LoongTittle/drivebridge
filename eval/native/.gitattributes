@@ -1,0 +1,5 @@
+*.net -text -diff
+*.esch2 -text -diff
+*.eprj3 -text
+*.ecfg -text
+*.evar -text

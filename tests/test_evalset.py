@@ -1,4 +1,4 @@
-"""M7 评测集骨架测试：清单可读、3 个仓内样例全过、坏断言能被检出。
+"""M7 评测集骨架测试：清单可读、12 个样例全过、坏断言能被检出。
 运行：python tests/test_evalset.py"""
 import sys
 from pathlib import Path
@@ -11,8 +11,8 @@ from drivebridge.evalset import check_sample, coverage, run_eval, validate_manif
 
 def main() -> int:
     report = run_eval(ROOT)
-    assert report["summary"] == {"total": 3, "passed": 3, "pass_rate": 1.0,
-                                 "compile_attempted": 2, "compile_passed": 2,
+    assert report["summary"] == {"total": 12, "passed": 12, "pass_rate": 1.0,
+                                 "compile_attempted": 8, "compile_passed": 8,
                                  "compile_pass_rate": 1.0}, report
     builds = {r["id"]: r["build"] for r in report["samples"]}
     assert builds["ra6e2-official"]["status"] == "blocked"
@@ -31,33 +31,59 @@ def main() -> int:
     audit = next(r for r in report["samples"] if r["id"] == "real-demo")["netlist_audit"]
     assert audit == {"status": "match", "matched": 4,
                      "reference_endpoints": 4, "match_rate": 1.0}, audit
+    # 同名同网引脚需有独立脚号证据，不能从标准答案反推。
+    from drivebridge.netlist import compare_netlist
+    from drivebridge.parser import parse_project
+    shared = parse_project(ROOT / "eval/native/STM32")
+    reference = (ROOT / "eval/native/STM32.net").read_text(encoding="utf-8")
+    pads = [p for net in shared["nets"] for p in net["pins"]
+            if p["ref"] == "U2" and p["pin"] == "VOUT"]
+    assert {p["number"] for p in pads} == {"2", "4"}
+    pads[0].pop("number")
+    assert compare_netlist(shared, reference)["unresolved"]
     # 接反网表必须被检出为失败样例
     import json, tempfile
     manifest = json.loads((ROOT / "eval" / "manifest.json").read_text(encoding="utf-8"))
+    samples = {s["id"]: s for s in manifest["samples"]}
     for smp in manifest["samples"]:
         if smp["id"] == "real-demo":
             smp["netlist"] = "tests/fixtures/netlists/swapped.net"
     with tempfile.TemporaryDirectory() as tmp:
         mp = Path(tmp) / "manifest.json"
-        mp.write_text(json.dumps(manifest), encoding="utf-8")
+        mp.write_text(json.dumps({"samples": [samples["real-demo"]]}), encoding="utf-8")
         bad = run_eval(ROOT, mp)
     entry = next(r for r in bad["samples"] if r["id"] == "real-demo")
     assert not entry["ok"] and entry["netlist_audit"]["match_rate"] < 1.0, entry
+    # 篡改标准答案指纹和无效网表只令对应样例失败。
+    subset = {"samples": [dict(samples["eda-rev-a"], netlist_sha256="0"*64),
+                          dict(samples["eda-rev-b"], netlist="eval/manifest.json"),
+                          samples["eda-usart2"]]}
+    with tempfile.TemporaryDirectory() as tmp:
+        mp = Path(tmp) / "manifest.json"
+        mp.write_text(json.dumps(subset), encoding="utf-8")
+        rows = run_eval(ROOT, mp)["samples"]
+    assert [row["ok"] for row in rows] == [False, False, True]
+    assert "SHA-256" in rows[0]["failures"][0]
+    assert any("网表读取" in f for f in rows[1]["failures"])
     # expect_build 写错必须被检出，不能无条件放行
     for smp in manifest["samples"]:
         if smp["id"] == "ra6e2-official":
             smp["expect_build"] = "pass"
     with tempfile.TemporaryDirectory() as tmp:
         mp = Path(tmp) / "manifest.json"
-        mp.write_text(json.dumps(manifest), encoding="utf-8")
+        mp.write_text(json.dumps({"samples": [samples["ra6e2-official"]]}), encoding="utf-8")
         bad2 = run_eval(ROOT, mp)
     entry = next(r for r in bad2["samples"] if r["id"] == "ra6e2-official")
     assert not entry["ok"] and any("构建状态" in f for f in entry["failures"]), entry
-    # 覆盖度对账：现仓内 3 样例须如实报缺口，不能因全过就显示已齐
+    # 覆盖度对账：现有样例须如实报缺口，不能因全过就显示已齐
     cov = report["coverage"]
-    assert cov["by_stratum"] == {"hard": 1, "synthetic": 2}, cov
-    assert cov["by_ground_truth"] == {"hand-checked": 3}, cov
-    assert len(cov["gaps"]) == 7, cov  # 热榜+疑难+4 平台+eda-netlist
+    assert cov["by_stratum"] == {"hard": 2, "synthetic": 6, "platform_random": 4}, cov
+    assert cov["by_ground_truth"] == {"hand-checked": 3, "eda-netlist": 9}, cov
+    assert cov["gaps"] == ["热榜层 0/3（下限）"], cov
+    native = [r for r in report["samples"] if r["ground_truth"] == "eda-netlist"]
+    assert sum(r["netlist_audit"]["matched"] for r in native) == 440
+    assert all(r["netlist_audit"]["status"] == "match" for r in native)
+    assert builds["eda-esp32"]["stage"] == "check"
     # 凑齐 E1 下限时缺口为空（纯函数构造，不冒充真实样例）
     full = ([{"stratum": "hot", "platform": "STM32",
               "ground_truth": "eda-netlist"}] * 3
@@ -121,12 +147,12 @@ def main() -> int:
     # --strict-coverage 收官门：缺口在时默认退出 0、严格模式退出 1
     import subprocess
     cli = [sys.executable, "-X", "utf8", str(ROOT / "tools/eval.py")]
-    plain = subprocess.run(cli, cwd=ROOT, capture_output=True, text=True)
+    plain = subprocess.run(cli, cwd=ROOT, capture_output=True, encoding="utf-8")
     assert plain.returncode == 0 and "缺口" in plain.stdout, plain.stdout
     strict = subprocess.run(cli + ["--strict-coverage"], cwd=ROOT,
-                            capture_output=True, text=True)
+                            capture_output=True, encoding="utf-8")
     assert strict.returncode == 1 and "[STRICT]" in strict.stdout, strict.stdout
-    print("test_evalset: ALL PASS (3/3 samples, compile 2/2, RA6E2 blocked, netlist 4/4, coverage gaps 7)")
+    print("test_evalset: ALL PASS (12/12 samples, compile 8/8, native endpoints 440/440, hot gap)")
     return 0
 
 

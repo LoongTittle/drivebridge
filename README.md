@@ -43,10 +43,10 @@ python3 tools/test.py                   # 全部自动化测试
 
 ## 当前状态（不拔高）
 
-- 31 套自动化测试全部通过（`python3 tools/test.py`），CI 自动跑验收并归档制品。
+- 仓库包含 31 套自动化测试（`python3 tools/test.py`），CI 自动跑验收并归档制品。
 - 生成物与参考固件目前是「宿主检查 + ARM 目标编译通过」，**尚未上真板，hardware 状态如实标 untested**。
 - 多模型实测标准任务与判分器已固化，**已实测 1 家**（DeepSeek，OpenCode 桌面版，判分器 14/14，记录见 `eval/host_matrix/records/`），逐家补齐中。
-- 解析结果可与嘉立创 EDA 官方 CLI 导出的 Protel2 网表逐项比对；真实 EDA 会话兼容性待测（当前以模拟回包验证协议）。
+- 解析结果可与嘉立创 EDA 官方 CLI 导出的 Protel2 网表逐项比对；已在 Windows 版 4.1.148 离线会话实测。见 [M7 评测集](eval/README.md)，9 份原生网表共 440 个端点，热榜样例仍待补齐。
 
 ## 从原理图到运行证据
 
@@ -84,11 +84,11 @@ python3 tools/demo.py -o build/review
 
 已有网表可直接使用 `--netlist 文件.net`。如需读取编辑器画布，在安装专业版且 CLI 位于 PATH 的机器上操作：
 
-1. 执行 `lceda-pro doctor`，再执行 `lceda-pro open --path "/绝对路径/工程/工程.eprj3"`。
+1. 执行 `lceda-pro doctor`，再执行 `lceda-pro open --mode offline --path "/绝对路径/工程/工程.eprj3"`。
 2. 确认目标原理图已激活、磁盘工程已保存，且画布和输入目录覆盖同一组图页。取 open 返回的 `value.sessionId`。
 3. 执行 `python3 tools/build.py "/绝对路径/工程" --session "替换为会话ID" -o build/live`。国际版可加 `--cli easyeda-pro`，也支持可执行文件绝对路径。
 
-DriveBridge 只使用传入的会话。等待文档同步后调用 `sch_ManufactureData.getNetlistFile` 读取 Protel2，不写图、不保存、不关闭会话。该 API 处于 Beta 阶段。当前用模拟 CLI 回包验证协议，真实版本兼容性待测。若客户端不支持该 API，可在编辑器手动导出 Protel2 再用离线模式。
+DriveBridge 只使用传入的会话。等待文档同步后调用 `sch_ManufactureData.getNetlistFile` 读取 Protel2，不写图、不保存、不关闭会话。该 API 处于 Beta 阶段。已验证 Windows 4.1.148 离线会话，其他版本仍需复核。若客户端不支持该 API，可在编辑器手动导出 Protel2 再用离线模式。
 
 查看 `netlist_diff.json` 中的参考值、解析值、无法映射的引脚与参考文本 SHA-256。遇到同名引脚无法唯一确定脚号、不同网名或端点缺失时停止生成。自动网名只对 `NET-数字` 和 `$数字N数字` 采用端点集合匹配。发生差异时先核对工程版本和导出范围，不能直接断言原理图接错。
 

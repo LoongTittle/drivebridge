@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import tempfile
 from pathlib import Path
@@ -141,7 +142,7 @@ def validate_manifest(manifest: dict, root: Path | None = None) -> list[str]:
                 if not isinstance(rel, str) or not rel:
                     continue
                 parts = Path(rel).parts
-                if Path(rel).is_absolute() or ".." in parts:
+                if Path(rel).anchor or ".." in parts:
                     errors.append(f"{tag}: {key} {rel!r} 须为仓库内相对路径")
                 elif not (root / rel).exists():
                     errors.append(f"{tag}: {key} {rel!r} 在仓库内不存在")
@@ -172,17 +173,21 @@ def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
             if sample.get("netlist"):
                 # 标准答案网表比对：端点一致率进报告，不一致即样例失败。
                 # 外部工程的网表须嘉立创EDA本体导出；仓内夹具网表只验通道。
-                audit = compare_netlist(
-                    board, (root / sample["netlist"]).read_text(encoding="utf-8"))
-                entry["netlist_audit"] = {
-                    "status": audit["status"], "matched": audit["matched"],
-                    "reference_endpoints": audit["reference_endpoints"],
-                    "match_rate": (audit["matched"] / audit["reference_endpoints"]
-                                   if audit["reference_endpoints"] else 0.0)}
-                if audit["status"] != "match":
-                    failures.append(
-                        f"网表比对不一致: {audit['matched']}/"
-                        f"{audit['reference_endpoints']} 端点一致")
+                try:
+                    raw = (root / sample["netlist"]).read_bytes()
+                    digest = hashlib.sha256(raw).hexdigest()
+                    if sample.get("netlist_sha256", digest) != digest:
+                        failures.append("网表 SHA-256 与清单不符，请复核导出来源")
+                    audit = compare_netlist(board, raw.decode("utf-8"))
+                    entry["netlist_audit"] = {
+                        "status": audit["status"], "matched": audit["matched"],
+                        "reference_endpoints": audit["reference_endpoints"],
+                        "match_rate": audit["matched"] / audit["reference_endpoints"]}
+                    if audit["status"] != "match":
+                        failures.append(f"网表比对不一致: {audit['matched']}/"
+                                        f"{audit['reference_endpoints']} 端点一致")
+                except (ValueError, OSError) as exc:
+                    failures.append(f"网表读取或比对失败: {exc}")
             # 生成+宿主编译维度（E1 编译通过率）：走完整流水线，
             # 被检查门拦下记 blocked 且不计入编译分母，不冒充编译失败；
             # 宿主 gcc 编译只是生成物可编译证据，不是交叉编译/真机验证。
@@ -192,6 +197,8 @@ def run_eval(root: Path, manifest_path: Path | None = None) -> dict:
             entry["build"] = {"status": result["status"],
                               "stage": result["stage"],
                               "host_compile": host}
+            if result.get("reason"):
+                entry["build"]["reason"] = result["reason"]
             expect_build = sample.get("expect_build")
             if expect_build and result["status"] != expect_build:
                 failures.append(

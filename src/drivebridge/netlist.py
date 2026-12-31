@@ -95,6 +95,9 @@ def compare_netlist(board: dict, text: str) -> dict:
             candidates = numbers[ref, label, net["name"]]
             if not candidates and str(label).isdigit():
                 candidates = {str(label)}
+            # 同名同网的多个焊盘只能按原理图端点携带的脚号区分。
+            if len(candidates) > 1 and endpoint.get("number") in candidates:
+                candidates = {endpoint["number"]}
             if len(candidates) != 1:
                 unresolved.append({"ref": ref, "pin": label, "net": net["name"],
                                    "candidates": sorted(candidates)})
