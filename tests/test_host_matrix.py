@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from drivebridge.agent_tools import AgentTools
-from drivebridge.host_matrix import grade, load_task, passed
+from drivebridge.host_matrix import countable_vendors, grade, load_task, passed
 
 FIXTURES = ROOT / "tests/fixtures"
 
@@ -75,6 +75,27 @@ def main():
     bad = copy.deepcopy(record)
     bad["prompt"] = "随便检查一下"
     assert not passed(grade(bad, task)), "提示词不一致应判不合格"
+
+    # 作品版本标注：2027-01-01 起新记录缺失/格式坏应判不合格，
+    # 标注合规 SHA 应合格；此前未标注的旧记录仍可判分合格。
+    new = copy.deepcopy(record)
+    new["date"] = "2027-01-01"
+    assert not passed(grade(new, task)), "新记录缺 work_version 应判不合格"
+    new["work_version"] = "not-a-sha"
+    assert not passed(grade(new, task)), "work_version 格式坏应判不合格"
+    new["work_version"] = "59f529f"
+    assert passed(grade(new, task)), [i for i in grade(new, task) if not i[1]]
+
+    # 同一作品版本计数：只有标注同版本且合格的记录计入，
+    # 未标注的旧记录与异版本记录不计，同厂商去重。
+    other = copy.deepcopy(new)
+    other["vendor"] = "other-vendor"
+    other["work_version"] = "abcdef1"
+    dupe = copy.deepcopy(new)
+    assert countable_vendors([record, new, other, dupe], task,
+                             "59f529f") == {"baseline-local"}
+    assert countable_vendors([record], task, "59f529f") == set(), \
+        "未标注版本的旧记录不得计入指定版本家数"
 
     print("test_host_matrix: ALL PASS")
 
