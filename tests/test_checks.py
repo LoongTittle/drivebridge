@@ -37,6 +37,24 @@ def main() -> int:
     bad_report = check_board(bad)
     assert ("C7", "fail") in _codes(bad_report), f"C7 未能拦下接错引脚: {bad_report}"
     assert bad_report["verdict"] == "BLOCKED"
+
+    # C10 接口角色争用：正常样例不应误报
+    assert ("C10", "fail") not in codes, f"C10 误报: {codes}"
+    # 负例：在 I2C1_SCL 网络上再挂一个 UART 角色脚，C10 必须 fail
+    clash = copy.deepcopy(board)
+    for n in clash["nets"]:
+        if n["name"] == "I2C1_SCL":
+            n["pins"].append({"ref": "J9", "pin": "MCU_TX", "number": "1"})
+    clash_report = check_board(clash)
+    assert ("C10", "fail") in _codes(clash_report), f"C10 未拦下角色争用: {clash_report}"
+    assert clash_report["verdict"] == "BLOCKED"
+    # 真实 conflict 样例：PB6/PB7（I2C1）同时接 Debug UART，两路都应报 C10
+    conflict = parse_project(Path(__file__).resolve().parents[1]
+                             / "eval" / "native" / "conflict")
+    conflict_report = check_board(conflict)
+    c10 = [f for f in conflict_report["findings"] if f["check"] == "C10"]
+    assert len(c10) == 2 and all(f["severity"] == "fail" for f in c10), c10
+    assert conflict_report["verdict"] == "BLOCKED"
     print("test_checks: ALL PASS")
     return 0
 

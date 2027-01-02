@@ -12,7 +12,7 @@ from drivebridge.evalset import check_sample, coverage, run_eval, validate_manif
 def main() -> int:
     report = run_eval(ROOT)
     assert report["summary"] == {"total": 15, "passed": 15, "pass_rate": 1.0,
-                                 "compile_attempted": 9, "compile_passed": 9,
+                                 "compile_attempted": 8, "compile_passed": 8,
                                  "compile_pass_rate": 1.0}, report
     builds = {r["id"]: r["build"] for r in report["samples"]}
     assert builds["ra6e2-official"]["status"] == "blocked"
@@ -175,7 +175,7 @@ def main() -> int:
             for args, code in [([], 0), (["--strict-coverage"], 1)]:
                 with patch.object(sys, "argv", ["eval.py", *args]), redirect_stdout(io.StringIO()):
                     assert eval_cli.main() == code
-    print("test_evalset: ALL PASS (15/15 samples, compile 9/9, native endpoints 528/528)")
+    print("test_evalset: ALL PASS (15/15 samples, compile 8/8, native endpoints 528/528)")
     return 0
 
 

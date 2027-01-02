@@ -11,6 +11,8 @@
   （C7 仅对 confidence=verified 的固定复用做硬检查；flexible 器件跳过）
 - C8 已知外设接口不完整或接反
 - C9 已知封装的信号名与物理脚号不符
+- C10 interface_role_contention：主控引脚的固定复用总线与同网络上
+  其他器件引脚名表明的接口角色不一致（如 I2C1 的 SCL 脚又接 UART 的 TX）
 """
 from __future__ import annotations
 
@@ -30,6 +32,18 @@ POWER_NAMES = {"VCC", "3V3", "3.3V", "5V", "GND", "VDD", "VSS"}
 I2C_RE = re.compile(r"I2C\d*[_-]?(SCL|SDA)", re.IGNORECASE)
 BUS_SIGNAL = {"SCL": "SCL", "SDA": "SDA", "TX": "TX", "RX": "RX",
               "SCK": "SCK", "MISO": "MISO", "MOSI": "MOSI", "NSS": "NSS", "SS": "SS"}
+# 引脚名中的角色词 → 总线族；USART/UART 视为同一族，CS/SS 太泛不作角色证据。
+ROLE_BUS = {"SCL": "I2C", "SDA": "I2C", "TX": "UART", "RX": "UART",
+            "MOSI": "SPI", "MISO": "SPI", "SCK": "SPI", "NSS": "SPI"}
+
+
+def _bus_family(bus: str) -> str:
+    return "UART" if bus.upper() in ("UART", "USART") else bus.upper()
+
+
+def _role_hints(pin_name: str) -> set:
+    tokens = re.split(r"[^A-Za-z]+", (pin_name or "").upper())
+    return {ROLE_BUS[t] for t in tokens if t in ROLE_BUS}
 
 
 def load_devices(path: str | Path = DEVICES_PATH) -> dict:
@@ -177,6 +191,35 @@ def check_board(board: dict, devices: dict | None = None) -> dict:
             if expected and pin.get("number") and str(pin["number"]) != expected:
                 add("C9", "fail", f"{comp['ref']}.{pin['name']} 脚号不符",
                     f"{comp['part']} 预期 {expected}，原理图为 {pin['number']}")
+
+    # C10：接口角色争用。主控脚的固定复用只允许一种总线角色；
+    # 同网络上其他器件脚名若表明另一种总线（如 SCL 脚上挂 MCU_TX），
+    # 说明同一物理脚被两个接口同时占用，生成任何一侧都会踩另一侧。
+    # 主控脚本身可复用到多条总线时（如 RP2040 GP0），角色命中任一即放行。
+    if mcu is not None:
+        pin_roles: dict[str, set] = {}
+        for iface in devices[mcu["part"]].get("interfaces", []):
+            for sig, pin_name in iface.get("signals", {}).items():
+                pin_roles.setdefault(pin_name, set()).add(
+                    (_bus_family(iface["bus"]), f"{iface['instance']}_{sig}"))
+        for n in nets:
+            mcu_pins = [p for p in n.get("pins", [])
+                        if p.get("ref") == mcu.get("ref") and p.get("pin") in pin_roles]
+            if not mcu_pins:
+                continue
+            others = [(p.get("ref"), p.get("pin"), _role_hints(p.get("pin")))
+                      for p in n.get("pins", [])
+                      if p.get("ref") and p.get("ref") != mcu.get("ref")]
+            for mp in mcu_pins:
+                allowed = {fam for fam, _ in pin_roles[mp["pin"]]}
+                for ref, pin_name, hints in others:
+                    bad = hints - allowed
+                    if bad:
+                        roles = "/".join(sorted(r for _, r in pin_roles[mp["pin"]]))
+                        add("C10", "fail",
+                            f"网络 {n.get('name')} 上 {mcu['ref']}.{mp['pin']}（{roles}）"
+                            f"又接 {ref}.{pin_name}（{'/'.join(sorted(bad))} 角色），接口角色争用",
+                            "同一主控脚被两个接口占用，先改原理图分开两路信号再生成")
 
     fails = sum(1 for f in findings if f["severity"] == "fail")
     warns = sum(1 for f in findings if f["severity"] == "warn")
